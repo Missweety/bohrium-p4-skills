@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="320" viewBox="0 0 980 320">
+  <rect x="20" y="120" width="150" height="56" rx="8" fill="#EAF2FA" stroke="#2F6DB5" stroke-width="2"/>
+  <text x="95" y="152" font-family="Arial" font-size="13" text-anchor="middle" fill="#1A1A1A">Extracellular ligand</text>
+  <rect x="210" y="120" width="150" height="56" rx="8" fill="#EAF2FA" stroke="#2F6DB5" stroke-width="2"/>
+  <text x="285" y="152" font-family="Arial" font-size="13" text-anchor="middle" fill="#1A1A1A">Membrane receptor</text>
+  <rect x="400" y="120" width="150" height="56" rx="8" fill="#EAF2FA" stroke="#2F6DB5" stroke-width="2"/>
+  <text x="475" y="152" font-family="Arial" font-size="13" text-anchor="middle" fill="#1A1A1A">Adaptor protein</text>
+  <rect x="590" y="120" width="150" height="56" rx="8" fill="#EAF2FA" stroke="#2F6DB5" stroke-width="2"/>
+  <text x="665" y="152" font-family="Arial" font-size="13" text-anchor="middle" fill="#1A1A1A">Kinase cascade</text>
+  <rect x="400" y="20" width="150" height="56" rx="8" fill="#EAF2FA" stroke="#2F6DB5" stroke-width="2"/>
+  <text x="475" y="52" font-family="Arial" font-size="13" text-anchor="middle" fill="#1A1A1A">Inhibitory protein</text>
+  <line x1="170" y1="148" x2="206" y2="148" stroke="#333333" stroke-width="2"/>
+  <polygon points="206,148 196,143 196,153" fill="#333333"/>
+  <line x1="360" y1="148" x2="396" y2="148" stroke="#333333" stroke-width="2"/>
+  <polygon points="396,148 386,143 386,153" fill="#333333"/>
+  <line x1="550" y1="148" x2="586" y2="148" stroke="#333333" stroke-width="2"/>
+  <polygon points="586,148 576,143 576,153" fill="#333333"/>
+  <path d="M475 120 L475 76" fill="none" stroke="#333333" stroke-width="2"/>
+  <polygon points="475,120 470,110 480,110" fill="#333333"/>
+  <text x="120" y="190" font-family="Arial" font-size="12" fill="#C0392B">原图问题：抑制箭头指向 receptor（错误），且缺少 gene→inhibitor 连线</text>
+</svg>

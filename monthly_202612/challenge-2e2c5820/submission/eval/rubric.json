@@ -1,0 +1,21 @@
+{
+ "rubric": "challenge-2e2c5820 可行性审查交付复核口径（每项都能用 eval/metrics.py 独立重算）",
+ "version": "2.0.0",
+ "checks": [
+  {"id": "result_exists", "how": "读取交付目录下的 result.json；文件不存在直接判失败", "pass_if": "result.json 可解析且为对象"},
+  {"id": "case_id_matches", "how": "比较 result.json:case_id 与 case.json:case_id", "pass_if": "两者字符串完全相等"},
+  {"id": "status_enum", "how": "读取 result.json:status", "pass_if": "取值属于 ok / partial / blocked"},
+  {"id": "verdict_enum", "how": "读取 result.json:verdict", "pass_if": "取值属于 feasible / conditionally_feasible / not_feasible / insufficient_evidence"},
+  {"id": "contract_fields", "how": "逐个取 case.json:output_contract 的字段名到 result.json 查值", "pass_if": "每个声明字段都存在且不为 null / 空串 / 空数组 / 空对象"},
+  {"id": "findings_present", "how": "统计 result.json:findings 条数", "pass_if": "至少 1 条"},
+  {"id": "findings_located", "how": "逐条检查 findings 的 plan_file 与 plan_line", "pass_if": "每条都有方案文件名与 >0 的行号（结论能回指方案原文）"},
+  {"id": "findings_action", "how": "逐条检查 status≠found 的 finding 是否有 action", "pass_if": "所有未落实项都写了下一步动作"},
+  {"id": "verdict_consistent", "how": "比较 verdict 是否为 not_feasible 与 blockers 是否非空", "pass_if": "两者同真同假（有阻塞就必须判不可行）"},
+  {"id": "conditions_for_blockers", "how": "blockers 非空时检查 conditions 是否非空", "pass_if": "有阻塞项时给出放行条件"},
+  {"id": "risks_complete", "how": "逐条检查 risks 的 trigger/consequence/mitigation", "pass_if": "存在风险项且每条三段齐全"},
+  {"id": "evidence_map_quotes", "how": "检查 evidence_map 每条有 quote，且至少一条带行号", "pass_if": "引文齐备且有可回查的行号"},
+  {"id": "sources_relative", "how": "检查 result.json:sources 是否都是相对文件名", "pass_if": "非空且没有以 / 开头的绝对路径"},
+  {"id": "artifacts_present", "how": "检查交付目录是否有 findings.csv 与 feasibility_report.md", "pass_if": "两个工件都存在"},
+  {"id": "blocked_is_empty", "how": "status=blocked 时检查 findings 是否为空、limits 是否非空", "pass_if": "blocked 时不产出看起来可行的结论，且 limits 写明原因"}
+ ]
+}

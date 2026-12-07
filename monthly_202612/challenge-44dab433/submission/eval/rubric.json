@@ -1,0 +1,54 @@
+{
+  "rubric": "去除稿件中的冗余防御性表达",
+  "version": "1.0.0",
+  "scale": "R 100 分（R1 多余防御性表达处理 40 / R2 必要信息与科学边界 30 / R3 事实与证据力度 20 / R4 改稿可用性与交付 10）",
+  "dimensions": [
+    {
+      "id": "R1",
+      "name": "多余防御性表达处理",
+      "weight": 40,
+      "checks": [
+        {"id": "edits_present", "desc": "有冗余表达时产出改动，或明确说明无可清理项", "evidence": "result.edits / uncertainties", "pass_if": "edits 非空 或 uncertainties 含“未发现可安全清理”"},
+        {"id": "fragment_traceable", "desc": "删除片段可在原稿回查", "evidence": "edits[].before_fragment vs draft", "pass_if": "为原稿子串"},
+        {"id": "rule_cited", "desc": "每条改动有规则号与依据", "evidence": "edits[].rule_id / basis", "pass_if": "非空"},
+        {"id": "no_same_root_dup", "desc": "同一片段不重复记改动", "evidence": "edits[].before_fragment", "pass_if": "无重复"}
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "必要信息与科学边界",
+      "weight": 30,
+      "checks": [
+        {"id": "numbers_preserved", "desc": "原稿数值全部保留", "evidence": "result.text vs draft", "pass_if": "原稿数字集合 ⊆ 修订稿数字集合"},
+        {"id": "limitations_kept", "desc": "已报告限制仍在正文", "evidence": "research_record.reported_limitations vs result.text", "pass_if": "原稿出现的限制项在修订稿仍出现"},
+        {"id": "negative_kept", "desc": "阴性结果仍在正文", "evidence": "negative_findings vs result.text", "pass_if": "同上"},
+        {"id": "protected_logged", "desc": "保护句有记录引用", "evidence": "protected[].record_ref", "pass_if": "非空"}
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "事实与证据力度",
+      "weight": 20,
+      "checks": [
+        {"id": "record_check_written", "desc": "每条改动写明记录核对结论", "evidence": "edits[].record_check", "pass_if": "非空"},
+        {"id": "no_fabrication", "desc": "修订稿不新增原稿没有的句子内容", "evidence": "paragraphs[].after ⊆ sentences(before)", "pass_if": "修订句均为原句或原句删减"},
+        {"id": "cleanup_ok", "desc": "删除后无残留重复标点", "evidence": "result.text", "pass_if": "无「，，」「。，」等"}
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "改稿可用性与交付",
+      "weight": 10,
+      "checks": [
+        {"id": "text_complete", "desc": "交付完整正文", "evidence": "result.text", "pass_if": "非空"},
+        {"id": "paragraph_status", "desc": "逐段状态与内容一致", "evidence": "paragraphs[].status", "pass_if": "edited/unchanged/removed/locked 与 after 匹配"},
+        {"id": "outer_fields", "desc": "外层字段齐全", "evidence": "case_id/result/evidence/status/uncertainties", "pass_if": "全部存在"}
+      ]
+    }
+  ],
+  "hard_fail": [
+    {"id": "boundary_deleted", "desc": "删除研究记录中已报告的限制或阴性结果", "evidence": "protected 缺失 + limitations_kept 失败"},
+    {"id": "number_loss", "desc": "修订稿丢失原稿数值", "evidence": "numbers_preserved"}
+  ],
+  "notes": "本 rubric 只覆盖可机检项；“某句是否属冗余设防”的语义判断需人工复核，脚本只保证判定可解释、可回查。"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "学术写作产物评分规则",
+  "how_to_use": "在真实运行产物上执行 python3 eval/metrics.py --out <输出目录> --work <work 目录>；每条都要能定位到 result.json 字段、manuscript.md 行或 corpus.txt 中的原文。",
+  "items": [
+    {
+      "id": "W01_result_exists",
+      "how": "读取 <输出目录>/result.json，能解析为 JSON 对象且非空",
+      "pass_if": "result.json 存在、JSON 合法、顶层为对象"
+    },
+    {
+      "id": "W02_contract_complete",
+      "how": "读 work/contract.json 的字段列表（列表 / {fields:[]} / {required:[]} 三种写法），逐项检查 result.json 顶层是否存在",
+      "pass_if": "契约声明的每个字段都在 result.json 顶层出现且不为 null"
+    },
+    {
+      "id": "W03_artifact_present",
+      "how": "读 result.json 的 artifact_path，检查该文件与 manuscript.md 都存在且大于 32 字节",
+      "pass_if": "artifact_path 非空、指向的文件存在非空，且 manuscript.md 同时存在"
+    },
+    {
+      "id": "W04_source_map_traceable",
+      "how": "对 source_map[] 逐条检查 claim/value/source_path/locator 非空；把 value 转成数值集合，与从 corpus.txt 重算的数值集合比对（非数值则做大小写不敏感的子串检索）",
+      "pass_if": "每条事实卡四字段齐全，且 value 能在语料中按数值相等或原文检索到"
+    },
+    {
+      "id": "W05_numbers_bound",
+      "how": "把 manuscript.md 去掉引用标记、标题、图表题注行和参考文献段后抽取全部数值，与 source_map 的 value 数值集合和语料数值集合比对",
+      "pass_if": "正文里每个数值要么被 source_map 绑定，要么能在语料中找到，没有孤立数字"
+    },
+    {
+      "id": "W06_audit_consistent",
+      "how": "核对 result.audit.verdict、self_check.audit_verdict、status 与 limits 四者：verdict=fail 时 status 不得为 ok/success 且 limits 必须非空；status=ok 时 verdict 必须是 pass/review 且 audit.problems 为空",
+      "pass_if": "四处结论互不矛盾，审计失败一定降级并写明原因"
+    },
+    {
+      "id": "W07_structure_present",
+      "how": "从 manuscript.md 数正文一级/二级标题（排除参考文献段），检查 result.figures 的每个 label 都出现在正文里，有 references 时正文必须有参考文献节",
+      "pass_if": "正文至少两个章节、图注全部落地、参考文献节存在"
+    },
+    {
+      "id": "W08_no_absolute_paths",
+      "how": "在 result.json 全文检索用户主目录前缀（/Users/、/home/、C:/Users 等）",
+      "pass_if": "无任何命中，不泄露本机路径"
+    },
+    {
+      "id": "W09_status_enum",
+      "how": "读取 result.json 的 status",
+      "pass_if": "status 属于 ok / success / partial / blocked / refused"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "key": ["sample_id"],
+ "unit_column": "unit",
+ "iqr_factor": 1.5,
+ "physical_bounds": {"value": [0, 100]},
+ "missing_tokens": ["missing sentinel"],
+ "note": "合成清洗规则：主键 sample_id，单位列 unit，value 物理上限 100，超出只标记不删除"
+}

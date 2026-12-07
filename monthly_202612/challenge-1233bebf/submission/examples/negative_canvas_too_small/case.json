@@ -1,0 +1,28 @@
+{
+  "case_id": "G02-negative-canvas-too-small",
+  "task": "负例：给定画布放不下 7 层节点。不允许靠删节点/压字号塞进去，应当拒绝。",
+  "nodes": [
+    {"id": "ligand", "label": "Extracellular ligand"},
+    {"id": "receptor", "label": "Membrane receptor"},
+    {"id": "adaptor", "label": "Adaptor protein"},
+    {"id": "kinase", "label": "Kinase cascade"},
+    {"id": "tf", "label": "Transcription factor"},
+    {"id": "gene", "label": "Target gene"},
+    {"id": "inhibitor", "label": "Inhibitory protein"}
+  ],
+  "relations": [
+    {"id": "r1", "from": "ligand", "to": "receptor", "label": "binds"},
+    {"id": "r2", "from": "receptor", "to": "adaptor", "label": "recruits"},
+    {"id": "r3", "from": "adaptor", "to": "kinase", "label": "activates"},
+    {"id": "r4", "from": "kinase", "to": "tf", "label": "phosphorylates"},
+    {"id": "r5", "from": "tf", "to": "gene", "label": "induces"},
+    {"id": "r6", "from": "gene", "to": "inhibitor", "label": "expresses"}
+  ],
+  "layout": {
+    "orientation": "vertical",
+    "canvas": [320, 260],
+    "node_size": [176, 64],
+    "gap_node": 34,
+    "gap_layer": 78
+  }
+}

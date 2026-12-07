@@ -1,0 +1,10 @@
+{
+  "case_id": "G02-negative-empty-relations",
+  "task": "负例：只给了节点、没给关系清单。没有关系就无法校正箭头，拒绝凭空补关系。",
+  "nodes": [
+    {"id": "ligand", "label": "Extracellular ligand"},
+    {"id": "receptor", "label": "Membrane receptor"}
+  ],
+  "relations": [],
+  "layout": {"orientation": "vertical"}
+}

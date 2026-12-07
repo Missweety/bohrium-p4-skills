@@ -1,0 +1,20 @@
+{
+  "name": "交付前自检清单（14 项）",
+  "how_to_use": "逐项对照本包实际文件与本次运行输出勾选；未勾选项不得在汇报里写“已完成”。",
+  "items": [
+    {"id": "C01", "item": "契约完整", "check": "SKILL.md 有 name/description/version:2.0.0 与触发场景、输入、输出、一条命令、失败态、能力边界、自检七段", "evidence": "SKILL.md"},
+    {"id": "C02", "item": "入口可运行", "check": "python3 -m py_compile 通过，且入口在合成夹具上真实跑完并写出 result.json", "evidence": "examples/_out/positive/run.log"},
+    {"id": "C03", "item": "正例通过", "check": "examples/selftest.py 正例断言全过，关键字段与输入一致", "evidence": "examples/selftest.py 输出"},
+    {"id": "C04", "item": "负例被拒", "check": "两个负例均返回非 0 退出或 status=blocked，且不产出主产物", "evidence": "examples/_out/neg_*/result.json"},
+    {"id": "C05", "item": "拒绝码正确", "check": "负例 reason.code 与 references/blocked-reasons.md 中的码一致", "evidence": "references/blocked-reasons.md 对照 result.json:reason.code"},
+    {"id": "C06", "item": "产物齐全", "check": "result.json 的 outputs 列出的文件都存在且非空", "evidence": "result.json:outputs"},
+    {"id": "C07", "item": "字段类型正确", "check": "score/数值为数字、列表为数组、状态取枚举值，无字符串冒充对象", "evidence": "eval/metrics.py 各检查的 evidence 字段"},
+    {"id": "C08", "item": "无硬编码路径", "check": "包内不出现本机绝对路径（用户主目录开头的路径）", "evidence": "全包路径扫描无命中"},
+    {"id": "C09", "item": "无密钥", "check": "包内不出现访问令牌、口令、私钥、个人信息", "evidence": "全包关键词扫描无命中"},
+    {"id": "C10", "item": "文件数达标", "check": "文本文件 ≤50", "evidence": "scripts/pack.py 输出的 text_files"},
+    {"id": "C11", "item": "单文件达标", "check": "单个文件 ≤500KB", "evidence": "scripts/pack.py 输出的 largest"},
+    {"id": "C12", "item": "总量达标", "check": "包内总大小 ≤2MB", "evidence": "scripts/pack.py 输出的 total_source_bytes"},
+    {"id": "C13", "item": "未验证项已列", "check": "README.md 的“未验证”逐条列出未跑过的检查，不写“已验证”", "evidence": "README.md:未验证"},
+    {"id": "C14", "item": "README 三分齐备", "check": "README.md 同时含复用、新写、未验证三段", "evidence": "README.md"}
+  ]
+}

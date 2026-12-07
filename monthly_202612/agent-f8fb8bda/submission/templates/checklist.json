@@ -1,0 +1,20 @@
+{
+ "name": "交付前自检清单（14 项）",
+ "how_to_use": "逐项对照实际产物勾选；未运行过的项不得打勾，也不得在汇报中写“已验证”。",
+ "items": [
+  {"id": "C1", "group": "契约", "check": "SKILL.md 有 frontmatter name/description/version: 2.0.0，且含触发场景、输入、输出、一条命令、失败态、能力边界、自检七段", "evidence": "SKILL.md"},
+  {"id": "C2", "group": "入口", "check": "kernel(init/index/verify/emit/check)、evidence_rank、quote_check、report_audit 全部可跑通", "evidence": "examples/_out/positive/run.log"},
+  {"id": "C3", "group": "正例", "check": "python3 examples/selftest.py 正例断言全 PASS（审计 8/8、errors=0、check=PASS）", "evidence": "examples/_out/positive/result.json"},
+  {"id": "C4", "group": "负例", "check": "两个负例都被拒绝（无 case.json 退出 1；冲突段缺反证退出 1）", "evidence": "selftest 输出 neg1/neg2 断言"},
+  {"id": "C5", "group": "负例", "check": "拒绝码与 references/blocked-reasons.md 一致（case_missing / refute_missing_from_conflict_section）", "evidence": "selftest 的 *_reject_code 断言"},
+  {"id": "C6", "group": "产物", "check": "result.json 与 evidence_rank.json / quote_check.json / report_audit.json 齐备且一致", "evidence": "examples/_out/positive/"},
+  {"id": "C7", "group": "字段", "check": "evidence/uncertainty 为数组，answer/limits/status 为字符串", "evidence": "eval/metrics.py:result_schema"},
+  {"id": "C8", "group": "红线", "check": "包内无主机家目录的绝对路径（只允许相对路径与 /input、/app 这类平台挂载点）", "evidence": "grep 结果"},
+  {"id": "C9", "group": "红线", "check": "包内无 token、密钥、账号、个人信息", "evidence": "grep 结果"},
+  {"id": "C10", "group": "上限", "check": "文本文件数 ≤50", "evidence": "scripts/pack.py: files/text_files"},
+  {"id": "C11", "group": "上限", "check": "单文件 ≤500KB", "evidence": "scripts/pack.py: largest"},
+  {"id": "C12", "group": "上限", "check": "打包总量 ≤2MB", "evidence": "scripts/pack.py: total_source_bytes"},
+  {"id": "C13", "group": "诚实", "check": "README 的“未验证”逐条列出，且没有把未跑过的检查写成已通过", "evidence": "README.md"},
+  {"id": "C14", "group": "诚实", "check": "README 含复用 / 新写 / 未验证三段", "evidence": "README.md"}
+ ]
+}

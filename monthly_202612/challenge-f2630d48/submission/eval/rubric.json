@@ -1,0 +1,76 @@
+{
+  "schema": "rubric/1",
+  "case_family": "G04 文字修正与中英双语排版",
+  "how_to_run": {
+    "transform": "python3 scripts/main.py --case <case.json|目录> --out <输出目录>",
+    "override": "python3 scripts/main.py --case ... --out ... --mode zh|en|bilingual",
+    "recheck": "python3 eval/metrics.py --case <case.json|目录> --out <输出目录>",
+    "selftest": "python3 examples/selftest.py"
+  },
+  "dimensions": [
+    {
+      "id": "text_correctness",
+      "title": "文字、数字和符号是否准确",
+      "weight": 0.35,
+      "checks": ["text_accuracy", "no_stale_text", "symbol_integrity"],
+      "pass_rule": "每个标签渲染出的行拼起来（去空白）与准确文本逐字相等；错误原文不再出现；µ/°/²/± 等符号既未丢失也未变成 ?/U+FFFD",
+      "evidence": ["checks[].evidence.labels", "stale", "symbols_hit"]
+    },
+    {
+      "id": "language",
+      "title": "语言版本是否符合要求",
+      "weight": 0.25,
+      "checks": ["language_mode"],
+      "pass_rule": "en：目标标签无中日韩字符；zh：含中文；bilingual：同时含中文行与拉丁行且中文在上；中英同形的标签只排一行",
+      "evidence": ["language_mode.evidence.issues", "mode"]
+    },
+    {
+      "id": "readability",
+      "title": "文字排版是否清楚易读",
+      "weight": 0.2,
+      "checks": ["layout_readable"],
+      "pass_rule": "字号 ≥ min_font_size；包围盒在声明的标签框内、在画布内；标签之间不重叠",
+      "evidence": ["layout_readable.issues"]
+    },
+    {
+      "id": "content_fidelity",
+      "title": "不该改的图形和关系保持原样",
+      "weight": 0.1,
+      "checks": ["geometry_unchanged"],
+      "pass_rule": "图形几何属性指纹与输入完全一致；目标标签之外的文字集合不变",
+      "evidence": ["geometry_unchanged.shapes_equal", "other_texts_equal"]
+    },
+    {
+      "id": "delivery",
+      "title": "图稿与核对结果符合交付要求",
+      "weight": 0.1,
+      "checks": ["preview_ok", "audit_complete"],
+      "pass_rule": "PNG 同尺寸非空白；label_audit.json 覆盖全部标签且期望文本与实际渲染一致",
+      "evidence": ["preview_ok.size", "audit_complete.missing", "rendered_mismatch"]
+    }
+  ],
+  "fatal_conditions": [
+    {"code": "case_file_missing", "meaning": "找不到 case.json"},
+    {"code": "case_json_invalid", "meaning": "case.json 不是合法 JSON"},
+    {"code": "figure_missing", "meaning": "没有给出图稿或文件不存在"},
+    {"code": "figure_not_vector", "meaning": "图稿不是 SVG"},
+    {"code": "figure_unparsable", "meaning": "SVG 无法解析"},
+    {"code": "labels_missing", "meaning": "没有标签修正表"},
+    {"code": "language_mode_invalid", "meaning": "语言版本要求无法识别"},
+    {"code": "label_text_missing", "meaning": "目标语言文本缺失（不猜翻译）"},
+    {"code": "label_not_found", "meaning": "原文在图稿里定位不到"},
+    {"code": "label_ambiguous", "meaning": "原文出现多次，无法确定改哪一个"},
+    {"code": "label_overflow", "meaning": "在最小字号下仍排不下（拒绝截断/删限定语）"}
+  ],
+  "status_rules": {
+    "success": "全部检查项通过",
+    "partial": "产物已生成但有检查项未通过",
+    "blocked": "无法可信处理，outputs 为空，reason.code/detail 必填"
+  },
+  "limits": {
+    "max_text_files": 50,
+    "max_single_file_kb": 500,
+    "max_total_kb": 2048,
+    "model_requests": 0
+  }
+}

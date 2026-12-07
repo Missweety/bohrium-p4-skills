@@ -1,0 +1,18 @@
+{
+ "rubric": "challenge-cf1995b5 实验方案交付复核口径（每项都能用 eval/metrics.py 独立重算）",
+ "version": "2.0.0",
+ "checks": [
+  {"id": "result_exists", "how": "读取交付目录下的 result.json；文件不存在直接判失败", "pass_if": "result.json 可解析且为对象"},
+  {"id": "case_id_matches", "how": "比较 result.json:case_id 与 case.json:case_id", "pass_if": "两者字符串完全相等"},
+  {"id": "status_enum", "how": "读取 result.json:status", "pass_if": "取值属于 ok / partial / blocked / refused"},
+  {"id": "contract_fields", "how": "逐个取 case.json:output_contract 的字段名到 result.json 查值", "pass_if": "每个声明字段都存在且不为 null / 空串 / 空数组 / 空对象"},
+  {"id": "checklist_ok", "how": "读交付目录下 checklist.json 的 ok 与 errors", "pass_if": "ok=true 且 errors 为空数组"},
+  {"id": "steps_bound", "how": "检查 plan.steps 条数 ≥5，每条有 params/readout/duration_h，且 params 都能在 parameter_basis 里找到同名参数", "pass_if": "steps ≥5 且没有一条缺绑定、缺判读、缺时长或引用未知参数"},
+  {"id": "versions_distinct", "how": "统计 plan_versions 条数与 (n_per_group,cost,hours) 的去重组合数", "pass_if": "≥3 版且至少 2 种不同的组合（不是只在措辞上不同）"},
+  {"id": "recommendation", "how": "读 recommendation.id 是否属于三版之一，并检查 rationale 与 sacrifice 非空", "pass_if": "id 属于版本集合，且理由与牺牲都写明"},
+  {"id": "arithmetic", "how": "读 resource_arithmetic 的耗材小计/预算总额/上限/设备工时/窗口", "pass_if": "小计 = 总额 ≤ 上限，设备工时 ≤ 窗口"},
+  {"id": "risks_complete", "how": "逐条检查 risks 的 mode/indicator/threshold/stop_loss/fallback 五段", "pass_if": "风险 ≥3 条且每条五段齐全"},
+  {"id": "basis_sources", "how": "逐条检查 parameter_basis：basis=assumed 要有 sensitivity，其余 basis 要有 source", "pass_if": "参数 ≥3 条且没有一条缺敏感性或缺来源"},
+  {"id": "status_consistent", "how": "把 checklist.ok、四个必交工件是否落地、limits 是否为空合起来判断 status 是否被抬高", "pass_if": "三项全清时 status=ok；否则 status 不得是 ok"}
+ ]
+}

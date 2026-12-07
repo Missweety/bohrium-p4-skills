@@ -1,0 +1,17 @@
+{
+ "name": "methods-statistics-audit",
+ "version": "2.0.0",
+ "scope": "只针对本包 examples/selftest.py 生成的正例产物复算；不代表平台评分口径。",
+ "checks": [
+  {"id": "result_present", "how": "读取 <out>/result.json", "pass_if": "文件存在且可解析"},
+  {"id": "result_status", "how": "读取 result.json.status", "pass_if": "status == 'success'"},
+  {"id": "validation_passed", "how": "读取 validation.json.passed", "pass_if": "passed is true 且 rejected 为空"},
+  {"id": "contract_fields", "how": "比对 case.json.output_contract.fields 与 result.json 的键", "pass_if": "契约字段全部存在且非 null"},
+  {"id": "case_id_consistency", "how": "比对 case.json.case_id 与 result.json.case_id", "pass_if": "两者相等"},
+  {"id": "quote_min_length", "how": "对每条证据 quote 做空白归一后统计字符数", "pass_if": "每条 ≥ 12 个字符"},
+  {"id": "evidence_bound_to_source", "how": "用 evidence.json 的 (source_id, locator) 索引核对 quote 与 sha256", "pass_if": "quote 为所引段落子串且 sha256 一致"},
+  {"id": "bilateral_evidence", "how": "对 judgment ∈ {partial_support, unsupported} 统计来源数", "pass_if": "来源数 ≥ 2"},
+  {"id": "facet_coverage", "how": "统计 result.json.checks 覆盖的 facet 与 checked 数", "pass_if": "六个 facet 全覆盖且至少 1 个 checked"},
+  {"id": "snapshot_hash", "how": "重算 result.json 的 sha256 与 result_snapshot.sha 比较", "pass_if": "哈希一致"}
+ ]
+}

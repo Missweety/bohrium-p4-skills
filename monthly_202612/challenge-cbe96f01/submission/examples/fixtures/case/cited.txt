@@ -1,0 +1,5 @@
+合成被引原文（示意，非真实文献）
+
+This cross-sectional survey measured lesion volume once per participant after treatment.
+
+No causal inference can be drawn from this observational design.

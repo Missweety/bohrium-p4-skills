@@ -1,0 +1,82 @@
+{
+ "challenge": "challenge-0467f5db",
+ "title": "检索覆盖率与遗漏分析",
+ "note": "题面只给 5 条维度概要，无公开权重；本 rubric 覆盖可机检的覆盖率复算与遗漏归因，不代表官方评分口径。",
+ "checks": [
+  {
+   "id": "result_json_exists",
+   "how": "读取 <out>/result.json",
+   "pass_if": "存在且可解析"
+  },
+  {
+   "id": "status_enum",
+   "how": "读取 status",
+   "pass_if": "取值属于 ok/partial/blocked/refused"
+  },
+  {
+   "id": "denominator_recomputed",
+   "how": "用 reference_set.total - reference_set.unavailable 重算分母",
+   "pass_if": "与 coverage.denominator 相等"
+  },
+  {
+   "id": "partition_sums_to_denominator",
+   "how": "把 hits + misses + uncertain 与分母比较",
+   "pass_if": "三者之和等于分母（每条参考记录都被归类且只归一类）"
+  },
+  {
+   "id": "coverage_rate_recomputed",
+   "how": "重算 round(hits/denominator, 4)",
+   "pass_if": "与 coverage.coverage_rate 一致"
+  },
+  {
+   "id": "uncertain_not_counted_as_hit",
+   "how": "检查 coverage.uncertain_not_counted_as_hit 与覆盖率是否把 uncertain 计入分子",
+   "pass_if": "标志为 true 且覆盖率只由 hits 计算"
+  },
+  {
+   "id": "coverage_csv_matches_json",
+   "how": "逐行读 coverage.csv，与 matches[] 的 status 序列比对",
+   "pass_if": "行数等于分母且状态序列一致"
+  },
+  {
+   "id": "misses_csv_matches_count",
+   "how": "读 misses.csv 行数并检查 ref_id 属于参考集",
+   "pass_if": "行数等于 coverage.misses 且 ref_id 全部可回溯"
+  },
+  {
+   "id": "every_miss_has_category",
+   "how": "遍历 misses.csv 的 miss_category 与 category_source",
+   "pass_if": "每条遗漏都有类别与来源（unlabeled 也须显式写出）"
+  },
+  {
+   "id": "supplement_executed_count_consistent",
+   "how": "统计 supplements.rounds 中 executed=true 的条数",
+   "pass_if": "等于 supplemental_search.executed_rounds"
+  },
+  {
+   "id": "template_only_never_claims_reduction",
+   "how": "检查 template_only 与 marginal_benefit 的措辞",
+   "pass_if": "模板态必须写明未执行、不得声称遗漏下降"
+  },
+  {
+   "id": "contract_fields_resolved_or_declared",
+   "how": "用 case.json.output_contract 逐字段检查 result.json",
+   "pass_if": "每个字段要么有值，要么在 contract_mapping.unresolved_fields 中声明"
+  },
+  {
+   "id": "unresolved_fields_are_null",
+   "how": "读 contract_mapping.unresolved_fields 对应字段的实际值",
+   "pass_if": "全部为 null（不编造）"
+  },
+  {
+   "id": "audit_inputs_recorded",
+   "how": "读取 audit.json.inputs",
+   "pass_if": "记录 reference_file 与 hit_count"
+  },
+  {
+   "id": "report_sections_present",
+   "how": "在 report.md 中检索覆盖率/遗漏/补检",
+   "pass_if": "三个关键字都存在"
+  }
+ ]
+}

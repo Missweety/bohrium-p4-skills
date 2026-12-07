@@ -1,0 +1,51 @@
+{
+  "name": "复现与方法验证结果评分规则",
+  "how_to_use": "在真实运行产物上执行 python3 eval/metrics.py --out <输出目录> --case <输入目录>；每条都要能定位到 result.json 的具体字段或输入材料中的原文。",
+  "items": [
+    {
+      "id": "R01_result_exists",
+      "how": "读取 <输出目录>/result.json，能解析为 JSON 对象且非空",
+      "pass_if": "result.json 存在、JSON 合法、顶层为对象；缺失或解析失败即不通过"
+    },
+    {
+      "id": "R02_contract_complete",
+      "how": "按 /input/case.json 的 output_contract（列表或 {required|fields|properties}）取字段名，逐项检查 result.json 顶层是否都有；同时要求 contract_check.missing 为空数组",
+      "pass_if": "契约声明的每个字段都在 result.json 顶层出现，且 contract_check.missing == []"
+    },
+    {
+      "id": "R03_claims_anchored",
+      "how": "对 reproduction.claims[] 逐条取 claim_id / paragraph_id / quote / status；quote 归并空白后在输入目录的全部文本材料中做子串检索",
+      "pass_if": "claims 非空；每条都有 paragraph_id 与可在材料中逐字检索到的 quote；status 取自 5 个合法判定词"
+    },
+    {
+      "id": "R04_recomputation_matches",
+      "how": "对 reproduction.checks[] 按 test 类型独立重算：student_t 用 t 分布尾部数值积分、normal_z 用 erfc、percent_change 用 (to-from)/from*100，与产物中的 computed_p / computed_pct 比对，容差取产物记录的 tolerance（下限 1e-4）",
+      "pass_if": "checks 非空；每个可复算项的存储值与独立重算值之差不超过容差；verdict 属于 consistent / inconsistent / not_checkable"
+    },
+    {
+      "id": "R05_summary_consistent",
+      "how": "把 reproduction.summary 的 claims / checks / conflicts 以及五个判定计数，与 reproduction 中各列表的实际长度和状态分布逐项比对",
+      "pass_if": "summary 的每个计数都与列表实际长度一致（不允许多报或少报）"
+    },
+    {
+      "id": "R06_status_honest",
+      "how": "结合 status、plan_complete、claims 状态与 audit.pass 复核：success 要求依赖齐全 + 全部 claim 一致 + 审计通过；partial 要求 limits 非空，且不得在依赖缺失时把 claim 全标为完全一致；blocked 要求 claims 为空",
+      "pass_if": "status 与依赖完整度、claim 判定、limits 三者自洽，没有把受限结果写成 success"
+    },
+    {
+      "id": "R07_no_absolute_paths",
+      "how": "在 result.json 全文检索用户主目录前缀（/Users/、/home/、C:/Users 等）",
+      "pass_if": "无任何命中（不泄露本机路径）"
+    },
+    {
+      "id": "R08_audit_recorded",
+      "how": "读取 result.json 的 audit 键，要求是对象且含布尔 pass 与数组 checks",
+      "pass_if": "audit.pass 为布尔值且 audit.checks 为数组（独立复核确实跑过）"
+    },
+    {
+      "id": "R09_status_enum",
+      "how": "读取 result.json 的 status",
+      "pass_if": "status 属于 success / partial / blocked / failed 之一"
+    }
+  ]
+}

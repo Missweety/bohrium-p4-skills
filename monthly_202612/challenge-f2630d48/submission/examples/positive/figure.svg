@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="430" viewBox="0 0 640 430">
+  <rect x="0" y="0" width="640" height="430" fill="#FFFFFF"/>
+  <rect x="60" y="60" width="300" height="200" rx="14" fill="#EAF2FA" stroke="#2F6DB5" stroke-width="2"/>
+  <circle cx="210" cy="160" r="48" fill="#2F6DB5" stroke="#1B3F6B" stroke-width="2"/>
+  <line x1="370" y1="160" x2="470" y2="160" stroke="#333333" stroke-width="2"/>
+  <polygon points="470,160 458,154 458,166" fill="#333333"/>
+  <rect x="480" y="120" width="120" height="80" rx="10" fill="#F7E7CE" stroke="#B08030" stroke-width="2"/>
+
+  <text x="210" y="250" font-family="Arial" font-size="13" text-anchor="middle" fill="#1A1A1A">Nucleas</text>
+  <text x="540" y="170" font-family="Arial" font-size="13" text-anchor="middle" fill="#1A1A1A">ATP synthesys</text>
+  <text x="140" y="320" font-family="Arial" font-size="12" text-anchor="middle" fill="#555555">5 um</text>
+  <text x="60" y="405" font-family="Arial" font-size="13" fill="#1A1A1A">Fig. 4  Organelle and metabolite overview</text>
+</svg>

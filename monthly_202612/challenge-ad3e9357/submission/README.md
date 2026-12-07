@@ -1,0 +1,38 @@
+# README
+
+`challenge-ad3e9357`（专利与技术文献检索）的 Skill 包。只交方法、脚本与合成夹具；
+号码归一、族划分、`claims.csv` 与 `result.json` 必须由运行时对真实记录与真实权利要求文本执行生成。
+
+入口：`scripts/patent_normalize.py`；一条命令见 `SKILL.md`。
+
+## 复用
+
+本轮沿用包内既有脚本，不改写判定逻辑：
+
+- `scripts/patent_normalize.py`：号码规范化（去分隔符 + kind 大写）、司法辖区与 kind 校验、
+  显式族与优先权扩展族聚类、同号重复合并、状态文本分类与时效标记、来源等级与证据强度、
+  问题清单与计数、`normalized.csv`/`families.json`/`issues.csv` 写盘。
+- `scripts/source_index.py`：文件索引与逐字引文核验（extract / verify）。
+- `references/method.md`：号码与族口径、状态分级、许可分级。
+- `references/pdf-structure-map.md`（如存在）：PDF 结构定位约定。
+- `references/output-contract.md`：契约映射、`run_status` 与 `legal_status` 的区分。
+
+## 新写
+
+- `examples/fixture/`：**合成** 4 条记录（同号重复、优先权扩展族、缺族单例、缺状态各一条）。
+- `examples/selftest.py`：真实调用入口，1 正例（`status=issues`、exit=2）+ 2 负例，
+  共 26 项断言；`result.json` 由脚本扮演"执行者装配"一步（数据全部来自入口产物）。
+- `eval/rubric.json` + `eval/metrics.py`：17 项独立复算（记录分区、族计数、号码格式、
+  问题计数、单例标记、run_status 不虚报）。
+- `references/blocked-reasons.md`：退出码/问题码 → 拒绝码映射。
+- `scripts/pack.py`、`templates/checklist.json`：打包核对与 14 项自检。
+
+## 未验证
+
+1. **`claims.csv` 未在 selftest 覆盖**：夹具没有权利要求原文，该产物由 Agent 维护，未跑。
+2. **`report.md` 未纳入 selftest**：同样由 Agent 侧撰写，只有模板约定。
+3. **`result.json` 字段未与官方对齐**：按 `output_contract` 原样回填，官方样例缺失。
+4. **未在平台 3 个固定案例上运行**：只跑合成夹具。
+5. **族聚类只用显式 family_id 与共享优先权**：DOCDB/INPADOC 完整族、PCT 进入国家阶段未验证。
+6. **状态时效判定依赖 `--as-of`**：真实"当前日期"与平台时钟一致性未验证。
+7. **多司法辖区代码覆盖不全**：内置表只覆盖常见局，罕见代码会标 `jurisdiction_unverified`。

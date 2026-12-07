@@ -1,0 +1,42 @@
+{
+  "case_id": "G02-demo-relations",
+  "task": "把横版信号通路图改成竖版，并按关系清单校正连线：原图把 inhibitor 的抑制箭头画到了 receptor 上，且少画了一条 gene→inhibitor 的连线",
+  "source": {
+    "svg": "original.svg",
+    "note": "原图仅用于说明改前状态；重排以 relations 为准"
+  },
+  "nodes": [
+    {"id": "ligand", "label": "Extracellular ligand"},
+    {"id": "receptor", "label": "Membrane receptor"},
+    {"id": "adaptor", "label": "Adaptor protein"},
+    {"id": "kinase", "label": "Kinase cascade"},
+    {"id": "tf", "label": "Transcription factor"},
+    {"id": "gene", "label": "Target gene"},
+    {"id": "inhibitor", "label": "Inhibitory protein"}
+  ],
+  "relations": [
+    {"id": "r1", "from": "ligand", "to": "receptor", "label": "binds"},
+    {"id": "r2", "from": "receptor", "to": "adaptor", "label": "recruits"},
+    {"id": "r3", "from": "adaptor", "to": "kinase", "label": "activates"},
+    {"id": "r4", "from": "kinase", "to": "tf", "label": "phosphorylates"},
+    {"id": "r5", "from": "tf", "to": "gene", "label": "induces"},
+    {"id": "r6", "from": "gene", "to": "inhibitor", "label": "expresses"},
+    {"id": "r7", "from": "inhibitor", "to": "kinase", "label": "inhibits"}
+  ],
+  "corrections": [
+    {"relation_id": "r7", "issue": "wrong_endpoint", "detail": "抑制箭头原指 receptor，应指 kinase"},
+    {"relation_id": "r6", "issue": "missing_edge", "detail": "原图缺少 gene→inhibitor 的连线"}
+  ],
+  "layout": {
+    "orientation": "vertical",
+    "node_size": [176, 64],
+    "gap_node": 34,
+    "gap_layer": 78,
+    "label_size": 14
+  },
+  "preserve": {
+    "node_count": 7,
+    "relation_count": 7,
+    "labels": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+ "case_id": "synth-stat-audit-001",
+ "task": "合成夹具：审查研究设计、样本量与统计报告是否可复核。",
+ "output_contract": {
+  "fields": ["case_id", "status", "summary", "findings", "checks", "sources", "uncertainty", "change_log"]
+ },
+ "fixture_note": "合成夹具，由本包 examples/selftest.py 现场构建用例，不含任何真实论文内容"
+}

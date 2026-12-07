@@ -1,0 +1,10 @@
+{
+  "_note": "合成夹具：4 条专利记录，含同号重复、不同司法辖区、缺族与缺状态；不是平台正式案例。",
+  "case_id": "synthetic-ad3e9357-patents",
+  "as_of": "2026-03-01",
+  "jurisdictions": ["US", "EP"],
+  "output_contract": [
+    "case_id", "run_status", "families", "counts", "issues",
+    "sources", "uncertainty", "limits", "change_log"
+  ]
+}

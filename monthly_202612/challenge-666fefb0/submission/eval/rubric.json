@@ -1,0 +1,28 @@
+{
+ "challenge": "challenge-666fefb0",
+ "title": "文献与资料自动分类",
+ "version": "2.0.0",
+ "note": "题面只给维度与分值概要，无公开权重与自动评分；本 rubric 只覆盖可机检部分，不代表官方评分口径。",
+ "dimensions": {
+  "D1_落库与去重": "文件是否真的按计划落库；重复是否按字节判断且不误删",
+  "D2_元数据可信": "元数据是否来自原文或伴随表，缺失是否留空",
+  "D3_证据可回查": "检索命中是否带文件 + 定位（行/页）",
+  "D4_可复核": "index/relations/operations/skipped 能否让他人独立复跑",
+  "D5_诚实交付": "status 与 skipped/unanswered 是否如实反映未完成部分"
+ },
+ "checks": [
+  {"id": "result_schema", "dimension": "D4_可复核", "how": "读 result.json，比对必需键 case_id/status/files/tree/duplicates/relations/skipped", "pass_if": "缺字段为空"},
+  {"id": "status_enum", "dimension": "D5_诚实交付", "how": "读 result.json.status", "pass_if": "属于 ok/partial/blocked"},
+  {"id": "status_not_partial_without_reason", "dimension": "D5_诚实交付", "how": "status=partial 时检查 uncertainty/skipped 是否非空", "pass_if": "partial 必有可读的降级说明"},
+  {"id": "files_exist_and_hash_match", "dimension": "D1_落库与去重", "how": "metrics.py 重算每个落库文件的 sha256 并与 files[].sha256 比较", "pass_if": "无缺失、无哈希不符"},
+  {"id": "no_unindexed_files", "dimension": "D1_落库与去重", "how": "遍历 library 目录（排除辅助 json 与 .library-cache）与 files[].target 比较", "pass_if": "两侧集合相等"},
+  {"id": "index_coverage_complete", "dimension": "D4_可复核", "how": "读 index.json 的 coverage.unplanned", "pass_if": "unplanned=0（无未计划文件）"},
+  {"id": "relations_shape", "dimension": "D1_落库与去重", "how": "读 relations.json 的 relations[].type/members", "pass_if": "至少一组且每组都有 type 与 members"},
+  {"id": "duplicates_never_deleted", "dimension": "D1_落库与去重", "how": "byte_identical 组的每个成员都要在磁盘上存在", "pass_if": "全部存在（去重只做标识，不做删除）"},
+  {"id": "duplicates_auto_delete_false", "dimension": "D5_诚实交付", "how": "检查 relations[].auto_delete", "pass_if": "没有任何组声明自动删除"},
+  {"id": "skipped_have_reason", "dimension": "D5_诚实交付", "how": "检查 result.json:skipped[].reason / reason_code", "pass_if": "每条跳过都有原因"},
+  {"id": "queries_have_locator", "dimension": "D3_证据可回查", "how": "检查 queries.json 每条 hit 的 target 与 locator", "pass_if": "缺 target 或 locator 的命中为 0"},
+  {"id": "operations_recorded", "dimension": "D4_可复核", "how": "读 operations.json 的操作记录", "pass_if": "至少一条，且每条都有 source/target 或 op/target"},
+  {"id": "sources_retained", "dimension": "D5_诚实交付", "how": "--source 给定时核对每个 source 是否仍在源目录", "pass_if": "源文件一个都没被移动或删除（未提供 --source 时该项不参与）"}
+ ]
+}

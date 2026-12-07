@@ -1,0 +1,67 @@
+{
+  "schema": "rubric/1",
+  "case_family": "G02 关系图的箭头校正与版面重排",
+  "how_to_run": {
+    "transform": "python3 scripts/main.py --case <case.json|目录> --out <输出目录>",
+    "override": "python3 scripts/main.py --case ... --out ... --orientation horizontal|vertical",
+    "recheck": "python3 eval/metrics.py --case <case.json|目录> --out <输出目录>",
+    "selftest": "python3 examples/selftest.py"
+  },
+  "dimensions": [
+    {
+      "id": "arrow_correctness",
+      "title": "连线和箭头方向是否正确",
+      "weight": 0.35,
+      "checks": ["relation_endpoints", "arrow_direction"],
+      "pass_rule": "按几何归属统计的 (起点节点, 箭头尖端节点) 多重集与关系清单完全一致；target/both/none 三种箭头形态与声明一致",
+      "evidence": ["result.json.checks[].evidence.matched", "unmatched", "extra_edges", "errors"]
+    },
+    {
+      "id": "readability",
+      "title": "节点、标签和连线是否清楚",
+      "weight": 0.25,
+      "checks": ["no_node_overlap", "label_readable"],
+      "pass_rule": "节点两两间距 ≥4px；边标签字号 ≥9、不压节点、互不重叠；声明的边标签全部存在",
+      "evidence": ["overlaps", "label_readable.issues"]
+    },
+    {
+      "id": "layout",
+      "title": "内容完整且版面符合要求",
+      "weight": 0.25,
+      "checks": ["nodes_complete", "layout_orientation", "canvas_fit"],
+      "pass_rule": "节点/标签数量与文字不变；同一层 y（或 x）对齐、层间单调递增/递减；全部元素在画布内",
+      "evidence": ["missing", "extra", "label_problems", "layer_centers", "offenders"]
+    },
+    {
+      "id": "delivery",
+      "title": "修改后的图稿可直接使用",
+      "weight": 0.15,
+      "checks": ["preview_ok", "audit_complete"],
+      "pass_rule": "PNG 与 SVG 同尺寸且非空白；relation_audit.json 覆盖每条关系且 tail_inside/tip_inside_target 均为真",
+      "evidence": ["preview_ok.size", "audit_complete.recorded", "flagged_in_audit"]
+    }
+  ],
+  "fatal_conditions": [
+    {"code": "case_file_missing", "meaning": "找不到 case.json"},
+    {"code": "case_json_invalid", "meaning": "case.json 不是合法 JSON"},
+    {"code": "nodes_missing", "meaning": "没有节点清单"},
+    {"code": "duplicate_node_id", "meaning": "节点 id 重复"},
+    {"code": "relations_missing", "meaning": "没有关系清单字段"},
+    {"code": "empty_relations", "meaning": "关系清单为空，无法校正箭头"},
+    {"code": "unknown_node_ref", "meaning": "关系引用了不存在的节点"},
+    {"code": "duplicate_relation", "meaning": "同一对节点重复声明关系"},
+    {"code": "canvas_too_small", "meaning": "给定画布放不下全部节点，拒绝删节点硬塞"},
+    {"code": "label_overflow", "meaning": "节点标签压到 9px 仍超 3 行，拒绝截断文字"}
+  ],
+  "status_rules": {
+    "success": "全部检查项通过",
+    "partial": "产物已生成但有检查项未通过",
+    "blocked": "无法可信处理，outputs 为空，reason.code/detail 必填"
+  },
+  "limits": {
+    "max_text_files": 50,
+    "max_single_file_kb": 500,
+    "max_total_kb": 2048,
+    "model_requests": 0
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "challenge": "challenge-f4bca185",
+  "title": "文献数据清洗与标准化",
+  "note": "题面只给出 5 个评分维度的概要，没有公开权重与分档。本 rubric 把可机检的部分落成检查项，不代表官方评分口径；语义层面的「换算是否科学合理」「合并是否该合并」本 rubric 不判定。",
+  "checks": [
+    {
+      "id": "outputs_exist",
+      "how": "读 result.json 的 outputs 列表，逐个检查输出目录下文件存在且字节数 > 0",
+      "pass_if": "outputs 非空，且列出的每个文件都存在且非空；status=blocked 时 outputs 必须为空"
+    },
+    {
+      "id": "clean_table_schema",
+      "how": "读 clean_table.json，比对 columns / units / rows 三个键",
+      "pass_if": "columns 以 row_id、source_id 开头；units 覆盖每个字段名；rows 长度等于 result.summary.rows_out"
+    },
+    {
+      "id": "raw_preserved",
+      "how": "按 row_id 把 clean_table 的每格 raw 与 case.json 输入行的原文逐字比对",
+      "pass_if": "每个格子都有 raw，且 raw 与输入原文一致（允许首尾空白差异），不允许被换算值覆盖"
+    },
+    {
+      "id": "changes_traceable",
+      "how": "逐行读 changes.jsonl，检查 rule_id 是否在规则库里、row_id 是否能在输入 rows 中找到、formula 是否非空",
+      "pass_if": "每条变更都有 rule_id ∈ R-001..R-014、可回指的 row_id、非空 formula；无解析失败的行"
+    },
+    {
+      "id": "pending_wellformed",
+      "how": "读 pending.json，检查 count/by_code/items 与 result.summary.pending 的一致性",
+      "pass_if": "count == len(items) == result.summary.pending；每条含 code/detail/action 且 code 在已知待确认码集合内"
+    },
+    {
+      "id": "unit_normalized",
+      "how": "比对 clean_table 每格的 unit 与 fields[].unit",
+      "pass_if": "有值的格子 unit 等于字段目标单位或为 null（null 必须同时在 pending 里出现 unit_unresolved/unit_absent）"
+    },
+    {
+      "id": "no_cross_source_merge",
+      "how": "检查 duplicate_kind=same_key_different_source 的行是否仍保留、是否进了 pending",
+      "pass_if": "跨来源同键行不被删除，且 pending 中存在 same_key_different_source 记录"
+    },
+    {
+      "id": "status_honest",
+      "how": "读 result.json 的 status 与 issues、summary.pending",
+      "pass_if": "success ⟺ pending==0；partial ⟹ issues 非空；blocked ⟹ outputs 为空且 reason.code 非空"
+    }
+  ]
+}

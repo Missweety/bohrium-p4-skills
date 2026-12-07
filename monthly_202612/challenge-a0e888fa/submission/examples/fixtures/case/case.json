@@ -1,0 +1,9 @@
+{
+ "case_id": "synth-dq-001",
+ "task": "合成夹具：按清洗工单清洗合成表并产出字段级质检报告。",
+ "output_contract": {
+  "fields": ["case_id", "status", "result_table", "rules_file", "change_log", "dq_report",
+             "data_snapshot", "metrics", "anomalies", "code_path", "uncertainty", "limits"]
+ },
+ "fixture_note": "合成夹具（非真实数据），由本包 examples/selftest.py 调用，data.csv 全部为虚构数值"
+}

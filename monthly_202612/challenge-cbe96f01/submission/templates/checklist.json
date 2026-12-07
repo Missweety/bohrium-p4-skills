@@ -1,0 +1,20 @@
+{
+ "name": "交付前自检清单",
+ "how_to_use": "逐项对照实际产物勾选；未勾选项不得在汇报中写“已完成/已验证”。证据列指向具体文件与字段。",
+ "items": [
+  {"id": "C1", "group": "契约", "check": "SKILL.md 有 name/description/version 2.0.0 与触发场景、输入、输出、一条命令、失败态、能力边界、自检七段", "evidence": "SKILL.md 段落标题"},
+  {"id": "C2", "group": "契约", "check": "references/output-contract.md 含“产物|是否必需|字段|生成条件”表，且末尾写明未确认项", "evidence": "references/output-contract.md 表格与末段"},
+  {"id": "C3", "group": "入口", "check": "scripts/audit.py 三个子命令在合成夹具上真实运行，无 ImportError/语法错", "evidence": "examples/_out/positive/run.log"},
+  {"id": "C4", "group": "正例", "check": "正例 status=success 且 validation.passed=true", "evidence": "output/result.json:status、output/validation.json:passed"},
+  {"id": "C5", "group": "负例", "check": "空材料目录被拒（退出码非 0，status=failed）", "evidence": "selftest 负例1 输出"},
+  {"id": "C6", "group": "负例", "check": "残留自动候选被 selfcheck 拒绝（passed=false）", "evidence": "selftest 负例2 输出"},
+  {"id": "C7", "group": "拒绝码", "check": "两个负例的拒绝码与 references/blocked-reasons.md 表一致", "evidence": "blocked-reasons.md 第 1/19 行"},
+  {"id": "C8", "group": "产物", "check": "result.json / validation.json / review-report.md / evidence.json / selfcheck.json 全部落盘", "evidence": "examples/_out/positive/output/ 与 work/ 目录列表"},
+  {"id": "C9", "group": "字段", "check": "result.findings[].severity 为 major/minor/informational，evidence 每题含 source_id/locator/quote/sha256", "evidence": "eval/metrics.py:finding_enums,evidence_bound_to_source"},
+  {"id": "C10", "group": "可复核", "check": "证据 quote 逐字出现在所引段落，双侧来源齐备", "evidence": "eval/metrics.py:bilateral_evidence"},
+  {"id": "C11", "group": "红线", "check": "包内无 /Users 绝对路径、无 token/密钥/个人信息", "evidence": "scripts/pack.py 与 grep 结果"},
+  {"id": "C12", "group": "红线", "check": "文本文件 ≤50、单文件 ≤500KB、总计 ≤2MB", "evidence": "scripts/pack.py 输出的 files/text_files/largest"},
+  {"id": "C13", "group": "诚实", "check": "README 的“未验证”逐条列出，未运行的检查不写“已验证”，不声明“已通过官方评测”", "evidence": "README.md 未验证 小节"},
+  {"id": "C14", "group": "诚实", "check": "README 含复用/新写/未验证三部分", "evidence": "README.md 三个小节标题"}
+ ]
+}

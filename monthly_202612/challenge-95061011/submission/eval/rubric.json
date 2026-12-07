@@ -1,0 +1,52 @@
+{
+  "challenge": "challenge-95061011",
+  "title": "多文档比较与整合",
+  "note": "题面只给出维度概要，没有公开权重与分档。本 rubric 只覆盖可机检的部分，语义层面「两篇论文的方法是否真的可比」不由本文件判定。",
+  "checks": [
+    {
+      "id": "result_exists",
+      "how": "检查输出目录下的 result.json 是否存在且可解析",
+      "pass_if": "result.json 存在、为 JSON 对象、含 case_id 与 status"
+    },
+    {
+      "id": "contract_complete",
+      "how": "读 result.json 的 contract_check，与 case.json 的 output_contract 比对",
+      "pass_if": "contract_check.required 非空且 contract_check.missing 为空数组"
+    },
+    {
+      "id": "documents_identified",
+      "how": "读 result.json 的 comparison.documents[].source_document_id",
+      "pass_if": "每个文档都有 source_document_id，且与 comparison.matrix 的列名一致"
+    },
+    {
+      "id": "matrix_covers_all_docs",
+      "how": "读 comparison.rows[].cells 的键，与 documents 列表比对",
+      "pass_if": "至少一行；每个单元格的键都在 documents 里；不出现凭空多出的文档列"
+    },
+    {
+      "id": "anchors_present",
+      "how": "遍历所有 status=reported 的单元格，检查 paragraph_id 与 quote",
+      "pass_if": "每个 reported 单元格都有非空 paragraph_id 与 quote"
+    },
+    {
+      "id": "quote_verbatim",
+      "how": "把单元格 value 与 quote 都去空白转小写后比对",
+      "pass_if": "每个有值的 reported 单元格，value 是 quote 的连续子串"
+    },
+    {
+      "id": "no_fabricated_value",
+      "how": "检查 status 为 not_reported / extraction_failed 的单元格",
+      "pass_if": "这些单元格的 value 为空，不填 0、不填近似句"
+    },
+    {
+      "id": "csv_matches_json",
+      "how": "读 comparison_matrix.csv 的行数与表头，与 comparison.rows 比对",
+      "pass_if": "CSV 行数等于矩阵行数；表头包含每个文档的 value/paragraph_id 列"
+    },
+    {
+      "id": "status_honest",
+      "how": "读 result.json 的 status 与 limits",
+      "pass_if": "status 取 success/partial/failed 之一；非 success 时 limits 非空"
+    }
+  ]
+}

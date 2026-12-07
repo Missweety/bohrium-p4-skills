@@ -1,0 +1,19 @@
+{
+ "skill": "multistep-analysis-evidence",
+ "version": "2.0.0",
+ "scope": "只针对本包 examples/selftest.py 生成的正例产物复算；不代表平台评分口径。",
+ "checks": [
+  {"id": "result_status", "how": "读取 output/result.json 的 status", "pass_if": "status == 'success'"},
+  {"id": "contract_fields", "how": "逐个比对 case.json.output_contract.fields 与 result.json 的键", "pass_if": "字段全部存在且非 null"},
+  {"id": "case_id_consistency", "how": "比对 result.json.case_id 与夹具 case_id", "pass_if": "相等"},
+  {"id": "artifacts_present", "how": "检查 report.md/figure.png/results-table.csv/statistics.json/change-log.json/cleaned.csv/snapshot.json", "pass_if": "七个全部存在"},
+  {"id": "figure_png_valid", "how": "读 PNG 魔数并检查文件大小 >4096 字节", "pass_if": "签名合法且非空图"},
+  {"id": "statistics_recompute", "how": "用源 CSV 按 groups 顺序重算 Welch 的 difference/se/df/t 并与 statistics 比较（容差 1e-6）", "pass_if": "四项全部一致"},
+  {"id": "ci_contains_estimate", "how": "检查 ci95 有序且包含点估计", "pass_if": "low<high 且 low≤diff≤high"},
+  {"id": "p_consistent_with_ci", "how": "检查 p∈[0,1] 且 (p<0.05) 与 ci95 是否跨 0 一致", "pass_if": "两者同时成立"},
+  {"id": "results_table_traceable", "how": "读取 results-table.csv 的 method 与 n，与 statistics 比较", "pass_if": "method='Welch t' 且 n 字符串一致"},
+  {"id": "report_mentions_method", "how": "在 report.md 中查找检验名与 p", "pass_if": "含 'Welch' 且非空"},
+  {"id": "snapshot_hash", "how": "重算源 data.csv 的 sha256，检查是否记录在 snapshot.json", "pass_if": "记录一致"},
+  {"id": "result_snapshot_hash", "how": "重算 result.json 的 sha256 与 result_snapshot.sha 比较", "pass_if": "哈希一致"}
+ ]
+}

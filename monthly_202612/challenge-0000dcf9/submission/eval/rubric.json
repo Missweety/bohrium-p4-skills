@@ -1,0 +1,66 @@
+{
+  "schema": "rubric/1",
+  "case_family": "G03 局部修改与连续版本保护",
+  "how_to_run": {
+    "transform": "python3 scripts/main.py --case <case.json|目录> --out <输出目录>",
+    "recheck": "python3 eval/metrics.py --case <case.json|目录> --out <输出目录>",
+    "selftest": "python3 examples/selftest.py"
+  },
+  "dimensions": [
+    {
+      "id": "target_edit",
+      "title": "指定的部分是否改好",
+      "weight": 0.35,
+      "checks": ["target_changed"],
+      "pass_rule": "目标区域内改动像素 ≥ max(12, 区域面积 1%)；颜色类修改的改动像素均值与要求色的 RGB 距离 ≤ 70",
+      "evidence": ["checks[].evidence.rounds[].changed_pixels", "mean_changed_color", "color_distance"]
+    },
+    {
+      "id": "protection",
+      "title": "不该改的地方是否保持原样",
+      "weight": 0.3,
+      "checks": ["protected_intact", "outside_untouched"],
+      "pass_rule": "保护区逐像素等于底图；目标+保护之外的改动像素数必须为 0",
+      "evidence": ["checks[].evidence.protected_boxes", "per_round.outside_changed_pixels"]
+    },
+    {
+      "id": "version_chain",
+      "title": "是否保留前几轮已确认的修改",
+      "weight": 0.25,
+      "checks": ["version_inheritance"],
+      "pass_rule": "每轮底图 == 上一轮输出（sha 链闭合）；此前各轮目标区域在当前结果里的均值漂移 ≤ 40",
+      "evidence": ["chain[].sha256", "drift_issues"]
+    },
+    {
+      "id": "delivery",
+      "title": "修改效果与交付文件是否符合要求",
+      "weight": 0.1,
+      "checks": ["canvas_consistent", "deliverables"],
+      "pass_rule": "各版本图幅一致；每轮都有 before/after 对照图；edit_log 里的 result_sha256 与实际文件一致",
+      "evidence": ["canvas_consistent.issues", "deliverables.issues"]
+    }
+  ],
+  "fatal_conditions": [
+    {"code": "case_file_missing", "meaning": "找不到 case.json"},
+    {"code": "case_json_invalid", "meaning": "case.json 不是合法 JSON"},
+    {"code": "versions_invalid", "meaning": "版本条目缺少 id"},
+    {"code": "rounds_missing", "meaning": "没有修改轮次"},
+    {"code": "region_invalid", "meaning": "修改/保护区域越界或宽高非正（不裁剪）"},
+    {"code": "unsupported_change", "meaning": "修改类型不在支持范围"},
+    {"code": "asset_missing", "meaning": "asset_replace 的素材文件不存在"},
+    {"code": "unknown_base_version", "meaning": "指定的底图版本不存在"},
+    {"code": "stale_base_version", "meaning": "本轮没有基于上一轮已确认的结果（会丢改动）"},
+    {"code": "base_image_missing", "meaning": "底图文件不存在或无法读取"}
+  ],
+  "status_rules": {
+    "success": "全部检查项通过",
+    "partial": "产物已生成但有检查项未通过",
+    "blocked": "无法可信处理，outputs 为空，reason.code/detail 必填"
+  },
+  "limits": {
+    "max_text_files": 50,
+    "max_single_file_kb": 500,
+    "max_total_kb": 2048,
+    "model_requests": 0
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "G04-demo-bilingual",
+  "task": "修正拼写与单位写法（Nucleas→Nucleus、ATP synthesys→ATP synthesis、5 um→5 µm），输出中英双语版本，并保证图形与指示关系不变",
+  "figure": "figure.svg",
+  "language_mode": "bilingual",
+  "labels": [
+    {
+      "id": "L1",
+      "find": "Nucleas",
+      "text": {
+        "zh": "细胞核",
+        "en": "Nucleus"
+      },
+      "box": [
+        110,
+        214,
+        200,
+        52
+      ],
+      "note": "拼写错误 + 需要双语"
+    },
+    {
+      "id": "L2",
+      "find": "ATP synthesys",
+      "text": {
+        "zh": "ATP 合成",
+        "en": "ATP synthesis"
+      },
+      "box": [
+        450,
+        208,
+        180,
+        62
+      ],
+      "note": "拼写错误 + 长标签换行"
+    },
+    {
+      "id": "L3",
+      "find": "5 um",
+      "text": {
+        "zh": "5 µm",
+        "en": "5 µm"
+      },
+      "box": [
+        70,
+        300,
+        150,
+        46
+      ],
+      "note": "单位符号 µm 修正；中英同形只排一行"
+    }
+  ],
+  "rules": {
+    "font_family": "Arial",
+    "min_font_size": 9,
+    "max_lines": 4,
+    "line_height": 1.25,
+    "padding": 4
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "name": "交付前自检清单（14 项）",
+ "how_to_use": "逐项对照实际产物勾选；未勾选项不得在汇报里写成“已完成”。括号内为可复核位置。",
+ "items": [
+  {"id": "C1", "group": "契约", "check": "SKILL.md 有 name / description / version: 2.0.0 三个 frontmatter 键", "where": "SKILL.md:1-5"},
+  {"id": "C2", "group": "契约", "check": "SKILL.md 七段齐全：触发场景 / 输入 / 输出 / 一条命令 / 失败态 / 能力边界 / 自检", "where": "SKILL.md 二级标题"},
+  {"id": "C3", "group": "契约", "check": "references/output-contract.md 有产物表且末尾列出“未经官方样例确认”的字段", "where": "references/output-contract.md"},
+  {"id": "C4", "group": "运行", "check": "kernel init/index、design_checklist、failure_chain、kernel emit/check 全部 rc=0", "where": "examples/_out/journal.jsonl"},
+  {"id": "C5", "group": "运行", "check": "正例通过：examples/selftest.py 打印“N 项断言，0 项失败”", "where": "examples/_out/run.log"},
+  {"id": "C6", "group": "运行", "check": "负例被拒：缺 case.json 时 status=blocked、方案单薄时 design_checklist rc≠0", "where": "examples/_out/negative_*/"},
+  {"id": "C7", "group": "运行", "check": "拒绝码正确：contract.json 含 case.json not found；checklist.json errors 含 versions < 3 与 risks < 3", "where": "references/blocked-reasons.md 对照"},
+  {"id": "C8", "group": "产物", "check": "产物齐全：result.json、plan.md、plan.json、checklist.md、basis_table.csv、failure_chain.md", "where": "examples/_out/positive/"},
+  {"id": "C9", "group": "产物", "check": "字段类型正确：plan 为对象、plan_versions/parameter_basis/risks 为数组、resource_arithmetic 为对象", "where": "result.json"},
+  {"id": "C10", "group": "安全", "check": "包内文本无本机绝对路径（绝对路径前缀）与本机用户名", "where": "全包 grep"},
+  {"id": "C11", "group": "安全", "check": "包内无 token / 密钥 / 个人信息；GITHUB_URL.txt 首行为公开仓库地址", "where": "GITHUB_URL.txt"},
+  {"id": "C12", "group": "资源", "check": "文本文件 ≤ 50 个、单文件 ≤ 500KB、总计 ≤ 2MB（pack.py 输出 pass=true）", "where": "dist/*.zip.manifest.json"},
+  {"id": "C13", "group": "诚实", "check": "README.md 的“未验证”一节逐条列出未在真实平台验证的事项", "where": "README.md"},
+  {"id": "C14", "group": "诚实", "check": "README 三分齐备：复用、新写、未验证三节都存在，且未声称已通过官方评测", "where": "README.md"}
+ ]
+}

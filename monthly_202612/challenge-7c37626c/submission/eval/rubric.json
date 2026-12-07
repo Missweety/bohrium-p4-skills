@@ -1,0 +1,67 @@
+{
+  "challenge": "challenge-7c37626c",
+  "title": "公式解析与数学推理",
+  "note": "题面只给出四个关注点的概要，没有公开权重。本 rubric 只覆盖可机检项；「转写的 LaTeX 是否数学上等价」「推导是否物理合理」不由本文件判定。",
+  "checks": [
+    {
+      "id": "result_exists",
+      "how": "读输出目录的 result.json",
+      "pass_if": "文件存在、为 JSON 对象、可解析"
+    },
+    {
+      "id": "contract_fields",
+      "how": "检查 case_id/status/answer/structured/evidence/uncertainty/limits 七个键",
+      "pass_if": "七个键全部存在（limits 允许空字符串但键必须在）"
+    },
+    {
+      "id": "status_enum",
+      "how": "读 result.json.status",
+      "pass_if": "取值属于 ok/success/partial/blocked/refused"
+    },
+    {
+      "id": "case_id_echoed",
+      "how": "比对 result.case_id 与输入 case.json 的 case_id（提供 --case 时）",
+      "pass_if": "两者逐字相同"
+    },
+    {
+      "id": "formulas_present",
+      "how": "读 structured.formulas 的长度与 id 列表",
+      "pass_if": "非空，且 id 全局唯一"
+    },
+    {
+      "id": "transcribed_has_latex",
+      "how": "遍历 status 为 transcribed/extracted 的公式",
+      "pass_if": "每条都有非空 latex"
+    },
+    {
+      "id": "insufficient_stays_empty",
+      "how": "遍历 status=insufficient_evidence 的公式",
+      "pass_if": "latex 为空字符串（不补造公式）"
+    },
+    {
+      "id": "symbols_wellformed",
+      "how": "检查 structured.symbols 每项都有 symbol 与 unit 键（unit 可为 null）",
+      "pass_if": "符号表非空且无缺键项"
+    },
+    {
+      "id": "evidence_anchored",
+      "how": "检查 evidence[] 每项是否有 quote 与 locator",
+      "pass_if": "evidence 非空，且无缺引文或定位的条目"
+    },
+    {
+      "id": "formula_check_pass",
+      "how": "读 formula_check.json 的 verdict 与 errors",
+      "pass_if": "verdict=pass 且 errors 为空数组"
+    },
+    {
+      "id": "quote_check_pass",
+      "how": "读 quote_check.json 的 verdict",
+      "pass_if": "verdict=pass"
+    },
+    {
+      "id": "status_honest",
+      "how": "读 status 与 limits",
+      "pass_if": "status=partial 时 limits 非空；status=ok 时 formula_check.verdict=pass"
+    }
+  ]
+}

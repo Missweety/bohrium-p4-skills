@@ -1,0 +1,11 @@
+{
+  "case_id": "C01",
+  "draft": {"paragraphs": [
+    {"para_id": "D1", "text": "尽管本研究为非随机设计、存在一定局限，但已尽量控制适应证差异。"}
+  ]},
+  "research_record": {
+    "design": "非随机对照设计",
+    "reported_limitations": ["非随机设计"],
+    "negative_findings": []
+  }
+}

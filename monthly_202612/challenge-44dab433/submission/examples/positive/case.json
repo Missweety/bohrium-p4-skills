@@ -1,0 +1,21 @@
+{
+  "case_id": "C01",
+  "language": "zh",
+  "draft": {
+    "paragraphs": [
+      {"para_id": "D1", "text": "本研究观察到干预组症状评分下降 2.4 分，对照组下降 1.1 分。"},
+      {"para_id": "D2", "text": "尽管本研究存在一定的局限性，但结果仍具有一定参考价值。"},
+      {"para_id": "D3", "text": "可能还存在其他未测量的混杂因素，未来仍需要更多大样本研究。"},
+      {"para_id": "D4", "text": "本研究样本仅来自单一中心，结论外推需谨慎。"},
+      {"para_id": "D5", "text": "未观察到严重不良事件，但不能排除偶然波动。"}
+    ]
+  },
+  "research_record": {
+    "design": "非随机对照设计",
+    "reported_limitations": ["样本仅来自单一中心"],
+    "negative_findings": ["未观察到严重不良事件"],
+    "recommendations": ["后续可在多中心验证"]
+  },
+  "edit_requirements": {"deliver": "full_text", "keep_negative_results": true},
+  "notes": "公开开发用夹具，非固定案例答案。"
+}

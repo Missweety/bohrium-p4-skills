@@ -1,0 +1,62 @@
+{
+ "challenge": "challenge-2dd1f64c",
+ "title": "文献筛选与智能排序",
+ "note": "题面只给 5 条维度概要，无公开权重；本 rubric 把可机检的部分落成复算项，不代表官方评分口径。",
+ "checks": [
+  {
+   "id": "result_json_exists",
+   "how": "读取 <out>/result.json，解析为 JSON 对象",
+   "pass_if": "文件存在且是合法 JSON 对象"
+  },
+  {
+   "id": "status_enum",
+   "how": "读取 result.json.status",
+   "pass_if": "取值属于 ok/success/partial/blocked/refused"
+  },
+  {
+   "id": "ranked_count_equals_merged",
+   "how": "csv 之外再比对 len(result.ranked_candidates) 与 result.dedup_summary.merged_records",
+   "pass_if": "两者相等（排序必须覆盖全部合并后记录，不只前 k）"
+  },
+  {
+   "id": "every_ranked_has_locator",
+   "how": "遍历 ranked_candidates，检查 source.file 与 source.row",
+   "pass_if": "每条都有非空文件名与行号"
+  },
+  {
+   "id": "score_decomposable",
+   "how": "逐条把 score_parts 三项相加，与 score 比较（容差 1e-6）",
+   "pass_if": "全部相等（四舍五入残差已并入最大项）"
+  },
+  {
+   "id": "rank_layered_by_decision",
+   "how": "比较保留/待定项的最大 rank 与排除项的最小 rank",
+   "pass_if": "排除项整体排在保留/待定之后，不出现位次靠后但分数更高"
+  },
+  {
+   "id": "dedup_count_consistent",
+   "how": "读取 dedup_summary.input_records 与 merged_records",
+   "pass_if": "0 < merged_records <= input_records"
+  },
+  {
+   "id": "recall_denominator_from_known",
+   "how": "用 case.json 的 known_relevant 条数重算 recall_at_k = hit_at_k / known_total",
+   "pass_if": "重算值与 result.recall_check.recall_at_k 一致；无已知集时应为 null"
+  },
+  {
+   "id": "ranked_csv_matches_json",
+   "how": "逐行读 ranked_candidates.csv 并与 ranked_candidates 计数/列名比对",
+   "pass_if": "行数相等且含 rank/decision/score/title 列"
+  },
+  {
+   "id": "report_has_review_sections",
+   "how": "在 screening_report.md 中检索结论、排序、复核口径三个小节标题",
+   "pass_if": "三个关键字都存在"
+  },
+  {
+   "id": "validation_all_pass",
+   "how": "读取 result.validation.checks[].pass",
+   "pass_if": "数组非空且全部为 true"
+  }
+ ]
+}

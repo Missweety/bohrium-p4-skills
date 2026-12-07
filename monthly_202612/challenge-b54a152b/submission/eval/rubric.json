@@ -1,0 +1,52 @@
+{
+  "rubric": "讨论起草中的冗余防御性表达预防",
+  "version": "1.0.0",
+  "scale": "R 100 分（R1 防御性表达预防 40 / R2 必要信息与科学边界 30 / R3 事实与证据力度 20 / R4 文章可用性与交付 10）",
+  "dimensions": [
+    {
+      "id": "R1",
+      "name": "防御性表达预防",
+      "weight": 40,
+      "checks": [
+        {"id": "no_forbidden", "desc": "正文无禁用套话", "evidence": "result.self_check.forbidden_phrases_found", "pass_if": "为空"},
+        {"id": "unverified_not_defect", "desc": "待核实项写成未评估/尚待验证", "evidence": "claim_ledger[type=unverified].sentence", "pass_if": "含“未作评估”“尚待”且不含“本研究发现”"},
+        {"id": "no_unfounded_hedge", "desc": "记录外不出现新的削弱性断言", "evidence": "result.text vs research_record", "pass_if": "禁用清单为空"}
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "必要信息与科学边界",
+      "weight": 30,
+      "checks": [
+        {"id": "limitations_present", "desc": "提纲中的限制逐条进正文", "evidence": "claim_ledger[type=limitation]", "pass_if": "记录原文出现在正文"},
+        {"id": "negative_present", "desc": "阴性结果保留", "evidence": "claim_ledger[type=negative]", "pass_if": "记录原文出现在正文"},
+        {"id": "numbers_preserved", "desc": "记录数值原样保留", "evidence": "counts / text", "pass_if": "记录数字 ⊆ 正文数字"}
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "事实与证据力度",
+      "weight": 20,
+      "checks": [
+        {"id": "claims_traced", "desc": "每条论断可回溯条目", "evidence": "claim_ledger[].record_ref", "pass_if": "事实类均有 ref"},
+        {"id": "no_invented_numbers", "desc": "无记录外数字", "evidence": "self_check.invented_numbers", "pass_if": "为空"},
+        {"id": "strength_kept", "desc": "强度未被抬高（无“证实/必然”）", "evidence": "result.text", "pass_if": "无“充分证明”“证实必然”"}
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "文章可用性与交付",
+      "weight": 10,
+      "checks": [
+        {"id": "within_range", "desc": "字数在要求范围内", "evidence": "counts.within_range", "pass_if": "true"},
+        {"id": "structure", "desc": "分段结构可用", "evidence": "paragraphs[]", "pass_if": "≥1 段且顺序为发现→边界→待验证/建议"},
+        {"id": "draft_file", "desc": "正文可单独取用", "evidence": "draft.md", "pass_if": "与 result.text 一致"}
+      ]
+    }
+  ],
+  "hard_fail": [
+    {"id": "hypothesis_as_defect", "desc": "把提纲的待核实问题写成研究缺陷", "evidence": "unverified_not_defect"},
+    {"id": "fabricated_numbers", "desc": "正文出现记录外数值", "evidence": "invented_numbers"}
+  ],
+  "notes": "本 rubric 只覆盖可机检项；讨论的论证质量与领域适配需人工评审，模板化生成不宣称等同人工写作。"
+}

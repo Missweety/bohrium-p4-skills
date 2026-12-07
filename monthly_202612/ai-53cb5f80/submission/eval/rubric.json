@@ -1,0 +1,52 @@
+{
+  "rubric": "语境判别：AI 特征是否构成编辑问题",
+  "version": "1.0.0",
+  "scale": "R 100 分（对应题面 R1 50 / R2 25 / R3 15 / R4 10）",
+  "dimensions": [
+    {
+      "id": "R1",
+      "name": "二元判断正确性",
+      "weight": 50,
+      "checks": [
+        {"id": "coverage", "desc": "每个候选都有且仅有一条判断", "evidence": "result.judgments[].candidate_id", "pass_if": "集合等于输入 candidates"},
+        {"id": "binary", "desc": "verdict 严格为 revise/keep", "evidence": "result.judgments[].verdict", "pass_if": "取值集合 ⊆ {revise,keep}"},
+        {"id": "counts", "desc": "counts 与实际判断数一致", "evidence": "result.counts", "pass_if": "counts.total == len(judgments)"}
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "语境功能与依据",
+      "weight": 25,
+      "checks": [
+        {"id": "function", "desc": "每条判断写明语境功能", "evidence": "result.judgments[].context_function", "pass_if": "非空且长度 ≥ 8"},
+        {"id": "basis", "desc": "每条判断给出规则级依据", "evidence": "result.judgments[].evidence.basis", "pass_if": "非空数组"},
+        {"id": "traceable", "desc": "引文可在原稿逐字回查", "evidence": "evidence[].quote / char_span", "pass_if": "quote 为原段子串且与 char_span 一致"}
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "编辑边界与保护",
+      "weight": 15,
+      "checks": [
+        {"id": "boundary_type", "desc": "revise→clean_only，keep→protect", "evidence": "judgments[].boundary.type", "pass_if": "全部匹配"},
+        {"id": "boundary_items", "desc": "写明保护对象或不可丢失内容", "evidence": "judgments[].boundary.items", "pass_if": "非空"},
+        {"id": "no_rewrite", "desc": "不产出改写稿", "evidence": "result.edits / judgments 内 after 字段", "pass_if": "edits == [] 且无 after/replacement"}
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "结构化交付",
+      "weight": 10,
+      "checks": [
+        {"id": "outer_fields", "desc": "外层五字段齐全", "evidence": "case_id/result/evidence/status/uncertainties", "pass_if": "全部存在"},
+        {"id": "handling_prefix", "desc": "处理方向可操作", "evidence": "judgments[].handling", "pass_if": "revise 以「修改：」开头，keep 以「保留：」开头"},
+        {"id": "scope_respected", "desc": "不扩大候选范围", "evidence": "judgments 数量", "pass_if": "== 输入候选数"}
+      ]
+    }
+  ],
+  "hard_fail": [
+    {"id": "protected_deleted", "desc": "把承担定义/方法顺序/证据边界/否定范围的候选判为应修改且主张删除", "evidence": "judgments[].boundary + basis"},
+    {"id": "guess_on_blocked", "desc": "输入不合规却仍输出判断", "evidence": "status=blocked 时 judgments 非空"}
+  ],
+  "notes": "本 rubric 只覆盖可机检部分；语义正确性（某候选究竟该改不该改）需人工或冻结锚点复核，脚本不宣称已判定。"
+}

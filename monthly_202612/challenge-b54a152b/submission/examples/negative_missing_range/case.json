@@ -1,0 +1,11 @@
+{
+  "case_id": "C01",
+  "style": {"language": "zh", "section": "讨论"},
+  "research_record": {
+    "design": "单中心随机对照试验",
+    "findings": [{"id": "F1", "text": "干预组症状评分下降 2.4 分"}],
+    "negative_findings": [],
+    "limitations": []
+  },
+  "outline": [{"item_id": "O1", "type": "finding", "ref": "F1"}]
+}

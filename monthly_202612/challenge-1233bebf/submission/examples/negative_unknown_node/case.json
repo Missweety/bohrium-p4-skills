@@ -1,0 +1,13 @@
+{
+  "case_id": "G02-negative-unknown-node",
+  "task": "负例：关系清单引用了节点表里不存在的节点，无法判断该连到哪，应当拒绝。",
+  "nodes": [
+    {"id": "ligand", "label": "Extracellular ligand"},
+    {"id": "receptor", "label": "Membrane receptor"}
+  ],
+  "relations": [
+    {"id": "r1", "from": "ligand", "to": "receptor", "label": "binds"},
+    {"id": "r2", "from": "receptor", "to": "nucleus", "label": "translocates"}
+  ],
+  "layout": {"orientation": "vertical"}
+}

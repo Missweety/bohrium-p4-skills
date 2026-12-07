@@ -1,0 +1,6 @@
+{
+  "_note": "合成夹具：两条研究、按设计域逐域评级（含原文与定位），不是平台正式案例。",
+  "case_id": "synthetic-bace1c46-appraisal",
+  "output_contract": ["case_id", "status", "appraisal", "overall", "issues",
+                      "uncertainty", "limits", "changes"]
+}

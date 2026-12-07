@@ -1,0 +1,29 @@
+{
+  "case_id": "C01",
+  "style": {"language": "zh", "section": "讨论", "word_range": [80, 600], "tone": "学术"},
+  "research_record": {
+    "design": "单中心随机对照试验，纳入 128 例",
+    "findings": [
+      {"id": "F1", "text": "干预组症状评分较对照组下降 2.4 分（P=0.03）", "strength": "significant"},
+      {"id": "F2", "text": "干预组 4 周随访完成率为 92%", "strength": "descriptive"}
+    ],
+    "negative_findings": [
+      {"id": "N1", "text": "两组严重不良事件发生率无显著差异", "strength": "non_significant"}
+    ],
+    "limitations": [
+      {"id": "L1", "text": "样本仅来自单一中心，结论解释限于该机构人群"}
+    ],
+    "future_work": [
+      {"id": "W1", "text": "在多中心队列中重复验证该效应"}
+    ]
+  },
+  "outline": [
+    {"item_id": "O1", "type": "finding", "ref": "F1"},
+    {"item_id": "O2", "type": "finding", "ref": "F2"},
+    {"item_id": "O3", "type": "negative", "ref": "N1"},
+    {"item_id": "O4", "type": "limitation", "ref": "L1"},
+    {"item_id": "O5", "type": "unverified", "claim": "疗效是否受季节影响"},
+    {"item_id": "O6", "type": "recommendation", "ref": "W1"}
+  ],
+  "notes": "公开开发用夹具，非固定案例答案。"
+}

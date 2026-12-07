@@ -1,0 +1,12 @@
+{
+  "case_id": "G04-negative-overflow",
+  "task": "负例：可用宽度只有 38px、最小字号 12px，而文本很长。排不下不能截断文字，应当拒绝。",
+  "figure": "../positive/figure.svg",
+  "language_mode": "bilingual",
+  "labels": [
+    {"id": "L2", "find": "ATP synthesys",
+     "text": {"zh": "ATP 合成酶复合体亚基", "en": "ATP synthase complex subunit"},
+     "box": [450, 208, 38, 52]}
+  ],
+  "rules": {"font_family": "Arial", "min_font_size": 12, "max_lines": 2}
+}

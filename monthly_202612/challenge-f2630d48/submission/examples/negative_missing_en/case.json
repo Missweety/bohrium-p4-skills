@@ -1,0 +1,11 @@
+{
+  "case_id": "G04-negative-missing-en",
+  "task": "负例：要求输出英文版，但 L2 只给了中文文本。缺文本不能猜翻译，应当拒绝。",
+  "figure": "../positive/figure.svg",
+  "language_mode": "en",
+  "labels": [
+    {"id": "L1", "find": "Nucleas", "text": {"zh": "细胞核", "en": "Nucleus"}, "box": [110, 214, 200, 52]},
+    {"id": "L2", "find": "ATP synthesys", "text": {"zh": "ATP 合成"}, "box": [450, 208, 180, 62]}
+  ],
+  "rules": {"font_family": "Arial", "min_font_size": 9}
+}

@@ -1,0 +1,9 @@
+{
+ "case_id": "synth-stat-001",
+ "task": "合成夹具：比较三组生物量，给出效应量、区间与不越界的解释。",
+ "output_contract": {
+  "fields": ["case_id", "status", "result_table", "report", "metrics", "code_path",
+             "data_snapshot", "anomalies", "uncertainty", "limits"]
+ },
+ "fixture_note": "合成夹具（非真实数据），data.csv 全部为虚构数值"
+}

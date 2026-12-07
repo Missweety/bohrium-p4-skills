@@ -1,0 +1,29 @@
+{
+ "challenge": "challenge-c050aaed",
+ "title": "阅读批注与知识沉淀",
+ "version": "2.0.0",
+ "note": "题面只给维度与分值概要，无公开权重与自动评分；本 rubric 只覆盖可机检部分，不代表官方评分口径。",
+ "dimensions": {
+  "D1_批注可回原文": "每条批注是否有文件 + 页/坐标 + 类型 + 逐字引文",
+  "D2_锚点不猜": "找得到的引文要给字符区间，找不到的必须标出来",
+  "D3_笔记有据": "每条笔记是否有支撑批注；关联是否有依据",
+  "D4_可复核": "csv/json/审计报告是否与磁盘一致",
+  "D5_诚实交付": "status 与 needs_review / skipped 是否如实"
+ },
+ "checks": [
+  {"id": "contract_required_present", "dimension": "D4_可复核", "how": "读 case.json 的 output_contract.required，逐项检查 result.json", "pass_if": "缺字段为空"},
+  {"id": "status_enum", "dimension": "D5_诚实交付", "how": "读 result.json.status", "pass_if": "属于 ok/partial/blocked"},
+  {"id": "annotations_have_locator", "dimension": "D1_批注可回原文", "how": "检查 annotations[].doc_id 与 page/source_ref", "pass_if": "至少一条且无缺定位字段"},
+  {"id": "annotations_have_type", "dimension": "D1_批注可回原文", "how": "检查 annotations[].type", "pass_if": "每条都有类型（未知记 unknown，不允许空）"},
+  {"id": "exact_anchor_has_char_range", "dimension": "D2_锚点不猜", "how": "anchor.status=exact 时必须给 anchor.start", "pass_if": "违例数为 0"},
+  {"id": "anchor_counts_consistent", "dimension": "D2_锚点不猜", "how": "anchor_quality.counts 各项之和与 with_quote 比较", "pass_if": "两者相等"},
+  {"id": "notes_have_support", "dimension": "D3_笔记有据", "how": "检查 notes[].support 或 annotation_ids", "pass_if": "每条笔记都有支撑"},
+  {"id": "support_rows_locatable", "dimension": "D3_笔记有据", "how": "检查 support[] 的 annotation_id 与 page/anchor_status", "pass_if": "缺字段的支撑为 0"},
+  {"id": "accepted_links_have_basis", "dimension": "D3_笔记有据", "how": "检查 links[].accepted=true 的行是否给 basis/reason", "pass_if": "无依据的接受关联为 0"},
+  {"id": "search_results_locatable", "dimension": "D4_可复核", "how": "检查 search_results[].note_id/query", "pass_if": "至少一条且字段齐全"},
+  {"id": "internal_checks_pass", "dimension": "D5_诚实交付", "how": "读 result.json:validation.checks", "pass_if": "八项全部 pass"},
+  {"id": "csv_matches_json", "dimension": "D4_可复核", "how": "比较 annotations.csv / notes.csv 行数与 result.json 中数组长度", "pass_if": "两侧相等"},
+  {"id": "no_absolute_host_paths", "dimension": "D4_可复核", "how": "正则扫描 result.json 全文", "pass_if": "命中数为 0"},
+  {"id": "partial_matches_needs_review", "dimension": "D5_诚实交付", "how": "status 与 anchor_quality.needs_review 的一致性", "pass_if": "有 needs_review 时 status=partial，反之不虚标 partial"}
+ ]
+}

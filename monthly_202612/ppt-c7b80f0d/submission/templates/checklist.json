@@ -1,0 +1,20 @@
+{
+ "name": "交付前自检清单（14 项）",
+ "how_to_use": "逐项对照实际产物勾选；未勾选项不得在汇报里写成“已完成”。括号内为可复核位置。",
+ "items": [
+  {"id": "C1", "group": "契约", "check": "SKILL.md 有 name/description/version: 2.0.0，且触发场景/输入/输出/一条命令/失败态/能力边界/自检七段齐全", "evidence": "SKILL.md 一级标题"},
+  {"id": "C2", "group": "契约", "check": "references/output-contract.md 有“产物|是否必需|字段|生成条件”表，且末尾列出“以下字段未经官方样例确认”", "evidence": "references/output-contract.md 末段"},
+  {"id": "C3", "group": "契约", "check": "references/blocked-reasons.md 每个拒绝码一行，覆盖输入缺失/字段非法/依赖缺失/证据不足", "evidence": "references/blocked-reasons.md 表格行数 ≥ 8"},
+  {"id": "C4", "group": "入口", "check": "入口脚本可被 python3 直接调用，--help 或最小调用不报 ImportError", "evidence": "python3 scripts/kernel.py --help"},
+  {"id": "C5", "group": "运行", "check": "python3 examples/selftest.py 打印“N 项断言，M 项失败”，M=0", "evidence": "examples/_out/run.log 与终端输出"},
+  {"id": "C6", "group": "运行", "check": "负例 2 个都被拒绝：case.json 缺失、证据引文不在原文", "evidence": "examples/selftest.py 负例段输出"},
+  {"id": "C7", "group": "运行", "check": "拒绝码与 references/blocked-reasons.md 一致（case_json_missing / evidence_quote_mismatch）", "evidence": "negative_no_case/contract.json、negative_bad_quote/deck_check.json"},
+  {"id": "C8", "group": "产物", "check": "正例产出 result.json、deck_spec.json、deck.md、speaker_notes.md、timing.csv、selfcheck.json、deck_check.json", "evidence": "examples/_out/positive/"},
+  {"id": "C9", "group": "产物", "check": "三件套齐全：run.log、journal.jsonl、result_snapshot.sha", "evidence": "examples/_out/"},
+  {"id": "C10", "group": "字段", "check": "result.json 的 case_id 为字符串、status ∈ {ok,partial,blocked,refused}、slide_count 为整数、evidence_map 为数组", "evidence": "eval/metrics.py 输出"},
+  {"id": "C11", "group": "合规", "check": "包内无 /Users/ 绝对路径、无 token/密钥/个人信息", "evidence": "grep -rn '/Users/' submission/"},
+  {"id": "C12", "group": "合规", "check": "python3 scripts/pack.py 通过：文本文件 ≤50、单文件 ≤500KB、总计 ≤2MB", "evidence": "dist/ppt-c7b80f0d-v2.0.0.zip.manifest.json"},
+  {"id": "C13", "group": "诚实", "check": "README.md 的“未验证”逐条列出未在本机跑过的检查，没有把未运行写成已验证", "evidence": "README.md 第 3 节"},
+  {"id": "C14", "group": "诚实", "check": "README.md 同时写了“复用”“新写”“未验证”三部分，且未声称官方评测通过", "evidence": "README.md 全文"}
+ ]
+}

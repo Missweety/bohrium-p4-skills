@@ -1,0 +1,20 @@
+{
+ "skill": "research-data-cleaner",
+ "version": "2.0.0",
+ "scope": "只针对本包 examples/selftest.py 生成的正例产物复算；不代表平台评分口径。",
+ "checks": [
+  {"id": "result_status", "how": "读取 output/result.json 的 status", "pass_if": "status == 'ok'"},
+  {"id": "contract_fields", "how": "逐个比对 work/contract.json 声明的字段与 result.json 的键", "pass_if": "字段全部存在且非 null"},
+  {"id": "case_id_consistency", "how": "比对 result.json.case_id 与夹具 case_id", "pass_if": "相等"},
+  {"id": "row_balance", "how": "用 snapshot.rows_in - change_log 中 dedupe 行数，与 snapshot.rows_out、cleaned.csv 实读行数三方对照", "pass_if": "三者一致"},
+  {"id": "missing_after_matches_table", "how": "重数 cleaned.csv 中 value 列空单元格，与 metrics.missing_after.value 比较", "pass_if": "两者相等"},
+  {"id": "no_missing_sentinels", "how": "扫描 cleaned.csv 所有单元格是否仍含 -999/NA/null 等哨兵", "pass_if": "无残留"},
+  {"id": "outlier_flag_present", "how": "统计 cleaned.csv value_flag 非 0 行数，与 metrics.outlier_flags.value 比较", "pass_if": "≥1 且与 metrics 相等（只标记不删除）"},
+  {"id": "change_log_has_reason", "how": "检查 change_log.csv 每行的 before/after/reason 是否非空", "pass_if": "全部非空"},
+  {"id": "rules_cover_changed_fields", "how": "取 change_log 与 rules_table 的 field 列做集合比较", "pass_if": "change_log 的字段全部在 rules_table 中"},
+  {"id": "report_matches_table", "how": "在 dq_report.md 中查找 “行数 <rows_in> -> <rows_out>”", "pass_if": "字符串命中"},
+  {"id": "snapshot_hash", "how": "重算 case/data.csv 的 sha256 与 snapshot.sha256 比较", "pass_if": "哈希一致"},
+  {"id": "rollback_copy", "how": "读取 cleaned_unflagged.csv 行数与 cleaned.csv 比较", "pass_if": "行数相等"},
+  {"id": "result_snapshot_hash", "how": "重算 result.json 的 sha256 与 result_snapshot.sha 比较", "pass_if": "哈希一致"}
+ ]
+}

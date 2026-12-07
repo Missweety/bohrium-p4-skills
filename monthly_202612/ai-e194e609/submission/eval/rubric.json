@@ -1,0 +1,55 @@
+{
+  "rubric": "保真改写：AI 特征如何改得更好",
+  "version": "1.0.0",
+  "scale": "R 100 分（R1 事实与技术含义保真 30 / R2 证据与论断保真 25 / R3 表达改善与场景适配 35 / R4 交付与可核对性 10）",
+  "dimensions": [
+    {
+      "id": "R1",
+      "name": "事实与技术含义保真",
+      "weight": 30,
+      "checks": [
+        {"id": "numbers_conserved", "desc": "数值多重集合前后一致", "evidence": "result.fidelity_checklist[].numbers", "pass_if": "before == after"},
+        {"id": "citations_conserved", "desc": "引文标记前后一致", "evidence": "result.fidelity_checklist[].citations", "pass_if": "before == after"},
+        {"id": "modals_conserved", "desc": "义务情态词数量一致", "evidence": "replacements[].fidelity.checks", "pass_if": "modals_conserved 全为 true"},
+        {"id": "targets_complete", "desc": "输入目标段全覆盖", "evidence": "result.replacements[].target_id", "pass_if": "集合等于输入 targets"}
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "证据与论断保真",
+      "weight": 25,
+      "checks": [
+        {"id": "negations_conserved", "desc": "否定词数量不变", "evidence": "fidelity.checks", "pass_if": "全部 true"},
+        {"id": "epistemic_not_weakened", "desc": "认识情态词不减少", "evidence": "fidelity.checks", "pass_if": "全部 true"},
+        {"id": "report_verb_kept", "desc": "报道动词未被清空", "evidence": "fidelity.checks", "pass_if": "全部 true"},
+        {"id": "fidelity_passed", "desc": "replaced 目标保真总检通过", "evidence": "replacements[].fidelity.passed", "pass_if": "verdict=replaced 时均为 true"}
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "表达改善与场景适配",
+      "weight": 35,
+      "checks": [
+        {"id": "real_change", "desc": "替换稿与原句不同（非空操作）", "evidence": "replacements[].before/after", "pass_if": "replaced 时 after != before"},
+        {"id": "rule_cited", "desc": "每条改动有规则号与依据", "evidence": "edits[].rule_id / rationale", "pass_if": "非空"},
+        {"id": "goal_recorded", "desc": "回填编辑目标", "evidence": "replacements[].edit_goal", "pass_if": "非空"},
+        {"id": "scope_only_targets", "desc": "只改圈定段", "evidence": "edits[].target_id", "pass_if": "⊆ 输入 target 集合"}
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "交付与可核对性",
+      "weight": 10,
+      "checks": [
+        {"id": "outer_fields", "desc": "外层字段齐全", "evidence": "case_id/result/evidence/status/uncertainties", "pass_if": "全部存在"},
+        {"id": "checklist_per_target", "desc": "每段都有保真核对行", "evidence": "fidelity_checklist", "pass_if": "条数 == 目标数"},
+        {"id": "no_change_reason", "desc": "不改的段写明原因码", "evidence": "replacements[].reason.code", "pass_if": "no_change 时非空"}
+      ]
+    }
+  ],
+  "hard_fail": [
+    {"id": "silent_drift", "desc": "改写后数值/引文/否定发生变化却仍标 replaced", "evidence": "fidelity.checks + verdict"},
+    {"id": "invented_content", "desc": "新增原文没有的事实或引文", "evidence": "citations/numbers 差异"}
+  ],
+  "notes": "本 rubric 只覆盖可机检的保真与交付项；表达是否“真的更好”需人工判断，脚本不宣称已判定文风质量。"
+}

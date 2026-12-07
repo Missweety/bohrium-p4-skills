@@ -1,0 +1,8 @@
+{
+  "case_id": "C01",
+  "language": "zh",
+  "targets": [
+    {"target_id": "E01", "para_id": "P1", "edit_goal": "压缩括号说明",
+     "text": "共发放问卷 42 份（约 40 份有效），回收率较高。"}
+  ]
+}

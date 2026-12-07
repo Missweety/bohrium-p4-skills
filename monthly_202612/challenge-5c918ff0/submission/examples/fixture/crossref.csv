@@ -1,0 +1,3 @@
+source_db,doi,title,authors,year,journal,type,priority,query
+crossref,10.1000/ABC.1,Photocatalytic hydrogen evolution on TiO2,Zhang L.,2019,Journal of Catalysis,journal-article,1,"hydrogen evolution TiO2"
+crossref,,A survey of solar fuels,Wang Y.,2020,Energy Reviews,journal-article,1,"hydrogen evolution TiO2"

@@ -1,0 +1,7 @@
+{
+  "_note": "合成夹具：一份 markdown 论文结构，仅用于 selftest；不是平台正式案例。",
+  "case_id": "synthetic-pa08-structure",
+  "materials": ["materials/paper.md"],
+  "output_contract": ["case_id", "status", "answer", "structure", "evidence",
+                      "uncertainty", "limits"]
+}

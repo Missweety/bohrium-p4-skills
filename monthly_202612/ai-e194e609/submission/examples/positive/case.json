@@ -1,0 +1,17 @@
+{
+  "case_id": "C01",
+  "language": "zh",
+  "genre": "农学论文结果段",
+  "targets": [
+    {"target_id": "E01", "para_id": "P1", "edit_goal": "清理重复报道动词与强调导入语",
+     "text": "值得注意的是，结果表明，结果显示，处理组株高增加 12%。"},
+    {"target_id": "E02", "para_id": "P2", "edit_goal": "名词化改为动词并压缩冗余量词",
+     "text": "本研究对 42 份问卷进行了系统的分析，具有一定的代表性。"},
+    {"target_id": "E03", "para_id": "P3", "edit_goal": "未指定（检验无规则命中时是否原样保留）",
+     "text": "样本来自单一中心，纳入连续就诊患者。"},
+    {"target_id": "E04", "para_id": "P9", "edit_goal": "锁定段，不得改动",
+     "text": "值得注意的是，本段由作者锁定，不得改写。"}
+  ],
+  "locked_paragraphs": ["P9"],
+  "notes": "公开开发用夹具，非固定案例答案。"
+}

@@ -1,0 +1,11 @@
+{
+ "data": "data.csv",
+ "mode": "compare",
+ "features": ["biomass"],
+ "target": "treatment",
+ "basis": "两组生物量比较；treatment 为分组变量，独立样本，每个 sample_id 一行",
+ "missing_values": [""],
+ "drop_exact_duplicates": false,
+ "independent_units": true,
+ "seed": 17
+}

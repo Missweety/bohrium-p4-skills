@@ -1,0 +1,10 @@
+{
+ "case_id": "synth-ms-001",
+ "task": "合成夹具：比较两组生物量差异，给出效应量、区间与可复核的中间产物。",
+ "plan_file": "plan.json",
+ "output_contract": {
+  "fields": ["case_id", "status", "metrics", "report", "figure", "results_table",
+             "uncertainty", "change_log"]
+ },
+ "fixture_note": "合成夹具（非真实数据），data.csv 全部为虚构数值"
+}

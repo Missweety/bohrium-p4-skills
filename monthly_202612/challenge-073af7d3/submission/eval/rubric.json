@@ -1,0 +1,31 @@
+{
+ "challenge": "challenge-073af7d3",
+ "title": "研究前沿与趋势分析",
+ "version": "2.0.0",
+ "note": "题面只给维度与分值概要，无公开权重与自动评分；本 rubric 只覆盖可机检部分，不代表官方评分口径。",
+ "dimensions": {
+  "D1_筛选与去重": "筛选条件是否记录、排除是否给理由、重复是否保留来源",
+  "D2_逐篇可回查": "矩阵行是否有 source_id/文件/年份，引文是否逐字",
+  "D3_计数闭合": "counts 与 screening/matrix 是否一致",
+  "D4_出件完整": "report.md / matrix.csv / screening.csv 与 result.json 是否一致",
+  "D5_诚实交付": "缺年份/缺摘要/样本过少/中止是否写在 limits 与 uncertainty"
+ },
+ "checks": [
+  {"id": "result_schema", "dimension": "D5_诚实交付", "how": "读 result.json，比对必需顶层字段", "pass_if": "缺字段为空"},
+  {"id": "status_enum", "dimension": "D5_诚实交付", "how": "读 result.json.status", "pass_if": "属于 ok/success/partial/blocked"},
+  {"id": "partial_has_limits", "dimension": "D5_诚实交付", "how": "status=partial 时检查 limits", "pass_if": "limits 非空"},
+  {"id": "matrix_rows_locatable", "dimension": "D2_逐篇可回查", "how": "检查 evidence_matrix[].source_id/file/title", "pass_if": "至少一行且无缺字段"},
+  {"id": "matrix_rows_have_year_flag", "dimension": "D2_逐篇可回查", "how": "检查每行是否带 has_year/has_fulltext", "pass_if": "全部带标记"},
+  {"id": "screening_closure", "dimension": "D3_计数闭合", "how": "counts.included 与 screening.included、matrix 行数比较", "pass_if": "三者相等"},
+  {"id": "exclusion_has_reason", "dimension": "D1_筛选与去重", "how": "检查 screening.excluded[].reasons", "pass_if": "缺理由的排除为 0"},
+  {"id": "criteria_recorded", "dimension": "D1_筛选与去重", "how": "检查 screening.criteria 的键", "pass_if": "非空"},
+  {"id": "quotes_verbatim", "dimension": "D2_逐篇可回查", "how": "对每条 quotes[] 检查是否逐字出现在 source 文件里", "pass_if": "不匹配数为 0（抽取式结果 0 条引文即通过）"},
+  {"id": "internal_checks_all_true", "dimension": "D3_计数闭合", "how": "读 result.json:checks.metrics", "pass_if": "全部为 true"},
+  {"id": "deliverable_report.md", "dimension": "D4_出件完整", "how": "检查文件存在", "pass_if": "存在"},
+  {"id": "deliverable_matrix.csv", "dimension": "D4_出件完整", "how": "检查文件存在且行数等于矩阵行数", "pass_if": "行数一致"},
+  {"id": "deliverable_screening.csv", "dimension": "D4_出件完整", "how": "检查文件存在", "pass_if": "存在"},
+  {"id": "question_echoed", "dimension": "D5_诚实交付", "how": "检查 research_product.question", "pass_if": "非空"},
+  {"id": "no_invented_trends", "dimension": "D5_诚实交付", "how": "mode=review 时检查 research_product.trends", "pass_if": "为空（review 模式不得给趋势结论）"},
+  {"id": "no_absolute_host_paths", "dimension": "D4_出件完整", "how": "扫描作者撰写字段（排除 sources/evidence_matrix 的输入回显）", "pass_if": "命中数为 0"}
+ ]
+}

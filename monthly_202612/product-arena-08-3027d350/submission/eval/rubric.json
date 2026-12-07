@@ -1,0 +1,82 @@
+{
+ "challenge": "product-arena-08-3027d350",
+ "title": "文献文档解析与结构化提纲",
+ "note": "题面只给 5 条维度概要，无公开权重；本 rubric 覆盖可机检的结构闭合与定位可回溯，不代表官方评分口径。",
+ "checks": [
+  {
+   "id": "sections_json_exists",
+   "how": "读取 <out>/sections.json",
+   "pass_if": "存在且可解析"
+  },
+  {
+   "id": "documents_and_pages_counted",
+   "how": "读取 stats.documents 与 stats.pages",
+   "pass_if": "documents ≥ 1 且 pages ≥ 1"
+  },
+  {
+   "id": "block_counts_sum",
+   "how": "把 stats.block_counts 各类型相加，与 blocks 数组长度比较",
+   "pass_if": "相等（没有未计入的块）"
+  },
+  {
+   "id": "block_ids_sequential",
+   "how": "按 B0001、B0002… 逐块比对",
+   "pass_if": "编号连续且唯一"
+  },
+  {
+   "id": "locator_well_formed",
+   "how": "用 ^p(\\d+):L(\\d+)-L(\\d+)$ 匹配每个块的 lines，并检查起止不倒置",
+   "pass_if": "全部匹配且 start ≤ end"
+  },
+  {
+   "id": "line_range_within_page_bounds",
+   "how": "以每页出现过的最大行号为上界检查块行号",
+   "pass_if": "没有超出页面的行号"
+  },
+  {
+   "id": "section_levels_not_jumping",
+   "how": "比较相邻章节 level，并检查最小 level",
+   "pass_if": "每次最多降一级且 level ≥ 1"
+  },
+  {
+   "id": "heading_blocks_all_assigned",
+   "how": "遍历 type=heading 的块，检查 section 字段",
+   "pass_if": "每个标题块都归到某章"
+  },
+  {
+   "id": "section_block_counts_match",
+   "how": "按 blocks[].section 重新统计每章块数，与 sections[].blocks 比对",
+   "pass_if": "全部相等"
+  },
+  {
+   "id": "captions_kept_verbatim",
+   "how": "读取 type=caption 的块文本",
+   "pass_if": "都存在且非空（图表标题不被吞掉）"
+  },
+  {
+   "id": "no_absolute_paths",
+   "how": "检查 blocks[].file 与 sections[].file 是否以 / 开头",
+   "pass_if": "没有绝对路径（可迁移）"
+  },
+  {
+   "id": "locator_table_covers_blocks",
+   "how": "比较 locator_table.csv 行数与 blocks 数量",
+   "pass_if": "相等且每行有 block_id"
+  },
+  {
+   "id": "reading_order_risk_declared",
+   "how": "读取 stats.reading_order_risk",
+   "pass_if": "取值属于 low/medium/high（阅读顺序风险必须显式声明）"
+  },
+  {
+   "id": "result_contract_filled",
+   "how": "用 case.json.output_contract 检查 result.json",
+   "pass_if": "契约字段一个不缺"
+  },
+  {
+   "id": "evidence_has_locator",
+   "how": "遍历 result.evidence[]",
+   "pass_if": "每条都有 locator 与 quote"
+  }
+ ]
+}
