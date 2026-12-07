@@ -1,0 +1,7 @@
+Thermal Response of a Synthetic Composite
+Jane Doe
+Year: 2024
+Abstract
+The composite coating may reduce thermal resistance by 12% under steady conditions. The untreated coating increases the measured resistance at 350 K.
+Results
+The coated sample reduces the measured thermal resistance by 12% under steady conditions. The untreated sample increases the measured thermal resistance by 9% after aging.

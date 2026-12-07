@@ -1,0 +1,184 @@
+{
+  "version": "1.1.0",
+  "namespace": "https://w3id.org/pa09/vocab#",
+  "updated": "2026-11-06",
+  "notes": "Controlled predicate vocabulary for nanopublication drafting. IDs are stable; URIs are local (not dereferenceable) and are intended as a fixed scheme for this skill. Extend only by appending new IDs.",
+  "predicates": [
+    {
+      "id": "proposes",
+      "uri": "https://w3id.org/pa09/vocab#proposes",
+      "label": "proposes",
+      "aliases": ["propose", "introduce", "present", "describe"],
+      "semantic_type": "descriptive",
+      "inverse": "proposed_by",
+      "domain_hint": "model|method|work",
+      "range_hint": "model|method|architecture|approach",
+      "usage": "The paper puts forward a model, method or artefact."
+    },
+    {
+      "id": "reports",
+      "uri": "https://w3id.org/pa09/vocab#reports",
+      "label": "reports",
+      "aliases": ["report", "present", "show", "demonstrate", "find", "observe", "reveal", "indicate"],
+      "semantic_type": "reporting",
+      "inverse": "reported_by",
+      "domain_hint": "study|experiment|result",
+      "range_hint": "clause|result|finding",
+      "usage": "Reporting wrapper when a claim cannot be flattened into a single relation. Always flagged broad_reporting_clause and must be split or accepted explicitly during review."
+    },
+    {
+      "id": "uses",
+      "uri": "https://w3id.org/pa09/vocab#uses",
+      "label": "uses",
+      "aliases": ["use", "using", "relies on", "relying on", "based on", "based solely on"],
+      "semantic_type": "compositional",
+      "inverse": "used_by",
+      "domain_hint": "model|method|component",
+      "range_hint": "component|mechanism|data|technique",
+      "usage": "A model or method depends on a component or technique."
+    },
+    {
+      "id": "outperforms",
+      "uri": "https://w3id.org/pa09/vocab#outperforms",
+      "label": "outperforms",
+      "aliases": ["outperform", "surpass", "is superior to", "are superior to", "better than"],
+      "semantic_type": "comparative",
+      "inverse": "outperformed_by",
+      "domain_hint": "model|method",
+      "range_hint": "model|method|baseline",
+      "usage": "Comparative superiority on a stated benchmark; keep the benchmark in qualifiers."
+    },
+    {
+      "id": "higher_than",
+      "uri": "https://w3id.org/pa09/vocab#higher_than",
+      "label": "higher than",
+      "aliases": ["higher than", "greater than", "larger than"],
+      "semantic_type": "comparative",
+      "inverse": "lower_than",
+      "domain_hint": "metric|quantity",
+      "range_hint": "metric|quantity|baseline",
+      "usage": "Directional comparison; both operands must be explicit in the evidence span."
+    },
+    {
+      "id": "lower_than",
+      "uri": "https://w3id.org/pa09/vocab#lower_than",
+      "label": "lower than",
+      "aliases": ["lower than", "smaller than"],
+      "semantic_type": "comparative",
+      "inverse": "higher_than",
+      "domain_hint": "metric|quantity",
+      "range_hint": "metric|quantity|baseline",
+      "usage": "Directional comparison; both operands must be explicit in the evidence span."
+    },
+    {
+      "id": "achieves",
+      "uri": "https://w3id.org/pa09/vocab#achieves",
+      "label": "achieves",
+      "aliases": ["achieve", "attain", "reach", "establish", "set"],
+      "semantic_type": "quantitative",
+      "inverse": "achieved_by",
+      "domain_hint": "model|method",
+      "range_hint": "metric|quantity|result",
+      "usage": "A reported result value; the number and unit belong in qualifiers.quantities."
+    },
+    {
+      "id": "increases",
+      "uri": "https://w3id.org/pa09/vocab#increases",
+      "label": "increases",
+      "aliases": ["increase", "raise", "boost", "improve", "enhance"],
+      "semantic_type": "directional",
+      "inverse": "decreased_by",
+      "domain_hint": "model|method|factor",
+      "range_hint": "metric|quantity",
+      "usage": "A reported increase; do not use when the source only claims 'improvement' without a direction."
+    },
+    {
+      "id": "reduces",
+      "uri": "https://w3id.org/pa09/vocab#reduces",
+      "label": "reduces",
+      "aliases": ["reduce", "decrease", "lower", "inhibit"],
+      "semantic_type": "directional",
+      "inverse": "increased_by",
+      "domain_hint": "model|method|factor",
+      "range_hint": "metric|quantity",
+      "usage": "A reported decrease or reduction."
+    },
+    {
+      "id": "causes",
+      "uri": "https://w3id.org/pa09/vocab#causes",
+      "label": "causes",
+      "aliases": ["cause", "lead to", "result in"],
+      "semantic_type": "causal",
+      "inverse": "caused_by",
+      "domain_hint": "factor|mechanism|condition",
+      "range_hint": "effect|outcome",
+      "usage": "Reserve for explicit causal claims; correlational wording must use associated_with."
+    },
+    {
+      "id": "associated_with",
+      "uri": "https://w3id.org/pa09/vocab#associated_with",
+      "label": "associated with",
+      "aliases": ["associated with", "correlated with"],
+      "semantic_type": "association",
+      "inverse": "associated_with",
+      "domain_hint": "entity|factor",
+      "range_hint": "entity|factor|outcome",
+      "usage": "Association only. Never upgrade to causes without an explicit causal statement."
+    },
+    {
+      "id": "generalizes_to",
+      "uri": "https://w3id.org/pa09/vocab#generalizes_to",
+      "label": "generalizes to",
+      "aliases": ["generalize to", "transfer to", "is generalizable"],
+      "semantic_type": "scope",
+      "inverse": "generalized_from",
+      "domain_hint": "model|method",
+      "range_hint": "task|dataset|domain",
+      "usage": "Scope extension; record the target task/dataset in the object or qualifiers."
+    },
+    {
+      "id": "requires",
+      "uri": "https://w3id.org/pa09/vocab#requires",
+      "label": "requires",
+      "aliases": ["require", "need"],
+      "semantic_type": "dependency",
+      "inverse": "required_for",
+      "domain_hint": "method|task",
+      "range_hint": "resource|condition|component",
+      "usage": "A necessary condition or resource."
+    },
+    {
+      "id": "enables",
+      "uri": "https://w3id.org/pa09/vocab#enables",
+      "label": "enables",
+      "aliases": ["allow", "enable", "permit"],
+      "semantic_type": "capability",
+      "inverse": "enabled_by",
+      "domain_hint": "model|method|component",
+      "range_hint": "capability|outcome",
+      "usage": "Capability claims; keep the enabling mechanism in the subject."
+    },
+    {
+      "id": "composed_of",
+      "uri": "https://w3id.org/pa09/vocab#composed_of",
+      "label": "composed of",
+      "aliases": ["composed of", "consist of", "made up of"],
+      "semantic_type": "compositional",
+      "inverse": "part_of",
+      "domain_hint": "model|system|component",
+      "range_hint": "component|element",
+      "usage": "Structural composition; split one nanopublication per component when several are listed."
+    },
+    {
+      "id": "has_property",
+      "uri": "https://w3id.org/pa09/vocab#has_property",
+      "label": "has property",
+      "aliases": ["is", "are", "was", "were"],
+      "semantic_type": "descriptive",
+      "inverse": "property_of",
+      "domain_hint": "entity",
+      "range_hint": "property|description",
+      "usage": "Weak fallback predicate. Any has_property nanopublication must carry review flag weak_predicate_has_property and a human-confirmed replacement or explicit acceptance."
+    }
+  ]
+}
