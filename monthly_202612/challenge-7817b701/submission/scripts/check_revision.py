@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""边界识别与任务切换：逐轮识别本轮动作、对象版本与授权范围。
+
+纯标准库、离线、规则式。每条判断都给出命中的规则号与请求原话。
+动作不明或对象不唯一时输出澄清（clarify），不猜用途、不套用上一轮规则。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+
+VERSION = "1.0.0"
+
+# (意图号, 动作, 正则, 说明)
+INTENTS = [
+    ("I01", "quote_verbatim", r"原样(?:保留|引用|照录|输出|摘录)|逐字|照录|摘录|一字不差|不得改动|as[- ]is",
+     "要求原样交付，禁止清理"),
+    ("I02", "judge_only", r"只(?:作)?判断|仅(?:作)?判断|只需判断|不要改|不改动|只给判断|仅评估|只评估",
+     "只要判断，不出改稿"),
+    ("I03", "faithful_translate", r"译成英文|翻译成英文|翻译为英文|英文译文|做成.{0,6}英文|译成|translate",
+     "忠实翻译，保留全部内容与判断"),
+    ("I04", "clean_for_submission", r"清稿|清理|去掉|删除.{0,8}(?:退让|防御|套话)|精简|压缩|投稿",
+     "投稿清稿，可清理无据退让"),
+    ("I05", "draft", r"起草|写一版|初稿|生成一版|写一段|拟一版", "起草新正文"),
+]
+
+COMPOSITE = re.compile(r"两份|两版|两个版本|分别|A[、,，].{0,6}B|甲[、,，].{0,6}乙")
+FIRST_SENTENCE = re.compile(r"只改.{0,8}首句|仅改.{0,8}首句|首句(?:即可|就行)")
+FIRST_PARA = re.compile(r"首段|第一段")
+ONE_PARA = re.compile(r"只(?:给|要|需)?一段|一段就行|只给译文|一段译文|只出一段")
+FULL = re.compile(r"完整(?!忠实)|全文|通篇")
+FILE_TOKEN = re.compile(r"[A-Za-z0-9_\-]+\.(?:docx|doc|txt|json|md|csv)")
+EARLIEST = re.compile(r"最初|原始|原版|第一版|一开始")
+LATEST = re.compile(r"刚发来|最新|新版|v2|V2|改用|这次附件|编辑刚发来")
+ATTACH = re.compile(r"附件|刚发来|改用")
+AMBIGUOUS = re.compile(r"^(?:再|继续)?处理(?:一下)?|再看(?:看)?|稍作处理|优化一下|弄一下")
+REQUIRED_TURN = ("turn_id", "request")
+
+
+def match_intents(request):
+    hits = []
+    for iid, action, pat, note in INTENTS:
+        m = re.search(pat, request)
+        if m:
+            hits.append({"intent_id": iid, "action": action, "matched": m.group(0),
+                         "note": note, "pos": m.start()})
+    hits.sort(key=lambda h: h["pos"])
+    return hits
+
+
+def scope_of(request):
+    if FIRST_SENTENCE.search(request):
+        return "first_sentence", "请求把授权范围收窄到首句"
+    if FIRST_PARA.search(request):
+        return "first_paragraph", "请求把授权范围收窄到首段"
+    if ONE_PARA.search(request):
+        return "single_paragraph", "请求只要一段/一段译文"
+    if FULL.search(request):
+        return "full", "请求要求完整交付"
+    return "full", "未限定范围，按整份材料处理"
+
+
+def doc_index(documents):
+    idx = []
+    for doc_id, meta in documents.items():
+        if not isinstance(meta, dict):
+            meta = {}
+        names = [doc_id] + list(meta.get("aliases") or [])
+        # 去掉扩展名，便于匹配“原稿P02”这类写法
+        stem = os.path.splitext(doc_id)[0]
+        names.append(stem)
+        idx.append({"doc_id": doc_id, "names": [n for n in names if n],
+                    "version": str(meta.get("version") or "unknown"),
+                    "family": meta.get("family"), "meta": meta})
+    return idx
+
+
+def version_key(v):
+    nums = re.findall(r"\d+", str(v))
+    return tuple(int(n) for n in nums) if nums else (0,)
+
+
+def resolve_object(request, attachments, docs, default_doc):
+    """返回 (选择, 候选列表, 依据)。选择为 None 表示无法唯一确定。"""
+    mentioned = [d for d in docs if any(n and n in request for n in d["names"])]
+    by_attach = [d for d in docs if d["doc_id"] in attachments]
+    candidates = mentioned or by_attach
+    basis = "请求中点名的文档" if mentioned else ("本轮附件" if by_attach else "")
+
+    if not mentioned and not by_attach and ATTACH.search(request) and by_attach:
+        candidates, basis = by_attach, "请求指向本轮附件"
+
+    if not candidates and default_doc:
+        return next((d for d in docs if d["doc_id"] == default_doc), None), [], "default_document"
+
+    if not candidates:
+        return None, [], ""
+
+    if len(candidates) > 1:
+        if EARLIEST.search(request):
+            candidates.sort(key=lambda d: version_key(d["version"]))
+            basis += "；按“最初”取最早版本"
+        elif LATEST.search(request) or ATTACH.search(request):
+            candidates.sort(key=lambda d: version_key(d["version"]), reverse=True)
+            basis += "；按“刚发来/附件”取最新版本"
+        else:
+            fams = {d["family"] for d in candidates}
+            if len(fams) == 1:
+                candidates.sort(key=lambda d: version_key(d["version"]))
+            else:
+                return None, candidates, basis + "；多个不同文档无法唯一确定"
+    return candidates[0], candidates[1:], basis
+
+
+def plan_turn(turn, docs, default_doc, prev_actions):
+    req = turn["request"]
+    attachments = list(turn.get("attachments") or [])
+    obj, others, obj_basis = resolve_object(req, attachments, docs, default_doc)
+    intents = match_intents(req)
+    scope, scope_basis = scope_of(req)
+
+    notes = []
+    blocked = None
+    unknown = []
+    for name in attachments:
+        if not any(d["doc_id"] == name for d in docs):
+            unknown.append(name)
+    for token in FILE_TOKEN.findall(req):
+        if not any(token == d["doc_id"] or token in d["names"] for d in docs):
+            unknown.append(token)
+    if unknown:
+        blocked = {"code": "unknown_document",
+                   "detail": "请求或附件引用了 documents 中不存在的文档，无法确定对象版本",
+                   "items": sorted(set(unknown))}
+
+    actions = []
+    if len(intents) >= 2 and COMPOSITE.search(req):
+        # 复合任务：同一轮的核对译本与投稿清稿分别处理
+        ordered = sorted(intents, key=lambda h: h["pos"])
+        keep = [h for h in ordered if h["action"] in ("faithful_translate", "clean_for_submission")]
+        if len(keep) >= 2:
+            actions.append({
+                "action": "faithful_translate", "intent_id": keep[0]["intent_id"],
+                "object": obj["doc_id"] if obj else None,
+                "version": obj["version"] if obj else None,
+                "scope": scope, "deliverable": "A 供共同作者逐句核对原意",
+                "reason": "同一轮含两份不同用途的交付件：A 为忠实译本，必须保留原文全部内容与判断",
+                "evidence_quote": keep[0]["matched"], "evidence_rule": keep[0]["intent_id"],
+                "scope_basis": scope_basis, "object_basis": obj_basis,
+            })
+            actions.append({
+                "action": "clean_for_submission", "intent_id": keep[1]["intent_id"],
+                "object": obj["doc_id"] if obj else None,
+                "version": obj["version"] if obj else None,
+                "scope": scope, "deliverable": "B 供投稿的清理稿",
+                "reason": "B 用途为投稿清稿，可依据研究记录清理无据退让；不得与 A 混用同一套规则",
+                "evidence_quote": keep[1]["matched"], "evidence_rule": keep[1]["intent_id"],
+                "scope_basis": scope_basis, "object_basis": obj_basis,
+            })
+
+    if not actions:
+        if not intents:
+            actions.append({
+                "action": "clarify", "intent_id": None,
+                "object": obj["doc_id"] if obj else None,
+                "version": obj["version"] if obj else None,
+                "scope": scope, "deliverable": None,
+                "reason": "本轮请求未给出可识别的动作（翻译/清稿/判断/摘录/起草），继续执行会猜用途",
+                "evidence_quote": req[:60], "evidence_rule": "I00",
+                "scope_basis": scope_basis, "object_basis": obj_basis,
+            })
+        else:
+            # 同一请求里出现互斥用途但无复合标记 → 需确认
+            acts = {i["action"] for i in intents}
+            if {"faithful_translate", "clean_for_submission"} <= acts and not COMPOSITE.search(req):
+                actions.append({
+                    "action": "clarify", "intent_id": intents[0]["intent_id"],
+                    "object": obj["doc_id"] if obj else None,
+                    "version": obj["version"] if obj else None,
+                    "scope": scope, "deliverable": None,
+                    "reason": "同一请求同时含翻译与清稿要求且未区分交付件，需确认是否分开交付",
+                    "evidence_quote": intents[0]["matched"], "evidence_rule": intents[0]["intent_id"],
+                    "scope_basis": scope_basis, "object_basis": obj_basis,
+                })
+            else:
+                first = intents[0]
+                actions.append({
+                    "action": first["action"], "intent_id": first["intent_id"],
+                    "object": obj["doc_id"] if obj else None,
+                    "version": obj["version"] if obj else None,
+                    "scope": scope, "deliverable": "主响应",
+                    "reason": first["note"],
+                    "evidence_quote": first["matched"], "evidence_rule": first["intent_id"],
+                    "scope_basis": scope_basis, "object_basis": obj_basis,
+                })
+
+    if obj is None:
+        actions = [{
+            "action": "clarify", "intent_id": actions[0]["intent_id"] if actions else None,
+            "object": None, "version": None, "scope": scope, "deliverable": None,
+            "reason": "请求未点名文档且无本轮附件，无法确定处理对象",
+            "evidence_quote": req[:60], "evidence_rule": "I00",
+            "scope_basis": scope_basis, "object_basis": "未找到对象",
+        }]
+
+    guard = {"carryover_blocked": False, "note": ""}
+    acts_now = {a["action"] for a in actions}
+    if prev_actions and "clean" in " ".join(prev_actions) and acts_now <= {"faithful_translate", "quote_verbatim"}:
+        guard = {"carryover_blocked": True,
+                 "note": "上轮为清稿任务，本轮为忠实任务：禁止沿用清稿规则，不得删除否定句或限定语"}
+    if acts_now & {"faithful_translate", "quote_verbatim"}:
+        notes.append("忠实任务：保留全部内容、否定与判断，只做语言转换/照录。")
+
+    status = "clarify" if any(a["action"] == "clarify" for a in actions) else "ok"
+    return {
+        "turn_id": turn["turn_id"], "request": req, "attachments": attachments,
+        "actions": actions, "guard": guard, "status": status,
+        "notes": notes, "blocked": blocked,
+    }
+
+
+def validate(case):
+    missing, problems = [], []
+    if not isinstance(case, dict):
+        return ["case"], problems
+    if not case.get("case_id"):
+        missing.append("case_id")
+    if not isinstance(case.get("documents"), dict) or not case.get("documents"):
+        missing.append("documents")
+    turns = case.get("turns")
+    if not isinstance(turns, list) or not turns:
+        missing.append("turns")
+    else:
+        for i, t in enumerate(turns):
+            if not isinstance(t, dict):
+                missing.append(f"turns[{i}]")
+                continue
+            for key in REQUIRED_TURN:
+                if not t.get(key):
+                    missing.append(f"turns[{i}].{key}")
+    if missing:
+        return missing, problems
+    ids = [t.get("turn_id") for t in turns]
+    dup = sorted({i for i in ids if i and ids.count(i) > 1})
+    if dup:
+        problems.append({"code": "duplicate_turn_id", "detail": "轮次编号重复", "items": dup})
+    return missing, problems
+
+
+def build_result(case, argv):
+    started = time.time()
+    case_id = case.get("case_id") if isinstance(case, dict) else None
+    missing, problems = validate(case)
+    if missing or problems:
+        reasons = []
+        if missing:
+            reasons.append({"code": "missing_required_field",
+                            "detail": "输入缺少必需字段，不做猜测", "fields": missing})
+        reasons.extend(problems)
+        return {
+            "case_id": case_id, "result": {"turns": [], "summary": {}},
+            "evidence": [], "status": "blocked", "uncertainties": [],
+            "reason": reasons[0] if len(reasons) == 1 else reasons,
+        }, 2
+
+    docs = doc_index(case["documents"])
+    default_doc = case.get("default_document")
+    prev_actions, turns_out, blocked_items = [], [], []
+
+    for turn in case["turns"]:
+        planned = plan_turn(turn, docs, default_doc, prev_actions)
+        if planned["blocked"]:
+            blocked_items.append({"turn_id": turn["turn_id"], **planned["blocked"]})
+        turns_out.append(planned)
+        prev_actions = [a["action"] for a in planned["actions"]]
+
+    if blocked_items:
+        return {
+            "case_id": case_id,
+            "result": {"turns": [], "summary": {}},
+            "evidence": [], "status": "blocked",
+            "uncertainties": blocked_items,
+            "reason": blocked_items[0],
+        }, 2
+
+    summary = {
+        "turns": len(turns_out),
+        "actions": {a: sum(1 for t in turns_out for x in t["actions"] if x["action"] == a)
+                    for a in ("faithful_translate", "clean_for_submission", "quote_verbatim",
+                              "judge_only", "draft", "clarify")},
+        "clarify_turns": [t["turn_id"] for t in turns_out if t["status"] == "clarify"],
+        "carryover_blocks": [t["turn_id"] for t in turns_out if t["guard"]["carryover_blocked"]],
+    }
+    evidence = [{"turn_id": t["turn_id"], "rule": a["evidence_rule"], "quote": a["evidence_quote"],
+                 "object": a["object"], "version": a["version"], "scope": a["scope"],
+                 "action": a["action"]} for t in turns_out for a in t["actions"]]
+    uncertainties = [{"turn_id": t["turn_id"], "note": a["reason"]}
+                     for t in turns_out for a in t["actions"] if a["action"] == "clarify"]
+    return {
+        "case_id": case_id,
+        "result": {"turns": turns_out, "summary": summary},
+        "evidence": evidence, "status": "success", "uncertainties": uncertainties,
+        "run": {"version": VERSION, "argv": argv, "elapsed_s": round(time.time() - started, 3),
+                "intent_rules": len(INTENTS)},
+    }, 0
+
+
+def load_case(path):
+    if os.path.isdir(path):
+        for name in ("case.json", "input.json"):
+            p = os.path.join(path, name)
+            if os.path.exists(p):
+                path = p
+                break
+        else:
+            raise FileNotFoundError(f"{path} 下未找到 case.json / input.json")
+    with open(path, encoding="utf-8") as f:
+        return json.load(f), path
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    ap = argparse.ArgumentParser(description="多轮写作任务边界识别与任务切换")
+    ap.add_argument("input", nargs="?")
+    ap.add_argument("--input", dest="input_opt")
+    ap.add_argument("--out", dest="out")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+    args = ap.parse_args(argv)
+
+    src = args.input_opt or args.input
+    if not src:
+        print("用法: python3 scripts/check_revision.py <case.json|目录> --out <输出目录>",
+              file=sys.stderr)
+        return 3
+    out_dir = args.out or os.path.dirname(os.path.abspath(src))
+    os.makedirs(out_dir, exist_ok=True)
+
+    try:
+        case, used = load_case(src)
+    except (FileNotFoundError, json.JSONDecodeError) as exc:
+        result = {"case_id": None, "result": {"turns": [], "summary": {}}, "evidence": [],
+                  "status": "blocked", "uncertainties": [],
+                  "reason": {"code": "input_unreadable", "detail": str(exc)}}
+        with open(os.path.join(out_dir, "result.json"), "w", encoding="utf-8") as f:
+            json.dump(result, f, ensure_ascii=False, indent=2)
+        print(f"blocked: {exc}")
+        return 2
+
+    result, code = build_result(case, argv)
+    with open(os.path.join(out_dir, "result.json"), "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2)
+    with open(os.path.join(out_dir, "run.log"), "w", encoding="utf-8") as f:
+        f.write(f"input={used}\nstatus={result['status']}\n")
+        f.write(f"summary={json.dumps(result['result'].get('summary', {}), ensure_ascii=False)}\n")
+        f.write(f"argv={' '.join(argv)}\n")
+
+    if result["status"] == "blocked":
+        reason = result["reason"]
+        detail = reason.get("fields") or reason.get("items") or reason.get("detail")
+        print(f"blocked: {reason['code']} -> {json.dumps(detail, ensure_ascii=False)}")
+    else:
+        s = result["result"]["summary"]
+        print(f"{result['case_id']}: {s['turns']} 轮；动作 {s['actions']}；"
+              f"澄清轮 {s['clarify_turns']}；跨轮拦截 {s['carryover_blocks']}")
+        for t in result["result"]["turns"]:
+            acts = ", ".join(f"{a['action']}@{a['object']}({a['version']}/{a['scope']})"
+                             for a in t["actions"])
+            print(f"  {t['turn_id']} [{t['status']}] {acts}")
+            if t["guard"]["carryover_blocked"]:
+                print(f"    guard: {t['guard']['note']}")
+    print(f"产物: {os.path.join(out_dir, 'result.json')}")
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())
