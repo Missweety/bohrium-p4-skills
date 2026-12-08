@@ -1,0 +1,157 @@
+[
+  {
+    "action": "normalize_name",
+    "status": "applied",
+    "term_id": "QML-06",
+    "before": {
+      "term_id": "QML-06",
+      "term_zh": "量子池化层",
+      "term_en": "quantum pooling layer",
+      "topic": "池化阶段"
+    },
+    "after": {
+      "term_zh": "量子池化层",
+      "term_en": "pooling layer"
+    },
+    "evidence_ids": [
+      "en-pooling",
+      "zh-pooling"
+    ]
+  },
+  {
+    "request_id": "M1",
+    "action": "clarify",
+    "status": "applied",
+    "before": {
+      "term_id": "QML-04",
+      "term_zh": "振幅编码",
+      "term_en": "amplitude encoding",
+      "topic": "输入向量到态系数"
+    },
+    "after": {
+      "topic": "输入向量到态系数",
+      "term_zh": "振幅编码",
+      "term_en": "amplitude encoding",
+      "definition": "把经归一化的经典向量分量写入量子态在给定基下的概率振幅。",
+      "usage_boundary": "振幅与测量概率不同。维度压缩和制备线路成本应分别讨论。",
+      "concept_review": "英文论文的编码小节与中文综述的数据编码段指向同一类压缩式编码。",
+      "aliases": [
+        "AE"
+      ],
+      "evidence_ids": [
+        "en-amplitude",
+        "zh-amplitude"
+      ],
+      "term_id": "QML-04",
+      "subfield": "量子卷积分类的电路与经典数据编码",
+      "status": "collected",
+      "review_status": "curator_reviewed_not_external"
+    },
+    "evidence_ids": [
+      "en-amplitude",
+      "zh-amplitude"
+    ]
+  },
+  {
+    "request_id": "M2",
+    "action": "merge",
+    "status": "applied",
+    "before": {
+      "term_id": "QML-07",
+      "term_zh": "参数化量子电路",
+      "term_en": "parameterized quantum circuit",
+      "topic": "可调线路参数"
+    },
+    "after": {
+      "term_id": "QML-03"
+    },
+    "evidence_ids": [
+      "en-pqc",
+      "zh-pqc"
+    ]
+  },
+  {
+    "request_id": "M3",
+    "action": "dedup_sources",
+    "status": "applied",
+    "before": [
+      "Z02",
+      "Z03"
+    ],
+    "after": {
+      "canonical_work": "article:1251458157273363166",
+      "entrypoints_retained": [
+        "Z02",
+        "Z03"
+      ]
+    }
+  },
+  {
+    "request_id": "M4",
+    "action": "clarify",
+    "status": "applied",
+    "before": {
+      "term_id": "QML-06",
+      "term_zh": "量子池化层",
+      "term_en": "quantum pooling layer",
+      "topic": "池化阶段"
+    },
+    "after": {
+      "topic": "池化阶段",
+      "term_zh": "量子池化层",
+      "term_en": "pooling layer",
+      "definition": "量子卷积阶段后减少下一层有效量子通道数的电路阶段。",
+      "usage_boundary": "在 QCNN 语境中译为量子池化层。电路实现随论文而异，不能直接等同经典最大池化。",
+      "concept_review": "英文片段在量子线路设计段；中文图题指同一类量子池化电路阶段。",
+      "aliases": [],
+      "evidence_ids": [
+        "en-pooling",
+        "zh-pooling"
+      ],
+      "term_id": "QML-06",
+      "subfield": "量子卷积分类的电路与经典数据编码",
+      "status": "collected",
+      "review_status": "curator_reviewed_not_external"
+    },
+    "evidence_ids": [
+      "en-pooling",
+      "zh-pooling"
+    ]
+  },
+  {
+    "request_id": "M5",
+    "action": "add",
+    "status": "applied",
+    "before": null,
+    "after": {
+      "topic": "输入到量子态的映射",
+      "term_zh": "量子特征映射",
+      "term_en": "quantum feature map",
+      "definition": "将经典输入映射到希尔伯特空间中的量子态表示。",
+      "usage_boundary": "范围限于数据表示。利用这些态定义核函数属于后续计算，特征映射本身不证明量子优势。",
+      "concept_review": "英文摘要定义经典数据到量子态的映射，中文综述在量子数据编码挑战段使用同一术语。",
+      "aliases": [],
+      "evidence_ids": [
+        "en-feature",
+        "zh-feature"
+      ],
+      "term_id": "QML-N-e351f517b8",
+      "subfield": "量子卷积分类的电路与经典数据编码",
+      "status": "collected",
+      "review_status": "curator_reviewed_not_external"
+    },
+    "evidence_ids": [
+      "en-feature",
+      "zh-feature"
+    ]
+  },
+  {
+    "request_id": "M6",
+    "action": "check_access",
+    "status": "pending",
+    "sources": {
+      "X01": "missing"
+    },
+    "reason": "source_unavailable_no_inference"
+  }
+]

@@ -1,0 +1,396 @@
+{
+  "case_id": "C02",
+  "status": "success",
+  "result": {
+    "terms": [
+      {
+        "topic": "分层卷积分类架构",
+        "term_zh": "量子卷积神经网络",
+        "term_en": "quantum convolutional neural network",
+        "definition": "用于量子分类的分层或树形量子卷积架构，通过卷积与池化逐层处理量子比特。",
+        "usage_boundary": "限定为量子卷积分类架构，不泛指所有量子神经网络或其他量子机器学习模型。",
+        "concept_review": "中文摘要将该术语用于包含角度编码、数据重载卷积层、池化层和量子全连接层的图像分类模型；英文标题及正文语境将其用于树形或层级量子线路。",
+        "aliases": [],
+        "evidence_ids": [
+          "en-qcnn",
+          "zh-qcnn"
+        ],
+        "term_id": "QML-N-fc3c53a19a",
+        "subfield": "量子卷积分类的电路与经典数据编码",
+        "status": "collected",
+        "review_status": "curator_reviewed_not_external"
+      },
+      {
+        "topic": "机器学习用量子线路模型",
+        "term_zh": "量子神经网络",
+        "term_en": "quantum neural network",
+        "definition": "用于机器学习任务的量子神经网络模型。",
+        "usage_boundary": "泛指量子神经网络模型，不特指量子卷积神经网络或某一种参数化线路结构。",
+        "concept_review": "英文卡直接给出 quantum neural network；中文卡在变分量子算法与量子神经网络的语境中使用该术语，二者均指向机器学习中的量子神经网络模型。",
+        "aliases": [],
+        "evidence_ids": [
+          "en-qnn",
+          "zh-qnn"
+        ],
+        "term_id": "QML-N-ff9a9da82a",
+        "subfield": "量子卷积分类的电路与经典数据编码",
+        "status": "collected",
+        "review_status": "curator_reviewed_not_external"
+      },
+      {
+        "topic": "可调线路参数",
+        "term_zh": "参数化量子线路",
+        "term_en": "parameterized quantum circuit",
+        "definition": "含有可调参数、可通过训练优化的量子线路。",
+        "usage_boundary": "指参数化的量子线路结构，不等同于线路中的单个参数或一般量子电路。",
+        "concept_review": "英文卡在 ansatz 语境中使用 parameterized quantum circuit；中文关键词直接使用参数化量子线路，二者对应同一类可调量子线路。",
+        "aliases": [
+          "参数化量子电路"
+        ],
+        "evidence_ids": [
+          "en-pqc",
+          "zh-pqc"
+        ],
+        "alias_evidence_ids": {
+          "参数化量子电路": "zh-pqc-alias"
+        },
+        "term_id": "QML-N-b1e7f27e14",
+        "subfield": "量子卷积分类的电路与经典数据编码",
+        "status": "collected",
+        "review_status": "curator_reviewed_not_external"
+      },
+      {
+        "topic": "输入向量到态系数",
+        "term_zh": "振幅编码",
+        "term_en": "Amplitude encoding",
+        "definition": "将经典输入向量编码为量子态的振幅系数。",
+        "usage_boundary": "限定为通过量子态振幅表示输入数据的编码方式，不包括角度编码或混合编码。",
+        "concept_review": "英文小节标题使用 Amplitude encoding；中文数据编码段使用振幅编码，并强调其压缩率，均指向将数据映射到量子态振幅的编码方法。",
+        "aliases": [],
+        "evidence_ids": [
+          "en-amplitude",
+          "zh-amplitude"
+        ],
+        "term_id": "QML-N-7364b582fd",
+        "subfield": "量子卷积分类的电路与经典数据编码",
+        "status": "collected",
+        "review_status": "curator_reviewed_not_external"
+      },
+      {
+        "topic": "输入特征到旋转角",
+        "term_zh": "角度编码",
+        "term_en": "angle encoding",
+        "definition": "将输入特征映射为量子门的旋转角以编码数据。",
+        "usage_boundary": "限定为以数据分量控制单比特旋转的编码方式，与振幅编码及混合角度编码区分。",
+        "concept_review": "中文摘要使用角度编码描述图像分类模型的输入编码；英文表 III 使用 angle encoding，并明确将其与 dense encoding 和 hybrid 区分。",
+        "aliases": [],
+        "evidence_ids": [
+          "en-angle",
+          "zh-angle"
+        ],
+        "term_id": "QML-N-26a5b90043",
+        "subfield": "量子卷积分类的电路与经典数据编码",
+        "status": "collected",
+        "review_status": "curator_reviewed_not_external"
+      },
+      {
+        "topic": "池化阶段",
+        "term_zh": "量子池化层",
+        "term_en": "pooling layer",
+        "definition": "量子卷积架构中用于池化处理的层级阶段。",
+        "usage_boundary": "限定为量子线路中的池化层，不泛指经典神经网络池化或整个量子卷积网络。",
+        "concept_review": "英文卡在 Fig. 3 附近标注 the pooling layer；中文图题使用量子池化层，二者均指向量子卷积分类线路中的池化层。",
+        "aliases": [],
+        "evidence_ids": [
+          "en-pooling",
+          "zh-pooling"
+        ],
+        "term_id": "QML-N-4e5b30d82d",
+        "subfield": "量子卷积分类的电路与经典数据编码",
+        "status": "collected",
+        "review_status": "curator_reviewed_not_external"
+      }
+    ],
+    "pending": [],
+    "changes": [],
+    "sources": [
+      {
+        "id": "E01",
+        "title": "Hur, Kim & Park, QCNN classification",
+        "url": "https://arxiv.org/abs/2108.00661v2",
+        "work_id": "10.1007/s42484-021-00061-x",
+        "language": "en",
+        "read_scope": "作者论文，v2 PDF；核查标题与正文对应节",
+        "state": "read"
+      },
+      {
+        "id": "E02",
+        "title": "Goto, Tran & Nakajima, quantum-enhanced feature spaces",
+        "url": "https://arxiv.org/abs/2009.00298",
+        "work_id": "arXiv:2009.00298",
+        "language": "en",
+        "read_scope": "作者预印本，核查摘要",
+        "state": "read"
+      },
+      {
+        "id": "Z02",
+        "title": "基于量子卷积神经网络的图像分类研究",
+        "url": "https://cjournal.hep.com.cn/1673-825X/CN/1210582223289242214",
+        "work_id": "article:1251458157273363166",
+        "language": "zh",
+        "read_scope": "发表平台入口，核查中文摘要及关键词",
+        "state": "read"
+      },
+      {
+        "id": "Z03",
+        "title": "基于量子卷积神经网络的图像分类研究（期刊入口）",
+        "url": "https://castjournals.cast.org.cn/joweb/cqyddxxb/CN/1251458157273363166",
+        "work_id": "article:1251458157273363166",
+        "language": "zh",
+        "read_scope": "期刊入口，核查图3图题；与 Z02 为同一篇",
+        "state": "read"
+      },
+      {
+        "id": "Z04",
+        "title": "量子人工智能：双向赋能机制与前沿进展",
+        "url": "https://www.cpsjournals.cn/article/doi/10.7498/aps.75.20251792",
+        "work_id": "10.7498/aps.75.20251792",
+        "language": "zh",
+        "read_scope": "同行评议综述，核查数据编码及量子神经网络段落",
+        "state": "read"
+      },
+      {
+        "id": "X01",
+        "title": "仅由维护请求提及的独立优势证据",
+        "state": "missing",
+        "read_scope": "未随材料提供",
+        "work_id": null
+      }
+    ],
+    "evidence": [
+      {
+        "id": "en-amplitude",
+        "source_id": "E01",
+        "quote": "Amplitude encoding",
+        "locator": "§II C.1，小节标题",
+        "sha256": "2693ff7ff315acdf22c9313219cc27834495de22ae5d2beca95c10790aca1c40"
+      },
+      {
+        "id": "en-angle",
+        "source_id": "E01",
+        "quote": "angle encoding, dense encoding, and hybrid",
+        "locator": "表 III 标题，PDF 第 9 页",
+        "sha256": "a7a79d1c7b9d96748084abd3231019c94e407276760d34bbcdb1a08294536456",
+        "context_note": "表 III 将这里的角度编码和混合编码单列。§II.C.1 的量子比特编码用数据分量控制单比特旋转，区别于 §II.C.4 的混合角度编码。",
+        "context_locator": "表 III；§II.C.1 与 §II.C.4"
+      },
+      {
+        "id": "en-pooling",
+        "source_id": "E01",
+        "quote": "the pooling layer",
+        "locator": "§III A，Fig. 3 附近",
+        "sha256": "a9927f40084ecbb54560ea6bb98578bf28143e726778e29ddbd158ba96592579"
+      },
+      {
+        "id": "en-pqc",
+        "source_id": "E01",
+        "quote": "parameterized quantum circuit",
+        "locator": "§II A，ansatz 段",
+        "sha256": "ece22f6b5452817dd8f26d5bd709b0c9eb0356397ad6e9e8e16b4d99e01d0d61"
+      },
+      {
+        "id": "en-qcnn",
+        "source_id": "E01",
+        "quote": "Quantum convolutional neural network",
+        "locator": "标题",
+        "sha256": "be4b5b176b27babd861bc3b1d086a9da5e659d56d331e74cabefcc526f8aca5c",
+        "context_note": "同一论文第 II.B 节讨论树形或层级量子线路。相邻层缩减比特数，池化的一个实现对比特做偏迹。此术语在比较其他框架时需限定所指架构。",
+        "context_locator": "II.B，PDF 第 2 页；II.B.2，PDF 第 5 页；附录 A，PDF 第 12 页"
+      },
+      {
+        "id": "en-qnn",
+        "source_id": "E01",
+        "quote": "quantum neural network",
+        "locator": "§II A，定义 QNN 段",
+        "sha256": "6ac84842a62100dd4aae0d704d4ca78bfda25523ea28cd6965f6de74e35d0c6e"
+      },
+      {
+        "id": "zh-amplitude",
+        "source_id": "Z04",
+        "quote": "高压缩率的振幅编码",
+        "locator": "数据编码段",
+        "sha256": "5a254a3b1b8f1f11f146cb1a376be4c495d5d2fea89a61bdacaaef24f9e6b28d"
+      },
+      {
+        "id": "zh-angle",
+        "source_id": "Z02",
+        "quote": "采用角度编码",
+        "locator": "中文摘要",
+        "sha256": "e7c8c4fa82cb754b0c37ed27f9a759694ac33d520fdb715ddb9be0628182c655"
+      },
+      {
+        "id": "zh-pooling",
+        "source_id": "Z03",
+        "quote": "量子池化层的量子线路",
+        "locator": "图3图题",
+        "sha256": "7c0009e9918c44b76e0ffdae1a0720c38b037bfc1e136b1cef953798d590e6cd"
+      },
+      {
+        "id": "zh-pqc",
+        "source_id": "Z02",
+        "quote": "参数化量子线路",
+        "locator": "中文关键词",
+        "sha256": "10b1c9e0123718c5129cc8d522121b05d3d7aed57e01b990e0b0879f1e961132"
+      },
+      {
+        "id": "zh-pqc-alias",
+        "source_id": "Z04",
+        "quote": "引入了参数化量子电路",
+        "locator": "参数化量子电路段",
+        "sha256": "b66f3cbf16aa458257d131ce3b67f95b3666e81de3efcf4f2f952659c60755e2"
+      },
+      {
+        "id": "zh-qcnn",
+        "source_id": "Z02",
+        "quote": "量子卷积神经网络",
+        "locator": "中文摘要",
+        "sha256": "4ef8f93febd8dec10b6a9ba60af1c790ff38e47aa3ab6611243e992a9b7a7b14",
+        "context_note": "摘要所述图像分类模型先做角度编码，再结合数据重载卷积层、四比特池化和量子全连接层。此处支持具体分层分类架构的语境。",
+        "context_locator": "中文摘要中的模型结构段"
+      },
+      {
+        "id": "zh-qnn",
+        "source_id": "Z04",
+        "quote": "变分量子算法和量子神经网络",
+        "locator": "中文摘要",
+        "sha256": "5d23068ab34d32b0136876d286a4f99262f809b51106671f77beaca7dd7a7b80"
+      }
+    ],
+    "run-log": {
+      "case_id": "C02",
+      "mode": "build",
+      "status": "success",
+      "network": "offline",
+      "input_sha256": {
+        "case": "98250542535fae233e5afbebc583ad2145607466b1f0aa8b6d4f63ce11eed463",
+        "proposals": "b471bd23909d8800de07d3735d791bb57b6e55dc98203259796c733a1970b89c",
+        "sources": "08dfda932ee2fbb58059ec512e09ae336dfcdac5b4841b30dc2857217cb1b8b0",
+        "cards": "e01eab999c8d48a122e7c383d077749dc678cd06e5d69a4706482ca206a214a0"
+      },
+      "counts": {
+        "collected": 6,
+        "pending": 0,
+        "changes": 0,
+        "distinct_works": 3
+      },
+      "proposal_origin": "source-backed curator proposals",
+      "tool": "run_cases.py"
+    },
+    "counts": {
+      "collected": 6,
+      "pending": 0,
+      "changes": 0,
+      "distinct_works": 3
+    }
+  },
+  "evidence": [
+    {
+      "id": "en-amplitude",
+      "source_id": "E01",
+      "quote": "Amplitude encoding",
+      "locator": "§II C.1，小节标题",
+      "sha256": "2693ff7ff315acdf22c9313219cc27834495de22ae5d2beca95c10790aca1c40"
+    },
+    {
+      "id": "en-angle",
+      "source_id": "E01",
+      "quote": "angle encoding, dense encoding, and hybrid",
+      "locator": "表 III 标题，PDF 第 9 页",
+      "sha256": "a7a79d1c7b9d96748084abd3231019c94e407276760d34bbcdb1a08294536456",
+      "context_note": "表 III 将这里的角度编码和混合编码单列。§II.C.1 的量子比特编码用数据分量控制单比特旋转，区别于 §II.C.4 的混合角度编码。",
+      "context_locator": "表 III；§II.C.1 与 §II.C.4"
+    },
+    {
+      "id": "en-pooling",
+      "source_id": "E01",
+      "quote": "the pooling layer",
+      "locator": "§III A，Fig. 3 附近",
+      "sha256": "a9927f40084ecbb54560ea6bb98578bf28143e726778e29ddbd158ba96592579"
+    },
+    {
+      "id": "en-pqc",
+      "source_id": "E01",
+      "quote": "parameterized quantum circuit",
+      "locator": "§II A，ansatz 段",
+      "sha256": "ece22f6b5452817dd8f26d5bd709b0c9eb0356397ad6e9e8e16b4d99e01d0d61"
+    },
+    {
+      "id": "en-qcnn",
+      "source_id": "E01",
+      "quote": "Quantum convolutional neural network",
+      "locator": "标题",
+      "sha256": "be4b5b176b27babd861bc3b1d086a9da5e659d56d331e74cabefcc526f8aca5c",
+      "context_note": "同一论文第 II.B 节讨论树形或层级量子线路。相邻层缩减比特数，池化的一个实现对比特做偏迹。此术语在比较其他框架时需限定所指架构。",
+      "context_locator": "II.B，PDF 第 2 页；II.B.2，PDF 第 5 页；附录 A，PDF 第 12 页"
+    },
+    {
+      "id": "en-qnn",
+      "source_id": "E01",
+      "quote": "quantum neural network",
+      "locator": "§II A，定义 QNN 段",
+      "sha256": "6ac84842a62100dd4aae0d704d4ca78bfda25523ea28cd6965f6de74e35d0c6e"
+    },
+    {
+      "id": "zh-amplitude",
+      "source_id": "Z04",
+      "quote": "高压缩率的振幅编码",
+      "locator": "数据编码段",
+      "sha256": "5a254a3b1b8f1f11f146cb1a376be4c495d5d2fea89a61bdacaaef24f9e6b28d"
+    },
+    {
+      "id": "zh-angle",
+      "source_id": "Z02",
+      "quote": "采用角度编码",
+      "locator": "中文摘要",
+      "sha256": "e7c8c4fa82cb754b0c37ed27f9a759694ac33d520fdb715ddb9be0628182c655"
+    },
+    {
+      "id": "zh-pooling",
+      "source_id": "Z03",
+      "quote": "量子池化层的量子线路",
+      "locator": "图3图题",
+      "sha256": "7c0009e9918c44b76e0ffdae1a0720c38b037bfc1e136b1cef953798d590e6cd"
+    },
+    {
+      "id": "zh-pqc",
+      "source_id": "Z02",
+      "quote": "参数化量子线路",
+      "locator": "中文关键词",
+      "sha256": "10b1c9e0123718c5129cc8d522121b05d3d7aed57e01b990e0b0879f1e961132"
+    },
+    {
+      "id": "zh-pqc-alias",
+      "source_id": "Z04",
+      "quote": "引入了参数化量子电路",
+      "locator": "参数化量子电路段",
+      "sha256": "b66f3cbf16aa458257d131ce3b67f95b3666e81de3efcf4f2f952659c60755e2"
+    },
+    {
+      "id": "zh-qcnn",
+      "source_id": "Z02",
+      "quote": "量子卷积神经网络",
+      "locator": "中文摘要",
+      "sha256": "4ef8f93febd8dec10b6a9ba60af1c790ff38e47aa3ab6611243e992a9b7a7b14",
+      "context_note": "摘要所述图像分类模型先做角度编码，再结合数据重载卷积层、四比特池化和量子全连接层。此处支持具体分层分类架构的语境。",
+      "context_locator": "中文摘要中的模型结构段"
+    },
+    {
+      "id": "zh-qnn",
+      "source_id": "Z04",
+      "quote": "变分量子算法和量子神经网络",
+      "locator": "中文摘要",
+      "sha256": "5d23068ab34d32b0136876d286a4f99262f809b51106671f77beaca7dd7a7b80"
+    }
+  ],
+  "uncertainties": []
+}

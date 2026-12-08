@@ -1,0 +1,133 @@
+[
+  {
+    "topic": "分层卷积分类架构",
+    "term_zh": "量子卷积神经网络",
+    "term_en": "quantum convolutional neural network",
+    "definition": "由分层量子卷积和池化构成的量子模型，分类变体末端从测量获得预测所需信息。",
+    "usage_boundary": "这里限定为量子卷积和池化的架构；仅把量子层接到经典 CNN 中不自动属于这种结构。",
+    "concept_review": "两文均在分类语境使用该词；此处取带卷积和池化的共同结构。",
+    "aliases": [
+      "QCNN"
+    ],
+    "evidence_ids": [
+      "en-qcnn",
+      "zh-qcnn"
+    ],
+    "term_id": "QML-01",
+    "subfield": "量子卷积分类的电路与经典数据编码",
+    "status": "collected",
+    "review_status": "curator_reviewed_not_external"
+  },
+  {
+    "topic": "机器学习用量子线路模型",
+    "term_zh": "量子神经网络",
+    "term_en": "quantum neural network",
+    "definition": "借助参数化量子操作表示可训练映射的一类机器学习模型。",
+    "usage_boundary": "在该英文论文里采用可训练参数化量子线路口径；不同文章可能给出更宽定义。",
+    "concept_review": "英文论文将 QNN 与可训练线路联系，中文综述将其列为量子学习模型。",
+    "aliases": [
+      "QNN"
+    ],
+    "evidence_ids": [
+      "en-qnn",
+      "zh-qnn"
+    ],
+    "term_id": "QML-02",
+    "subfield": "量子卷积分类的电路与经典数据编码",
+    "status": "collected",
+    "review_status": "curator_reviewed_not_external"
+  },
+  {
+    "topic": "可调线路参数",
+    "term_zh": "参数化量子线路",
+    "term_en": "parameterized quantum circuit",
+    "definition": "由带可调参数的量子操作构成的线路，其输出随参数变化。",
+    "usage_boundary": "线路结构、输入相关参数与训练参数要分别记录；参数化线路本身不保证已经训练。",
+    "concept_review": "中文关键词与英文论文使用的术语均指可调参数的线路；电路和线路是本范围内的用词差异。",
+    "aliases": [
+      "参数化量子电路",
+      "PQC"
+    ],
+    "evidence_ids": [
+      "en-pqc",
+      "zh-pqc"
+    ],
+    "alias_evidence_ids": {
+      "参数化量子电路": "zh-pqc-alias"
+    },
+    "term_id": "QML-03",
+    "subfield": "量子卷积分类的电路与经典数据编码",
+    "status": "collected",
+    "review_status": "curator_reviewed_not_external"
+  },
+  {
+    "topic": "输入向量到态系数",
+    "term_zh": "振幅编码",
+    "term_en": "amplitude encoding",
+    "definition": "把经归一化的经典向量分量写入量子态在给定基下的概率振幅。",
+    "usage_boundary": "振幅与测量概率不同。维度压缩和制备线路成本应分别讨论。",
+    "concept_review": "英文论文的编码小节与中文综述的数据编码段指向同一类压缩式编码。",
+    "aliases": [
+      "AE"
+    ],
+    "evidence_ids": [
+      "en-amplitude",
+      "zh-amplitude"
+    ],
+    "term_id": "QML-04",
+    "subfield": "量子卷积分类的电路与经典数据编码",
+    "status": "collected",
+    "review_status": "curator_reviewed_not_external"
+  },
+  {
+    "topic": "输入特征到旋转角",
+    "term_zh": "角度编码",
+    "term_en": "angle encoding",
+    "definition": "根据经典特征设置量子门旋转角，从而制备输入相关的量子态。",
+    "usage_boundary": "引用结果时要记录旋转轴、特征缩放和重复层数；混合角度编码还含其他编码机制。",
+    "concept_review": "中文分类论文给出角度编码实例。英文片段是混合角度编码实例，只作为角度编码用法证据。",
+    "aliases": [],
+    "evidence_ids": [
+      "en-angle",
+      "zh-angle"
+    ],
+    "term_id": "QML-05",
+    "subfield": "量子卷积分类的电路与经典数据编码",
+    "status": "collected",
+    "review_status": "curator_reviewed_not_external"
+  },
+  {
+    "topic": "池化阶段",
+    "term_zh": "量子池化层",
+    "term_en": "pooling layer",
+    "definition": "量子卷积阶段后减少下一层有效量子通道数的电路阶段。",
+    "usage_boundary": "在 QCNN 语境中译为量子池化层。电路实现随论文而异，不能直接等同经典最大池化。",
+    "concept_review": "英文片段在量子线路设计段；中文图题指同一类量子池化电路阶段。",
+    "aliases": [],
+    "evidence_ids": [
+      "en-pooling",
+      "zh-pooling"
+    ],
+    "term_id": "QML-06",
+    "subfield": "量子卷积分类的电路与经典数据编码",
+    "status": "collected",
+    "review_status": "curator_reviewed_not_external"
+  },
+  {
+    "topic": "输入到量子态的映射",
+    "term_zh": "量子特征映射",
+    "term_en": "quantum feature map",
+    "definition": "将经典输入映射到希尔伯特空间中的量子态表示。",
+    "usage_boundary": "范围限于数据表示。利用这些态定义核函数属于后续计算，特征映射本身不证明量子优势。",
+    "concept_review": "英文摘要定义经典数据到量子态的映射，中文综述在量子数据编码挑战段使用同一术语。",
+    "aliases": [],
+    "evidence_ids": [
+      "en-feature",
+      "zh-feature"
+    ],
+    "term_id": "QML-N-e351f517b8",
+    "subfield": "量子卷积分类的电路与经典数据编码",
+    "status": "collected",
+    "review_status": "curator_reviewed_not_external"
+  }
+]

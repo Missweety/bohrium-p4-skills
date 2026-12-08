@@ -1,0 +1,20 @@
+{
+  "case_id": "C03",
+  "mode": "maintain",
+  "status": "success",
+  "network": "offline",
+  "input_sha256": {
+    "case": "c2da019b215f002b927fa03334e3136cac25970a2a4714cdb0bb9437a32a6c19",
+    "proposals": "bd9419935e3a726fd1daf1d011a3b89eb020ea3ce03bc802532c7fe2ed11bd93",
+    "sources": "08dfda932ee2fbb58059ec512e09ae336dfcdac5b4841b30dc2857217cb1b8b0",
+    "cards": "e01eab999c8d48a122e7c383d077749dc678cd06e5d69a4706482ca206a214a0"
+  },
+  "counts": {
+    "collected": 7,
+    "pending": 1,
+    "changes": 7,
+    "distinct_works": 4
+  },
+  "proposal_origin": "source-backed curator proposals",
+  "tool": "run_cases.py"
+}

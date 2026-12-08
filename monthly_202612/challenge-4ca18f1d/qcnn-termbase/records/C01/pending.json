@@ -1,0 +1,12 @@
+[
+  {
+    "topic": "优势外推",
+    "reason": "missing_evidence",
+    "previous": {
+      "term_id": "QML-08",
+      "term_zh": "量子优越性保证",
+      "term_en": "guaranteed quantum advantage",
+      "topic": "优势外推"
+    }
+  }
+]

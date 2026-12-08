@@ -1,0 +1,60 @@
+[
+  {
+    "action": "merge_alias",
+    "status": "applied",
+    "from_id": "QML-07",
+    "into_id": "QML-03",
+    "before": {
+      "term_id": "QML-07",
+      "term_zh": "参数化量子电路",
+      "term_en": "parameterized quantum circuit",
+      "topic": "可调线路参数"
+    },
+    "after": {
+      "topic": "可调线路参数",
+      "term_zh": "参数化量子线路",
+      "term_en": "parameterized quantum circuit",
+      "definition": "由带可调参数的量子操作构成的线路，其输出随参数变化。",
+      "usage_boundary": "线路结构、输入相关参数与训练参数要分别记录；参数化线路本身不保证已经训练。",
+      "concept_review": "中文关键词与英文论文使用的术语均指可调参数的线路；电路和线路是本范围内的用词差异。",
+      "aliases": [
+        "参数化量子电路",
+        "PQC"
+      ],
+      "evidence_ids": [
+        "en-pqc",
+        "zh-pqc"
+      ],
+      "alias_evidence_ids": {
+        "参数化量子电路": "zh-pqc-alias"
+      },
+      "term_id": "QML-03",
+      "subfield": "量子卷积分类的电路与经典数据编码",
+      "status": "collected",
+      "review_status": "curator_reviewed_not_external"
+    },
+    "evidence_ids": [
+      "en-pqc",
+      "zh-pqc"
+    ]
+  },
+  {
+    "action": "normalize_name",
+    "status": "applied",
+    "term_id": "QML-06",
+    "before": {
+      "term_id": "QML-06",
+      "term_zh": "量子池化层",
+      "term_en": "quantum pooling layer",
+      "topic": "池化阶段"
+    },
+    "after": {
+      "term_zh": "量子池化层",
+      "term_en": "pooling layer"
+    },
+    "evidence_ids": [
+      "en-pooling",
+      "zh-pooling"
+    ]
+  }
+]
