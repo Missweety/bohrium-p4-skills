@@ -1,0 +1,22 @@
+[
+  {
+    "id": "R1",
+    "source_id": "A.md"
+  },
+  {
+    "id": "R2",
+    "source_id": "B.md"
+  },
+  {
+    "id": "R3",
+    "source_id": "A.md"
+  },
+  {
+    "id": "R4",
+    "source_id": "C.md"
+  },
+  {
+    "id": "R5",
+    "source_id": "D-abstract.md"
+  }
+]

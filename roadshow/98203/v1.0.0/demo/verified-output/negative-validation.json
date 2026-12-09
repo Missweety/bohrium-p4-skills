@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "errors": [
+    "exact quote/locator mismatch"
+  ],
+  "warnings": [
+    {
+      "pending_records": 1
+    }
+  ]
+}

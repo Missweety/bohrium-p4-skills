@@ -1,0 +1,33 @@
+[
+  {
+    "id": "R1",
+    "source_id": "A_main.md",
+    "material_type": "fulltext",
+    "study_id": "S1",
+    "study_basis": "同一注册号 NCT0001"
+  },
+  {
+    "id": "R2",
+    "source_id": "A_preprint.md",
+    "material_type": "fulltext",
+    "study_id": "S1",
+    "study_basis": "同一注册号 NCT0001"
+  },
+  {
+    "id": "R3",
+    "source_id": "B_children.md",
+    "material_type": "fulltext",
+    "study_id": "S2"
+  },
+  {
+    "id": "R4",
+    "source_id": "C_abstract.md",
+    "material_type": "abstract"
+  },
+  {
+    "id": "R5",
+    "source_id": "D_obs.md",
+    "material_type": "abstract",
+    "study_id": "S4"
+  }
+]

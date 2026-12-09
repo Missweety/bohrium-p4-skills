@@ -1,0 +1,254 @@
+{
+  "case_id": "supportcheck-synthetic",
+  "protocol_sha256": "e10b729b0dec491c9b932cd2712b8691bbf5dea080a6c70b61c693f7c67bac9b",
+  "title": "药物 X 对全因死亡率影响的合成综述（合成演示）",
+  "decisions": [
+    {
+      "record_id": "R1",
+      "title_abstract": "include",
+      "fulltext": "include",
+      "criterion": "I1",
+      "reason": "成人随机对照研究报告了药物 X 与安慰剂的全因死亡率比较。",
+      "evidence": [
+        {
+          "source_id": "A_main.md",
+          "sha256": "cce30b2f52b51f74faa56060d5eb92b3191fc84e512738ce8529403bb49aed5b",
+          "locator": "text/para.2",
+          "quote": "成人患者中，药物 X 相对安慰剂使 30 天全因死亡率降低 30%。"
+        }
+      ],
+      "quality": [
+        {
+          "domain": "结果报告完整性",
+          "judgment": "信息不足",
+          "basis": "缺少重复次数和不确定性区间。",
+          "evidence": [
+            {
+              "source_id": "A_main.md",
+              "sha256": "cce30b2f52b51f74faa56060d5eb92b3191fc84e512738ce8529403bb49aed5b",
+              "locator": "text/para.4",
+              "quote": "本报告未提供重复次数或不确定性区间。"
+            }
+          ],
+          "support": {
+            "judgment": "supports",
+            "rationale": "原文明示未提供重复次数和不确定性区间。",
+            "check": {
+              "condition": "未提供重复次数或不确定性区间"
+            },
+            "check_evidence": [
+              {
+                "source_id": "A_main.md",
+                "sha256": "cce30b2f52b51f74faa56060d5eb92b3191fc84e512738ce8529403bb49aed5b",
+                "locator": "text/para.4",
+                "quote": "本报告未提供重复次数或不确定性区间。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "R2",
+      "title_abstract": "include",
+      "fulltext": "include",
+      "criterion": "I1",
+      "reason": "同一注册号的预印本报告了成人队列的死亡率结局。",
+      "evidence": [
+        {
+          "source_id": "A_preprint.md",
+          "sha256": "9254f381fefdb024fc62428ed5ca51f3d38af6c5168ab4a60dab549f9531ae0d",
+          "locator": "text/para.2",
+          "quote": "本预印本报告注册号 NCT0001 的成人队列：药物 X 相对安慰剂使 30 天全因死亡率降低 30%。"
+        }
+      ],
+      "quality": [
+        {
+          "domain": "结果报告完整性",
+          "judgment": "信息不足",
+          "basis": "缺少重复次数和不确定性区间。",
+          "evidence": [
+            {
+              "source_id": "A_preprint.md",
+              "sha256": "9254f381fefdb024fc62428ed5ca51f3d38af6c5168ab4a60dab549f9531ae0d",
+              "locator": "text/para.3",
+              "quote": "本预印本未提供重复次数或不确定性区间。"
+            }
+          ],
+          "support": {
+            "judgment": "supports",
+            "rationale": "原文明示未提供重复次数和不确定性区间。",
+            "check": {
+              "condition": "未提供重复次数或不确定性区间"
+            },
+            "check_evidence": [
+              {
+                "source_id": "A_preprint.md",
+                "sha256": "9254f381fefdb024fc62428ed5ca51f3d38af6c5168ab4a60dab549f9531ae0d",
+                "locator": "text/para.3",
+                "quote": "本预印本未提供重复次数或不确定性区间。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "R3",
+      "title_abstract": "include",
+      "fulltext": "exclude",
+      "criterion": "E2",
+      "reason": "研究对象为儿童，非成人，按 E2 排除。",
+      "evidence": [
+        {
+          "source_id": "B_children.md",
+          "sha256": "92b2a498b38c3700a5c5ac81cf3622b524a381aeb21b6f49101170e5e3194f73",
+          "locator": "text/para.2",
+          "quote": "儿童患者中，药物 X 相对安慰剂未观察到全因死亡率下降。"
+        }
+      ],
+      "support": {
+        "judgment": "supports",
+        "rationale": "引句明确说明研究对象为儿童，符合 E2。",
+        "check": {
+          "population": "儿童患者",
+          "outcome": "全因死亡率"
+        },
+        "check_evidence": [
+          {
+            "source_id": "B_children.md",
+            "sha256": "92b2a498b38c3700a5c5ac81cf3622b524a381aeb21b6f49101170e5e3194f73",
+            "locator": "text/para.2",
+            "quote": "儿童患者中，药物 X 相对安慰剂未观察到全因死亡率下降。"
+          }
+        ]
+      }
+    },
+    {
+      "record_id": "R4",
+      "title_abstract": "include",
+      "fulltext": "unretrieved",
+      "reason": "题录保留待核，全文未取得。",
+      "evidence": []
+    },
+    {
+      "record_id": "R5",
+      "title_abstract": "exclude",
+      "fulltext": "not_applicable",
+      "criterion": "E1",
+      "reason": "无安慰剂对照、未报告死亡率结局，按 E1 排除。",
+      "evidence": [
+        {
+          "source_id": "D_obs.md",
+          "sha256": "4e1d9013f0f151919a67a7aa109491bffcf8e09f5d9c0c97b2e66967c5274be1",
+          "locator": "text/para.2",
+          "quote": "本研究仅描述药物 X 的处方趋势，没有安慰剂对照，也未报告死亡率结局。"
+        }
+      ],
+      "support": {
+        "judgment": "unclear",
+        "rationale": "是否满足 E1 仍需人工复核。",
+        "check": {
+          "comparator": "安慰剂",
+          "outcome": "死亡率"
+        },
+        "check_evidence": [
+          {
+            "source_id": "D_obs.md",
+            "sha256": "4e1d9013f0f151919a67a7aa109491bffcf8e09f5d9c0c97b2e66967c5274be1",
+            "locator": "text/para.2",
+            "quote": "本研究仅描述药物 X 的处方趋势，没有安慰剂对照，也未报告死亡率结局。"
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "heading": "成人患者中的死亡率结果",
+      "claims": [
+        {
+          "kind": "finding",
+          "text": "成人患者中，药物 X 相对安慰剂使 30 天全因死亡率降低 30%。",
+          "evidence": [
+            {
+              "source_id": "A_main.md",
+              "sha256": "cce30b2f52b51f74faa56060d5eb92b3191fc84e512738ce8529403bb49aed5b",
+              "locator": "text/para.2",
+              "quote": "成人患者中，药物 X 相对安慰剂使 30 天全因死亡率降低 30%。"
+            }
+          ],
+          "support": {
+            "judgment": "supports",
+            "rationale": "引句与正文在人群、干预、对照和结局上逐项一致。",
+            "check": {
+              "population": "成人患者",
+              "intervention": "药物 X",
+              "comparator": "安慰剂",
+              "outcome": "30 天全因死亡率"
+            },
+            "check_evidence": [
+              {
+                "source_id": "A_main.md",
+                "sha256": "cce30b2f52b51f74faa56060d5eb92b3191fc84e512738ce8529403bb49aed5b",
+                "locator": "text/para.2",
+                "quote": "成人患者中，药物 X 相对安慰剂使 30 天全因死亡率降低 30%。"
+              }
+            ],
+            "direction_review": {
+              "quote_direction": "decrease",
+              "statement_direction": "decrease",
+              "quote_qualifier": "none",
+              "statement_qualifier": "none",
+              "reviewer": "agent-independent-reading",
+              "rationale": "独立阅读完整引句与正文后记录方向；未仅依赖单个关键词。"
+            }
+          }
+        },
+        {
+          "kind": "finding",
+          "text": "预印本报告同一注册号 NCT0001 的成人队列中，药物 X 相对安慰剂使 30 天全因死亡率降低 30%。",
+          "evidence": [
+            {
+              "source_id": "A_preprint.md",
+              "sha256": "9254f381fefdb024fc62428ed5ca51f3d38af6c5168ab4a60dab549f9531ae0d",
+              "locator": "text/para.2",
+              "quote": "本预印本报告注册号 NCT0001 的成人队列：药物 X 相对安慰剂使 30 天全因死亡率降低 30%。"
+            }
+          ],
+          "support": {
+            "judgment": "supports",
+            "rationale": "预印本引句与正文在人群、干预、对照和结局上逐项一致。",
+            "check": {
+              "population": "成人队列",
+              "intervention": "药物 X",
+              "comparator": "安慰剂",
+              "outcome": "30 天全因死亡率"
+            },
+            "check_evidence": [
+              {
+                "source_id": "A_preprint.md",
+                "sha256": "9254f381fefdb024fc62428ed5ca51f3d38af6c5168ab4a60dab549f9531ae0d",
+                "locator": "text/para.2",
+                "quote": "本预印本报告注册号 NCT0001 的成人队列：药物 X 相对安慰剂使 30 天全因死亡率降低 30%。"
+              }
+            ],
+            "direction_review": {
+              "quote_direction": "decrease",
+              "statement_direction": "decrease",
+              "quote_qualifier": "none",
+              "statement_qualifier": "none",
+              "reviewer": "agent-independent-reading",
+              "rationale": "独立阅读完整引句与正文后记录方向；未仅依赖单个关键词。"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "gaps": [],
+  "limitations": [
+    "全部输入为合成资料，不代表任何真实临床结论。",
+    "仅基于随包材料，未执行数据库检索。"
+  ]
+}

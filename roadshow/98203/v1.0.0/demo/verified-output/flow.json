@@ -1,0 +1,10 @@
+{
+  "records_identified": 5,
+  "fulltext_requested": 3,
+  "included_records": 2,
+  "duplicates": 1,
+  "title_excluded": 1,
+  "fulltext_unretrieved": 1,
+  "included_reports": 2,
+  "closed": true
+}

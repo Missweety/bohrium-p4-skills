@@ -1,0 +1,147 @@
+{
+  "case_id": "roadshow-98203-synthetic",
+  "protocol_sha256": "21849d020fb21abae00793909862043f36857aafcfe1e38ba5461dcfd75c3753",
+  "title": "自适应滤波误差表现的条件性综述（合成演示）",
+  "decisions": [
+    {
+      "record_id": "R1",
+      "title_abstract": "include",
+      "fulltext": "include",
+      "criterion": "I1",
+      "reason": "全文给出了与固定滤波的误差比较。",
+      "evidence": [
+        {
+          "source_id": "A.md",
+          "sha256": "c317546b42455234ef3d94c6fa787c9f21b5fbbcee34d905a7b0b9c4e9745418",
+          "locator": "text/para.2",
+          "quote": "在低噪声条件下，自适应滤波相对固定滤波的误差降低了 5%。"
+        }
+      ],
+      "quality": [
+        {
+          "domain": "结果报告完整性",
+          "judgment": "信息不足",
+          "basis": "缺少重复次数和不确定性区间。",
+          "evidence": [
+            {
+              "source_id": "A.md",
+              "sha256": "c317546b42455234ef3d94c6fa787c9f21b5fbbcee34d905a7b0b9c4e9745418",
+              "locator": "text/para.3",
+              "quote": "本报告未提供重复次数或不确定性区间。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "R2",
+      "title_abstract": "include",
+      "fulltext": "include",
+      "criterion": "I1",
+      "reason": "全文给出了与固定滤波的误差比较。",
+      "evidence": [
+        {
+          "source_id": "B.md",
+          "sha256": "fe5578e4cec4e128a9b77151749d824a9d0463a42080642c671c40b8a5d2d394",
+          "locator": "text/para.2",
+          "quote": "在高噪声条件下，自适应滤波相对固定滤波未观察到误差改善。"
+        }
+      ],
+      "quality": [
+        {
+          "domain": "结果报告完整性",
+          "judgment": "信息不足",
+          "basis": "缺少重复次数和不确定性区间。",
+          "evidence": [
+            {
+              "source_id": "B.md",
+              "sha256": "fe5578e4cec4e128a9b77151749d824a9d0463a42080642c671c40b8a5d2d394",
+              "locator": "text/para.3",
+              "quote": "本报告未提供重复次数或不确定性区间。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "R3",
+      "title_abstract": "duplicate",
+      "fulltext": "not_applicable",
+      "duplicate_of": "R1",
+      "reason": "与 R1 指向同一源文件。",
+      "evidence": [
+        {
+          "source_id": "A.md",
+          "sha256": "c317546b42455234ef3d94c6fa787c9f21b5fbbcee34d905a7b0b9c4e9745418",
+          "locator": "text/para.2",
+          "quote": "在低噪声条件下，自适应滤波相对固定滤波的误差降低了 5%。"
+        }
+      ]
+    },
+    {
+      "record_id": "R4",
+      "title_abstract": "exclude",
+      "fulltext": "not_applicable",
+      "criterion": "E1",
+      "reason": "题录未报告比较实验。",
+      "evidence": [
+        {
+          "source_id": "C.md",
+          "sha256": "5e3b37befa85628995f8916a27e3b9d058fd70258987398038a80cf558327c01",
+          "locator": "text/para.2",
+          "quote": "本文仅介绍滤波器结构，没有比较实验。"
+        }
+      ]
+    },
+    {
+      "record_id": "R5",
+      "title_abstract": "include",
+      "fulltext": "unretrieved",
+      "reason": "题录保留待核，全文未取得。",
+      "evidence": []
+    }
+  ],
+  "sections": [
+    {
+      "heading": "低噪声和高噪声下的表现",
+      "claims": [
+        {
+          "kind": "finding",
+          "text": "合成报告 A 在低噪声条件下记录了 5% 的误差下降。",
+          "evidence": [
+            {
+              "source_id": "A.md",
+              "sha256": "c317546b42455234ef3d94c6fa787c9f21b5fbbcee34d905a7b0b9c4e9745418",
+              "locator": "text/para.2",
+              "quote": "这句话没有出现在材料中。"
+            }
+          ]
+        },
+        {
+          "kind": "comparison",
+          "text": "合成报告 B 在高噪声条件下未观察到改善。两份报告条件不同，当前材料不足以合并效应或归因于噪声。",
+          "evidence": [
+            {
+              "source_id": "A.md",
+              "sha256": "c317546b42455234ef3d94c6fa787c9f21b5fbbcee34d905a7b0b9c4e9745418",
+              "locator": "text/para.2",
+              "quote": "在低噪声条件下，自适应滤波相对固定滤波的误差降低了 5%。"
+            },
+            {
+              "source_id": "B.md",
+              "sha256": "fe5578e4cec4e128a9b77151749d824a9d0463a42080642c671c40b8a5d2d394",
+              "locator": "text/para.2",
+              "quote": "在高噪声条件下，自适应滤波相对固定滤波未观察到误差改善。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": [],
+  "limitations": [
+    "全部输入为合成，不代表真实科研结论。",
+    "仅基于随包材料，未执行数据库检索。",
+    "当前没有可核验的报告到独立研究映射。"
+  ]
+}
