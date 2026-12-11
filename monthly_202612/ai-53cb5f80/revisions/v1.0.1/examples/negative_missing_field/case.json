@@ -1,0 +1,9 @@
+{
+  "case_id": "C01",
+  "manuscript": [
+    {"para_id": "P1", "text": "值得关注的是，早期筛查对预后具有重要影响。"}
+  ],
+  "candidates": [
+    {"para_id": "P1", "text": "值得关注的是"}
+  ]
+}

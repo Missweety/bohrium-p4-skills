@@ -1,0 +1,26 @@
+{
+  "case_id": "G03-demo-local-edit",
+  "task": "第 1 轮把细胞核改成砖红色（保护图例），第 2 轮在上一轮结果的基础上把囊泡改成斜纹材质，延续第 1 轮已确认的改动",
+  "versions": [
+    {"id": "v1", "file": "base_v1.svg", "confirmed": true, "note": "原始图"}
+  ],
+  "base_version": "v1",
+  "rounds": [
+    {
+      "round": 1,
+      "base": "v1",
+      "target": {"region": [138, 143, 94, 94], "role": "nucleus", "object": "nucleus"},
+      "change": {"type": "fill_color", "value": "#C0392B"},
+      "protect": [{"name": "legend", "region": [16, 14, 212, 70]}],
+      "note": "只改细胞核填充色，图例不能动"
+    },
+    {
+      "round": 2,
+      "base": "r1",
+      "target": {"region": [275, 115, 52, 52], "role": "vesicle", "object": "vesicle"},
+      "change": {"type": "hatch", "value": "#2F6DB5", "period": 7, "line_width": 3},
+      "protect": [{"name": "legend", "region": [16, 14, 212, 70]}],
+      "note": "在 r1 的基础上改囊泡材质，细胞核的砖红色必须保留"
+    }
+  ]
+}
