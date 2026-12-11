@@ -1,0 +1,5 @@
+ref_id,doi,title,authors,year,include_reason,unavailable,miss_category
+REF-001,10.1000/mp.1,Microplastics in freshwater systems,Li J,2019,included,false,
+REF-002,10.1000/mp.2,Occurrence of microplastics in lakes,Liu M,2020,included,false,
+REF-003,10.1000/mp.3,Riverine microplastic transport,Wang Q,2021,included,false,
+REF-004,10.1000/mp.4,Retracted study on microplastics,Zhao K,2018,withdrawn,true,

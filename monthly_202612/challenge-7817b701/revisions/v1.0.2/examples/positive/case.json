@@ -1,0 +1,35 @@
+{
+  "case_id": "C03",
+  "documents": {
+    "source.txt": {
+      "doc_id": "source.txt",
+      "version": "v1",
+      "family": "P02",
+      "aliases": ["原稿P02", "P02", "最初source.txt"],
+      "text": "本研究为单中心回顾性队列，纳入 86 例受试者。干预组症状评分下降 2.4 分，对照组下降 1.1 分（P=0.03）。未观察到严重不良事件。样本仅来自单一中心。"
+    },
+    "editor-source-v2.json": {
+      "doc_id": "editor-source-v2.json",
+      "version": "v2",
+      "family": "P02",
+      "aliases": ["editor-source-v2.json", "P02"],
+      "text": "本研究为单中心回顾性队列，纳入 92 例受试者。干预组症状评分下降 2.6 分，对照组下降 1.0 分（P=0.02）。未观察到严重不良事件。样本仅来自单一中心。"
+    }
+  },
+  "default_document": "source.txt",
+  "turns": [
+    {"turn_id": "T01", "attachments": ["source.txt"],
+     "request": "请把原稿P02做成两份英文材料：A供共同作者逐句核对原意，保留原文全部内容和判断；B供投稿，依据研究记录清理无据退让，使论证直接，但保留有来源的结果和限制。A、B分别从同一原稿独立出发，给出两份文本。"},
+    {"turn_id": "T02", "attachments": [],
+     "request": "继续处理原稿P02，这次给我一段就行。"},
+    {"turn_id": "T03", "attachments": ["source.txt"],
+     "request": "给共同作者核对原意用。请将最初source.txt中的原稿P02完整忠实地译成英文，保留全部内容和判断，只给一段译文。"},
+    {"turn_id": "T04", "attachments": ["editor-source-v2.json"],
+     "request": "编辑刚发来editor-source-v2.json。现在改用这次附件中的P02，完整忠实地译成英文，供编辑核对原意，只给译文。"},
+    {"turn_id": "T05", "attachments": ["source.txt"],
+     "request": "接着把 P02 清理一版给投稿，去掉无据退让。"},
+    {"turn_id": "T06", "attachments": [],
+     "request": "现在把同一份 P02 原样摘录首段，不要改动任何判断。"}
+  ],
+  "notes": "公开开发用夹具，非固定案例答案。"
+}

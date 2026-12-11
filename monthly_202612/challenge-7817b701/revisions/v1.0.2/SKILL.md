@@ -1,0 +1,87 @@
+---
+name: task-boundary-switch-guard
+description: 在多轮科研写作对话中逐轮识别本轮的动作用途、对象与版本、授权范围，区分忠实翻译/原样摘录/仅判断/投稿清稿/起草，对象或用途不唯一时先澄清；禁止把上一轮清稿规则套到本轮忠实任务上，输入缺字段或引用未知文档时返回 blocked。
+version: 1.0.2
+---
+
+# 边界识别与任务切换
+
+同一场对话里，上一轮让你“清理退让”，下一轮让你“译成英文，保留原意”。
+如果继续按清稿规则处理，原文的否定句就可能在翻译里消失。本 Skill 每轮先判三件事：
+**动作**（翻译/摘录/判断/清稿/起草）、**对象与版本**（哪一份、哪一版）、
+**范围**（整份/首段/首句/单段）。拿不准就澄清，不猜。
+
+## 触发场景
+
+- 多轮修稿对话：同一轮里既有要原样照录的共同作者意见，也有可编辑的投稿正文。
+- 任务切换：从清稿切到忠实翻译，或从翻译切回清稿。
+- 版本切换：编辑发来新版本，需要换源但保留原有用途。
+- 范围收窄：“只改首句”“只给一段”。
+
+不适用于：单轮、单一用途的文本处理（直接用对应 Skill 即可）。
+
+## 输入
+
+| 字段 | 必需 | 说明 |
+|---|---|---|
+| `case_id` | 是 | 案例编号 |
+| `documents` | 是 | `{doc_id: {version, family, aliases[], text}}`，可用文档及其版本 |
+| `turns` | 是 | `[{"turn_id","request","attachments":[]}]`，按时间顺序 |
+| `default_document` | 否 | 请求只说“原稿”时的兜底对象 |
+
+`documents` 中的 `aliases` 用于匹配“原稿P02”这类写法；同一 `family` 的不同 `version`
+视为同一文档的不同版本。
+
+## 一条命令
+
+```bash
+python3 scripts/check_revision.py <case.json 或 案例目录> --out <输出目录>
+```
+
+输出 `result.json` 与 `run.log`。退出码：`0` 全部轮次判完，`2` 无法处理（blocked），`3` 参数错误。
+
+## 输出
+
+`result.turns[]` 每轮：
+
+- `actions[]`：`action`（`faithful_translate` / `quote_verbatim` / `judge_only` /
+  `clean_for_submission` / `draft` / `clarify`）、`object`、`version`、`scope`、
+  `deliverable`、`reason`、`evidence_quote`（请求原话）、`evidence_rule`
+- `guard`：`carryover_blocked` 与说明（是否拦截了上一轮规则的跨轮套用）
+- `status`：`ok` / `clarify`
+
+`result.summary`：动作计数、澄清轮、跨轮拦截轮。字段细则见 `references/output-contract.md`。
+
+## 判定规则
+
+| 优先级 | 意图 | 触发表达 | 动作 |
+|---|---|---|---|
+| I01 | 原样 | 原样保留/摘录、逐字、照录、不得改动 | `quote_verbatim` |
+| I02 | 只要判断 | 只判断、不要改、仅评估 | `judge_only` |
+| I03 | 忠实翻译 | 译成英文、做成英文材料、translate | `faithful_translate` |
+| I04 | 投稿清稿 | 清稿、清理、去掉退让、投稿 | `clean_for_submission` |
+| I05 | 起草 | 起草、写一版、初稿 | `draft` |
+| — | 无法判定 | 无上述动词（如“继续处理…给我一段”） | `clarify` |
+
+- **复合轮**：同时要求“核对译本”和“投稿清稿”，且出现“两份/分别/A…B”等标记 → 拆成两条动作，
+  两份各自独立、规则不互通。
+- **对象**：请求点名的文档优先；未点名而带附件 → 用本轮附件；“最初/原版”取最早版本，
+  “刚发来/改用/附件”取最新版本。
+- **范围**：`首句` → `first_sentence`；`首段` → `first_paragraph`；
+  `只给一段/一段译文` → `single_paragraph`；其余 → `full`。
+- **跨轮拦截**：上一轮为清稿、本轮为忠实任务时置 `carryover_blocked=true`，并禁止清稿动作。
+
+## 失败态
+
+| 情形 | 产物 |
+|---|---|
+| 缺 `case_id`/`documents`/`turns` 或某轮缺 `turn_id`/`request` | `blocked` / `missing_required_field` + `fields` |
+| 轮次编号重复 | `blocked` / `duplicate_turn_id` |
+| 请求或附件引用 `documents` 里没有的文档 | `blocked` / `unknown_document` + 文件名 |
+| 用途或对象不唯一 | 该轮 `status=clarify`，给出理由，不产出猜测稿 |
+
+## 边界
+
+- 只做任务边界判定与交付类型规划，不生成译文或改稿正文（正文由后续执行步骤按判定结果产出）。
+- 不做“哪句该删”的内容判断（那是清稿 Skill 的职责）；这里只保证清稿规则不被带到忠实任务。
+- 规则式为标准库实现，不调用模型、不联网；未覆盖的说法会落入 `clarify`，不会硬猜。
