@@ -1,0 +1,72 @@
+{
+ "challenge": "challenge-1e85736f",
+ "title": "最新文献发现与追踪",
+ "note": "题面只给 5 条维度概要，无公开权重；本 rubric 覆盖可机检的窗口/增量/抑制/快照闭合性，不代表官方评分口径。",
+ "checks": [
+  {
+   "id": "window_report_exists",
+   "how": "读取 <out>/window_report.json",
+   "pass_if": "文件存在且可解析"
+  },
+  {
+   "id": "counts_match_files",
+   "how": "把 window_report.counts 与 increment/backfill/suppressed/alerts 的文件行数逐一比对",
+   "pass_if": "四个计数全部相等"
+  },
+  {
+   "id": "alert_cap_matches_dropped",
+   "how": "统计 suppressed 中 reason=alert_cap 的条数，与 counts.alerts_dropped 比较",
+   "pass_if": "两者相等（被截断项没有被静默丢弃）"
+  },
+  {
+   "id": "every_increment_has_why_new",
+   "how": "遍历 increment.jsonl，检查 why_new.reason/field/window/source_file",
+   "pass_if": "每条都四要素齐全"
+  },
+  {
+   "id": "increment_keys_unique",
+   "how": "把 increment[].dedupe_key 放集合比长度",
+   "pass_if": "无重复去重键（同一作品不会被推两次）"
+  },
+  {
+   "id": "why_new_reason_enumerated",
+   "how": "读取 why_new.reason",
+   "pass_if": "只出现 key_absent_in_snapshot / version_changed / first_seen / first_indexed_in_window_but_published_before"
+  },
+  {
+   "id": "suppressed_has_reason_and_source",
+   "how": "遍历 suppressed.jsonl",
+   "pass_if": "每条都有 reason 与 source_file"
+  },
+  {
+   "id": "no_date_not_in_next_snapshot",
+   "how": "取 suppressed 中 no_date 的 dedupe_key，查 snapshot_next.keys",
+   "pass_if": "这些键都不在下一窗快照里（日期可用后仍可重新判定）"
+  },
+  {
+   "id": "increment_keys_written_to_snapshot",
+   "how": "取 increment[].dedupe_key，查 snapshot_next.keys",
+   "pass_if": "全部写入（否则下一窗会重复推送）"
+  },
+  {
+   "id": "snapshot_window_advances",
+   "how": "比较 snapshot_next.window 与 window_report.window 的 start/end",
+   "pass_if": "两者一致，水位随窗口推进"
+  },
+  {
+   "id": "alerts_sorted_by_priority",
+   "how": "按 config.alert.priority 计算 alerts[].change_type 的序号序列",
+   "pass_if": "序号非递减"
+  },
+  {
+   "id": "result_contract_filled",
+   "how": "检查 result.json 是否含 case_id/status/answer/structured/evidence/uncertainty/limits",
+   "pass_if": "七个键都存在"
+  },
+  {
+   "id": "result_counts_consistent_with_report",
+   "how": "比较 result.structured.counts 与 window_report.counts",
+   "pass_if": "完全一致"
+  }
+ ]
+}

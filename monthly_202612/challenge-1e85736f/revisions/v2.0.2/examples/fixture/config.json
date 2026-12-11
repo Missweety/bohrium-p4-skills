@@ -1,0 +1,12 @@
+{
+  "_note": "合成夹具：订阅配置，非平台正式案例。",
+  "subscription_id": "synthetic-sub-1e85736f",
+  "timezone": "+08:00",
+  "window": {"start": "2026-02-01", "end": "2026-03-01"},
+  "sources": ["synthetic-crossref-export"],
+  "blocks": [{"id": "B1", "terms": ["microbial electrolysis cell"], "synonyms": ["MEC"]}],
+  "dedupe": {"order": ["doi", "arxiv", "title+first_author"]},
+  "date_field_priority": ["published", "first_indexed"],
+  "alert": {"max_items": 2, "min_blocks": 1,
+            "priority": ["retraction", "correction", "new", "version_update", "first_seen"]}
+}

@@ -1,0 +1,5 @@
+{
+  "_note": "合成夹具：仅提供 case_id 与输出契约，非平台正式案例。",
+  "case_id": "synthetic-1e85736f-window",
+  "output_contract": ["case_id", "status", "answer", "structured", "evidence", "uncertainty", "limits"]
+}
