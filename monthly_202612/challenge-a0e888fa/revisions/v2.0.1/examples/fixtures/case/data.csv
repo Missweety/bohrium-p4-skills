@@ -1,0 +1,11 @@
+sample_id,group,value,unit,note
+S1,control,12.5,µg/mL,
+S2,control,-999,µg/mL,missing sentinel
+S3,control,13.1,µg/mL,
+S4,treated,20.2,µg/mL,
+S5,treated,NA,µg/mL,blank
+S6,treated,21.0,µg/mL,
+S7,treated,210.0,µg/mL,above physical bound
+S8,control,12.9,µg/mL,
+s1,control,12.5,µg/mL,duplicate key
+S10,treated,19.8,µg/mL,

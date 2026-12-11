@@ -1,0 +1,21 @@
+{
+ "skill": "publication-figure",
+ "version": "2.0.0",
+ "scope": "只针对本包 examples/selftest.py 生成的正例产物复算；不代表平台评分口径。",
+ "checks": [
+  {"id": "result_status", "how": "读取 output/result.json 的 status", "pass_if": "status == 'ok'"},
+  {"id": "contract_fields", "how": "逐个比对 work/contract.json 声明的字段与 result.json 的键", "pass_if": "字段全部存在且非 null"},
+  {"id": "case_id_consistency", "how": "比对 result.json.case_id 与夹具 case_id", "pass_if": "相等"},
+  {"id": "figure_png_valid", "how": "读取 PNG 头解析 IHDR 宽高，检查文件大小与单边上限 2750px", "pass_if": "PNG 签名合法、≥8KB、单边 ≤2750"},
+  {"id": "png_meta_matches_file", "how": "比较 metrics.exports[0].width_px 与 PNG 实测宽度、dpi 与 metrics.dpi", "pass_if": "宽度偏差 ≤2%（tight bbox 容差）且 dpi 相等"},
+  {"id": "figure_svg_vector", "how": "检查 SVG 是否含 <svg 以及 <text 或 <path", "pass_if": "矢量文本/路径可编辑"},
+  {"id": "dpi_at_least_300", "how": "读取 metrics.dpi", "pass_if": "≥ 300"},
+  {"id": "caption_complete", "how": "读取 metrics.caption_check 的五个布尔项", "pass_if": "全部为 true"},
+  {"id": "caption_mentions_n_and_unit", "how": "在 caption.md 中匹配 “n =”", "pass_if": "命中且 caption 非空"},
+  {"id": "element_map_fields", "how": "遍历 element_map 每条，检查 element/source_column/value", "pass_if": "三条都非空"},
+  {"id": "element_values_recompute", "how": "用源表逐组重算 mean 与 n，与 figure_elements.csv 比较（均值容差 0.02）", "pass_if": "全部一致"},
+  {"id": "element_map_matches_csv", "how": "比较 element_map 条数与 figure_elements.csv 行数", "pass_if": "两者相等"},
+  {"id": "n_total_matches_source", "how": "检查 metrics.n_total 与 n_by_group 求和", "pass_if": "都等于 20（夹具行数）"},
+  {"id": "result_snapshot_hash", "how": "重算 result.json 的 sha256 与 result_snapshot.sha 比较", "pass_if": "哈希一致"}
+ ]
+}
