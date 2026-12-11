@@ -1,0 +1,63 @@
+{
+  "schema": "rubric/1",
+  "case_family": "G01 系列图的素材与风格统一",
+  "how_to_run": {
+    "transform": "python3 scripts/main.py --case <case.json|目录> --out <输出目录>",
+    "recheck": "python3 eval/metrics.py --case <case.json|目录> --out <输出目录>",
+    "selftest": "python3 examples/selftest.py"
+  },
+  "dimensions": [
+    {
+      "id": "specified_objects",
+      "title": "指定对象和素材是否用对",
+      "weight": 0.3,
+      "checks": ["objects_present", "asset_binding_applied"],
+      "pass_rule": "所有 required_objects 都在至少一张输出图稿中出现，且每条绑定都指向已声明的素材并被实际使用",
+      "evidence": ["result.json.checks[].evidence.found_in_figures", "asset_map.json.entries[].used_in"]
+    },
+    {
+      "id": "style_unity",
+      "title": "系列图的画法、配色和字体是否统一",
+      "weight": 0.3,
+      "checks": ["palette_consistency", "font_consistency", "stroke_consistency", "text_within_canvas"],
+      "pass_rule": "所有图稿的 fill/stroke 均落在调色板内（允许中性灰），font-family 与 font-size 取自同一套 token，线宽一致，文字不越界",
+      "evidence": ["result.json.checks[].evidence.extra_colors", "font_offenders", "stroke_offenders"]
+    },
+    {
+      "id": "content_fidelity",
+      "title": "需要保留的内容是否完整准确",
+      "weight": 0.25,
+      "checks": ["content_preserved", "keep_text_preserved"],
+      "pass_rule": "输出与输入的文本集合、几何属性指纹、元素计数逐一相等；case 声明的保留文字逐字存在",
+      "evidence": ["result.json.checks[].evidence.<fig>.text_equal / geometry_equal", "lost_text_sample"]
+    },
+    {
+      "id": "delivery",
+      "title": "图稿和配置是否符合交付要求",
+      "weight": 0.15,
+      "checks": ["canvas_and_preview", "profile_reusable"],
+      "pass_rule": "每张图都有 SVG 与同尺寸非空白 PNG；style_profile.json 的 token 覆盖全部角色且 profile_id 可复算",
+      "evidence": ["result.json.checks[].evidence.png", "profile_reusable.round_trip"]
+    }
+  ],
+  "fatal_conditions": [
+    {"code": "case_file_missing", "meaning": "找不到 case.json"},
+    {"code": "case_json_invalid", "meaning": "case.json 不是合法 JSON"},
+    {"code": "palette_missing", "meaning": "样式配置没有调色板，无法统一配色"},
+    {"code": "palette_incomplete", "meaning": "必需对象缺少配色定义"},
+    {"code": "binding_unknown_asset", "meaning": "绑定引用了未声明的素材"},
+    {"code": "figure_missing", "meaning": "声明的图稿文件不存在"},
+    {"code": "figure_not_vector", "meaning": "图稿是位图，无法保证内容不变的样式重写"}
+  ],
+  "status_rules": {
+    "success": "全部检查项通过",
+    "partial": "产物已生成但有检查项未通过（issues 里逐条列出）",
+    "blocked": "无法可信处理，outputs 为空，reason.code/detail 必填"
+  },
+  "limits": {
+    "max_text_files": 50,
+    "max_single_file_kb": 500,
+    "max_total_kb": 2048,
+    "model_requests": 0
+  }
+}

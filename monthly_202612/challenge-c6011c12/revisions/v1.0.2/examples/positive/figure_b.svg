@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+  <rect x="230" y="70" width="210" height="170" fill="#7FB2D9" stroke="#26496B" stroke-width="6" data-role="membrane"/>
+  <ellipse cx="335" cy="155" rx="62" ry="54" fill="#CFE3F7" data-role="cytoplasm"/>
+  <circle cx="335" cy="155" r="26" fill="#1F5FBF" data-role="nucleus"/>
+  <text x="230" y="52" font-size="21" font-family="Arial" fill="#202020" data-role="title">Fig. 2 Added panel</text>
+  <text x="335" y="262" font-size="15" text-anchor="middle" font-family="Arial" fill="#202020" data-role="label">Nucleus (reused asset)</text>
+</svg>
