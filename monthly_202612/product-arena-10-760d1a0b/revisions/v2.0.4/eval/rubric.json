@@ -1,0 +1,66 @@
+{
+  "name": "文献知识图谱结果评分规则",
+  "how_to_use": "在真实运行产物上执行 python3 eval/metrics.py --out <输出目录> --case <输入目录>；每条都要能定位到 result.json 的字段或输入材料原文。",
+  "items": [
+    {
+      "id": "G01_result_exists",
+      "how": "读取 <输出目录>/result.json，能解析为 JSON 对象且非空",
+      "pass_if": "result.json 存在、JSON 合法、顶层为对象"
+    },
+    {
+      "id": "G02_contract_complete",
+      "how": "按 /input/case.json 的 output_contract 取字段名，逐项检查 result.json 顶层是否存在；同时要求 contract_check.missing 为空数组",
+      "pass_if": "契约声明的每个字段都在顶层出现，且 contract_check.missing == []"
+    },
+    {
+      "id": "G03_graph_anchored",
+      "how": "对 graph.nodes[] 检查 node_id/label/type/source_id 与 evidence[0].paragraph_id/quote；对 graph.edges[] 检查端点存在于节点表、带 paragraph_id 与 quote；quote 归并空白后在输入材料里做子串检索",
+      "pass_if": "节点与边都非空，每个节点/边都有可逐字检索到的引文与段落锚点，边端点不悬空"
+    },
+    {
+      "id": "G04_degree_ranking_recomputed",
+      "how": "只从 graph.edges 重算每个节点的度（无向计两端），与 queries 中 degree_ranking 的 node_id→degree 逐项比对，并检查返回顺序单调不增、最大值等于图上最大度",
+      "pass_if": "Q1 已执行；记录的每个度都与独立重算一致；排序非递增；最大度与全图一致"
+    },
+    {
+      "id": "G05_shared_labels_recomputed",
+      "how": "按节点 normalized（缺省用 label 小写）分组，取出现在 ≥2 个不同 source_id 的标签，与 cross_source_shared_labels 查询结果逐项比对",
+      "pass_if": "集合完全一致，且每条记录的 merged 为 false（跨文献不合并）"
+    },
+    {
+      "id": "G06_alias_decisions_wellformed",
+      "how": "检查 alias_decisions[] 的 alias_id / labels（≥2 项）/ nodes（必须在节点表内）/ decision（not_merged 或 merged）/ reason，并与 metrics.alias_candidates 计数比对",
+      "pass_if": "条数等于 metrics 计数，每条都有 ID、≥2 个标签、合法决策与文字理由，节点引用不悬空"
+    },
+    {
+      "id": "G07_integrity_consistent",
+      "how": "检查 integrity.pass 为布尔、issues 每项有 type 与 items 数组；把 integrity.totals 与 metrics 的 nodes/edges 同实际列表长度比对；pass=true 时 blocking 必须为空",
+      "pass_if": "完整性结构合法，totals/metrics/实际长度三处一致，没有「通过却有 blocking」的情况"
+    },
+    {
+      "id": "G08_status_honest",
+      "how": "结合 status、sources 篇数、nodes、queries 与 limits 复核：success 要求 ≥2 篇、有节点、≥3 条查询且审计通过；partial 要求 limits 非空；blocked 要求无节点无边",
+      "pass_if": "status 与材料篇数、查询数、图谱规模、limits 自洽；所有列出的查询都是 executed=true"
+    },
+    {
+      "id": "G09_no_absolute_paths",
+      "how": "在 result.json 全文检索用户主目录前缀（/Users/、/home/、C:/Users 等）",
+      "pass_if": "无任何命中，不泄露本机路径"
+    },
+    {
+      "id": "G10_status_enum",
+      "how": "读取 result.json 的 status",
+      "pass_if": "status 属于 success / partial / blocked / failed"
+    },
+    {
+      "id": "G11_audit_recorded",
+      "how": "读取 result.json 的 audit 键，要求是对象且含布尔 pass 与数组 checks",
+      "pass_if": "audit.pass 为布尔值且 audit.checks 为数组"
+    },
+    {
+      "id": "G12_exports_match",
+      "how": "对比 nodes.csv / edges.csv 行数与 result.json 的节点/边数，检查 CSV 中的 node_id 都存在于节点表，并核对 knowledge_graph.json 与 result.json 的节点/边数一致",
+      "pass_if": "三份导出与 result.json 完全对齐，没有多行、少行或孤立 ID"
+    }
+  ]
+}

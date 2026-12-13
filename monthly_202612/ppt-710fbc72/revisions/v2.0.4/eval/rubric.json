@@ -1,0 +1,18 @@
+{
+ "rubric": "ppt-710fbc72 模板适配交付复核口径（每项都能用 eval/metrics.py 独立重算）",
+ "version": "2.0.0",
+ "checks": [
+  {"id": "result_exists", "how": "读取交付目录下的 result.json；文件不存在直接判失败", "pass_if": "result.json 可解析且为对象"},
+  {"id": "case_id_matches", "how": "比较 result.json:case_id 与 case.json:case_id", "pass_if": "两者字符串完全相等"},
+  {"id": "status_enum", "how": "读取 result.json:status", "pass_if": "取值属于 ok / partial / blocked / refused"},
+  {"id": "contract_fields", "how": "逐个取 case.json:output_contract.required 的字段名到 result.json 查值", "pass_if": "每个必填字段都存在且不为 null / 空串 / 空数组 / 空对象"},
+  {"id": "slide_count_matches", "how": "比较 result.json:slide_count 与 len(result.json:deck_outline)", "pass_if": "slide_count 为整数、等于大纲页数且 > 0"},
+  {"id": "slot_map_complete", "how": "检查 slot_map 条数是否等于页数，并逐页检查 layout 是否非空", "pass_if": "条数相等、页数 > 0、没有一页缺 layout"},
+  {"id": "evidence_map_covers", "how": "取 deck_outline 中 kind≠title 的页，检查 evidence_map 是否覆盖其 index", "pass_if": "存在非标题页，且每页都在 evidence_map 中出现"},
+  {"id": "compliance_checks", "how": "读 compliance.ok / errors 与 checks 里的检查项名", "pass_if": "ok=true、errors=0，且 font_floor 与 contrast 两项都有记录"},
+  {"id": "render_log_exports", "how": "取 render_log.exports[].path 到交付目录检查文件；比较 render_log.pages 与页数", "pass_if": "exports 非空、文件都存在、pages 条数等于页数"},
+  {"id": "self_check_ok", "how": "读 result.json:self_check.ok 与 self_check.errors", "pass_if": "ok=true 且 errors=0"},
+  {"id": "template_profile", "how": "读 result.json:template.source 与 template.slide_size", "pass_if": "template.source 非空，且 slide_size.w_in / h_in 都有值"},
+  {"id": "status_consistent", "how": "把 compliance.ok、self_check.ok、导出缺失、limits 四项合起来判断 status 是否被抬高", "pass_if": "四项全清时 status=ok；否则 status 不得是 ok"}
+ ]
+}

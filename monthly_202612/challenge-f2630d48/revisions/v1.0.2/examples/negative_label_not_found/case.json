@@ -1,0 +1,10 @@
+{
+  "case_id": "G04-negative-label-not-found",
+  "task": "负例：要改的原文 'Glycolysis' 在图中不存在。找不到就不猜相似文本，应当拒绝。",
+  "figure": "../positive/figure.svg",
+  "language_mode": "bilingual",
+  "labels": [
+    {"id": "L9", "find": "Glycolysis", "text": {"zh": "糖酵解", "en": "Glycolysis"}, "box": [110, 214, 200, 52]}
+  ],
+  "rules": {"font_family": "Arial", "min_font_size": 9}
+}
