@@ -1,0 +1,20 @@
+{
+ "name": "交付前自检清单（14 项）",
+ "how_to_use": "逐项对照实际运行结果勾选；未运行的一律填 false 并在 README 的“未验证”里说明，不得改写为通过。",
+ "items": [
+  {"id": "C1", "check": "契约完整：SKILL.md 有 frontmatter(name/description/version:2.0.0) 与触发场景、输入、输出、一条命令、失败态、能力边界、自检七段", "evidence": "SKILL.md 标题结构"},
+  {"id": "C2", "check": "入口可运行：python3 -m py_compile scripts/*.py 无异常，quality_appraise.py 一条命令可跑通", "evidence": "py_compile 输出、examples/_out/positive/run.log"},
+  {"id": "C3", "check": "正例通过：python3 examples/selftest.py 的正例断言全通过", "evidence": "examples/_out/positive/result.json"},
+  {"id": "C4", "check": "负例被拒：无评级表与 --rows 不存在两个负例均非 0 退出且不出评级表", "evidence": "examples/_out/negative_*/"},
+  {"id": "C5", "check": "拒绝码正确：负例命中 appraisal_rows_missing / explicit_file_missing", "evidence": "examples/_out/assertions.json"},
+  {"id": "C6", "check": "产物齐全：result.json、appraisal.csv、appraisal.json、issues.csv、report.md、run.log、journal.jsonl、result_snapshot.sha", "evidence": "examples/_out/positive/ 目录清单"},
+  {"id": "C7", "check": "字段类型正确：appraisal 为数组、overall 为对象、domains[].judgement 为枚举", "evidence": "eval/metrics.py 的 judgement_in_vocabulary"},
+  {"id": "C8", "check": "无硬编码路径：包内不含本机家目录绝对路径", "evidence": "全包检索家目录前缀，结果为空"},
+  {"id": "C9", "check": "无密钥：包内不含 token、api_key、password、secret", "evidence": "grep -Ei 'api_key|password' 结果为空"},
+  {"id": "C10", "check": "文件数达标：文本文件 ≤ 50", "evidence": "scripts/pack.py 的 text_files"},
+  {"id": "C11", "check": "单文件达标：最大文件 ≤ 500KB", "evidence": "scripts/pack.py 的 largest"},
+  {"id": "C12", "check": "总量达标：全部文件合计 ≤ 2MB", "evidence": "scripts/pack.py 的 total_source_bytes"},
+  {"id": "C13", "check": "未验证项已列：README 的“未验证”段逐条写明未覆盖场景", "evidence": "README.md 未验证段"},
+  {"id": "C14", "check": "README 三分齐备：复用 / 新写 / 未验证 三段都有实质内容", "evidence": "README.md 三个小节标题"}
+ ]
+}

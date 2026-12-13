@@ -1,0 +1,18 @@
+{
+ "rubric": "ppt-6ad93034 交付复核口径（每项都能用 eval/metrics.py 独立重算）",
+ "version": "2.0.0",
+ "checks": [
+  {"id": "result_exists", "how": "读取交付目录下的 result.json；文件不存在直接判失败", "pass_if": "result.json 可被 json.load 解析且为对象"},
+  {"id": "case_id_matches", "how": "比较 result.json:case_id 与 case.json:case_id", "pass_if": "两者字符串完全相等"},
+  {"id": "status_enum", "how": "读取 result.json:status", "pass_if": "取值属于 success / partial / failed"},
+  {"id": "contract_fields", "how": "逐个取 case.json:output_contract.required 的字段名，到 result.json 查值", "pass_if": "每个必填字段都存在且不为 null / 空串 / 空数组 / 空对象"},
+  {"id": "boundary_keys", "how": "检查 result.json 是否含 sources / uncertainty / change_log 三个键", "pass_if": "三个键全部存在"},
+  {"id": "slide_count_matches", "how": "比较 result.json:slide_count 与 len(result.json:slides)", "pass_if": "slide_count 为整数、等于页数且页数 > 0"},
+  {"id": "slide_evidence_covers", "how": "比较 len(slide_evidence) 与页数，并逐页检查 slides[i].evidence 是否为空", "pass_if": "条数相等且没有任何一页缺证据"},
+  {"id": "artifacts_exist", "how": "逐条取 result.json:artifacts[].path，在交付目录下检查文件是否存在", "pass_if": "artifacts 非空且所有列出的路径都真实存在"},
+  {"id": "render_log_paths", "how": "取 result.json:render_log.pptx / render_log.pdf 到交付目录检查", "pass_if": "至少给出一个导出路径，且给出的路径都真实存在"},
+  {"id": "field_value_in_quote", "how": "逐行检查 status=reported 的字段行：value 是否非空且逐字出现在同一行 quote 里", "pass_if": "存在字段行，且没有一行 reported 的 value 落在 quote 之外"},
+  {"id": "needs_review_cleared", "how": "逐行读取字段行 needs_review", "pass_if": "存在字段行，且所有行 needs_review 均为 false（脚本已完成裁决）"},
+  {"id": "status_consistent", "how": "对照 audit.pass 与 uncertainty.unresolved 判断 status 是否被抬高", "pass_if": "audit.pass=true 且 unresolved 为空时 status 必须是 success，否则不得是 success"}
+ ]
+}

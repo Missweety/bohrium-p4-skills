@@ -1,0 +1,2 @@
+study_id,overall,reason,reviewer
+S1,some_concerns,"评审认为随机序列生成仅一句描述，证据强度不足，降为 some_concerns",reviewer-a

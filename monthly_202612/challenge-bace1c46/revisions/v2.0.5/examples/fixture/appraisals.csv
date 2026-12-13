@@ -1,0 +1,12 @@
+study_id,study_title,design,domain,judgement,evidence_file,evidence_locator,quote,note,reviewer
+S1,Trial A,rct,randomization_process,low,paper.md,page:2,"Randomisation was done by central computer","",reviewer-a
+S1,Trial A,rct,deviations_from_intended_interventions,low,paper.md,page:2,"Allocation was concealed from investigators","",reviewer-a
+S1,Trial A,rct,missing_outcome_data,low,paper.md,page:3,"No missing outcome data were reported","",reviewer-a
+S1,Trial A,rct,measurement_of_outcome,low,paper.md,page:3,"Outcome assessors were blinded","",reviewer-a
+S1,Trial A,rct,selection_of_reported_result,low,paper.md,page:4,"The protocol was registered before enrolment","",reviewer-a
+S2,Cohort B,cohort,confounding,unclear,paper.md,page:5,"Confounders were not described","",reviewer-b
+S2,Cohort B,cohort,selection_of_participants,low,paper.md,page:5,"All consecutive patients were enrolled","",reviewer-b
+S2,Cohort B,cohort,classification_of_interventions,low,paper.md,page:6,"Exposure was defined a priori","",reviewer-b
+S2,Cohort B,cohort,missing_data,some_concerns,paper.md,page:6,"15% of participants were lost to follow-up","",reviewer-b
+S2,Cohort B,cohort,measurement_of_outcomes,low,paper.md,page:7,"Outcomes were measured with a validated scale","",reviewer-b
+S2,Cohort B,cohort,selection_of_reported_result,low,paper.md,page:7,"All pre-specified outcomes were reported","",reviewer-b
