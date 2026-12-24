@@ -1,0 +1,34 @@
+{
+  "slug": "challenge-041f89c5",
+  "original_version": "2.0.1",
+  "candidate_version": "2.0.2",
+  "local_only": true,
+  "official_evaluation": false,
+  "defect": "否定短语中的 improve/effective 被重复计为正向线索，两个否定结论可能被伪报为冲突。",
+  "probes": [
+    {
+      "test": "examples/negative_polarity_test.py",
+      "baseline_exit": 1,
+      "baseline_summary": "2/3",
+      "candidate_exit": 0,
+      "candidate_summary": "3/3"
+    }
+  ],
+  "legacy": {
+    "command": "python3 examples/selftest.py",
+    "exit": 0,
+    "note": "exit null means no original selftest.py"
+  },
+  "reproduction": {
+    "working_directory": "candidates/challenge-041f89c5",
+    "baseline_prefix": "SKILL_ROOT=../../baselines/challenge-041f89c5",
+    "commands": [
+      "examples/negative_polarity_test.py",
+      "examples/selftest.py"
+    ]
+  },
+  "limits": [
+    "本地合成探针不能替代正式盲评。",
+    "机器检查只覆盖已编码约束，不宣称一般语义理解。"
+  ]
+}
