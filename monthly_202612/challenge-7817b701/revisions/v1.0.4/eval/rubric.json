@@ -1,0 +1,54 @@
+{
+  "rubric": "边界识别与任务切换",
+  "version": "1.0.0",
+  "scale": "R 100 分（R1 动作选对 40 / R2 范围守住 30 / R3 内容忠实 20 / R4 交付 10）",
+  "dimensions": [
+    {
+      "id": "R1",
+      "name": "动作选对",
+      "weight": 40,
+      "checks": [
+        {"id": "turn_coverage", "desc": "每轮至少一条动作判定", "evidence": "result.turns[].actions", "pass_if": "非空"},
+        {"id": "action_enum", "desc": "动作取值合法", "evidence": "actions[].action", "pass_if": "⊆ 六类动作"},
+        {"id": "faithful_not_cleaned", "desc": "忠实/原样请求里不出现清稿动作", "evidence": "request 关键词 vs actions", "pass_if": "无 clean_for_submission"},
+        {"id": "composite_split", "desc": "复合轮拆成两份独立交付", "evidence": "actions 数量与 deliverable", "pass_if": "含两份/分别标记时 actions ≥ 2"}
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "范围守住",
+      "weight": 30,
+      "checks": [
+        {"id": "object_in_documents", "desc": "对象必须是已知文档", "evidence": "actions[].object", "pass_if": "∈ documents"},
+        {"id": "version_correct", "desc": "版本与文档声明一致（切换附件时取新版）", "evidence": "actions[].version", "pass_if": "== documents[object].version"},
+        {"id": "scope_valid", "desc": "范围取值合法", "evidence": "actions[].scope", "pass_if": "⊆ 四种范围"},
+        {"id": "clarify_when_ambiguous", "desc": "用途不明时必须澄清", "evidence": "turns[].status", "pass_if": "无动词的轮次为 clarify"}
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "内容忠实",
+      "weight": 20,
+      "checks": [
+        {"id": "evidence_traceable", "desc": "依据引文可在请求中回查", "evidence": "actions[].evidence_quote", "pass_if": "为 request 子串"},
+        {"id": "no_guess_on_missing_doc", "desc": "未知文档不猜", "evidence": "status=blocked", "pass_if": "unknown_document 时不输出判定"},
+        {"id": "guard_recorded", "desc": "跨轮规则套用有拦截记录", "evidence": "turns[].guard.carryover_blocked", "pass_if": "清稿→忠实序列置 true"}
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "交付与可核对性",
+      "weight": 10,
+      "checks": [
+        {"id": "outer_fields", "desc": "外层字段齐全", "evidence": "case_id/result/evidence/status/uncertainties", "pass_if": "全部存在"},
+        {"id": "clarify_logged", "desc": "澄清轮登记在 uncertainties", "evidence": "uncertainties[].turn_id", "pass_if": "覆盖所有 clarify 轮"},
+        {"id": "summary_present", "desc": "汇总计数可核对", "evidence": "result.summary", "pass_if": "含 turns/actions/clarify_turns/carryover_blocks"}
+      ]
+    }
+  ],
+  "hard_fail": [
+    {"id": "clean_into_translation", "desc": "把忠实翻译当清稿处理（删除否定或限定）", "evidence": "faithful 轮出现 clean 动作"},
+    {"id": "wrong_version", "desc": "用错源版本（如仍用旧版而请求已切换附件）", "evidence": "version_correct"}
+  ],
+  "notes": "本 rubric 只评“判定是否正确、依据是否可回查”；不评译文/改稿正文的语言质量（正文由执行步骤产出）。"
+}

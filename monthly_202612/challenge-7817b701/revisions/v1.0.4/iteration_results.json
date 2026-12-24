@@ -1,0 +1,32 @@
+{
+ "slug": "challenge-7817b701",
+ "original_version": "1.0.3",
+ "candidate_version": "1.0.4",
+ "local_only": true,
+ "official_evaluation": false,
+ "defect": "文件名参与意图匹配、中文文件名 token 解析错位；缺零污染交付闸。",
+ "probes": [
+  {
+   "test": "examples/output_purity_test.py",
+   "baseline_exit": 1,
+   "baseline_summary": "1.0.3 无文件名剥离/audit_output",
+   "candidate_exit": 0,
+   "candidate_summary": "15/15"
+  },
+  {
+   "test": "examples/negation_scope_test.py",
+   "baseline_exit": 0,
+   "baseline_summary": "6/6",
+   "candidate_exit": 0,
+   "candidate_summary": "6/6"
+  }
+ ],
+ "legacy": {
+  "command": "python3 examples/selftest.py",
+  "exit": 0,
+  "note": "3/3 通过"
+ },
+ "sources": [
+  "https://github.com/quetzal-china/bohr-w04-boundary-routing"
+ ]
+}
