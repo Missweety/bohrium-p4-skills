@@ -1,0 +1,32 @@
+{
+ "slug": "challenge-cbe96f01",
+ "original_version": "2.0.2",
+ "candidate_version": "2.0.3",
+ "local_only": true,
+ "official_evaluation": false,
+ "defect": "缺 gain 对照与防手填校验。",
+ "probes": [
+  {
+   "test": "examples/gain_test.py",
+   "baseline_exit": 1,
+   "baseline_summary": "2.0.2 无 gain_tool",
+   "candidate_exit": 0,
+   "candidate_summary": "8/8"
+  },
+  {
+   "test": "examples/negated_significance_test.py",
+   "baseline_exit": 0,
+   "baseline_summary": "3/3",
+   "candidate_exit": 0,
+   "candidate_summary": "3/3"
+  }
+ ],
+ "legacy": {
+  "command": "python3 examples/selftest.py",
+  "exit": 0,
+  "note": "30 项断言 0 失败"
+ },
+ "sources": [
+  "https://github.com/henrypoter/bohrium-skills/tree/main/cbe96f01-"
+ ]
+}
