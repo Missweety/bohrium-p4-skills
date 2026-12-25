@@ -1,0 +1,34 @@
+{
+  "slug": "challenge-ad3e9357",
+  "original_version": "2.0.1",
+  "candidate_version": "2.0.2",
+  "local_only": true,
+  "official_evaluation": false,
+  "defect": "not expired、not pending、未公开等否定状态被归入确定法律状态。",
+  "probes": [
+    {
+      "test": "examples/status_negation_test.py",
+      "baseline_exit": 1,
+      "baseline_summary": "3/6",
+      "candidate_exit": 0,
+      "candidate_summary": "6/6"
+    }
+  ],
+  "legacy": {
+    "command": "python3 examples/selftest.py",
+    "exit": 0,
+    "note": "exit null means no original selftest.py"
+  },
+  "reproduction": {
+    "working_directory": "candidates/challenge-ad3e9357",
+    "baseline_prefix": "SKILL_ROOT=../../baselines/challenge-ad3e9357",
+    "commands": [
+      "examples/status_negation_test.py",
+      "examples/selftest.py"
+    ]
+  },
+  "limits": [
+    "本地合成探针不能替代正式盲评。",
+    "机器检查只覆盖已编码约束，不宣称一般语义理解。"
+  ]
+}

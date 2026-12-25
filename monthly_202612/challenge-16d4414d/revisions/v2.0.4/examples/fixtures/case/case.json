@@ -1,0 +1,8 @@
+{
+ "case_id": "synth-arg-001",
+ "task": "合成夹具：核对论证链是否被原文证据支持，并给出逐条定位。",
+ "output_contract": {
+  "fields": ["case_id", "status", "coverage", "claims", "findings", "facet_status", "unverified", "sources", "uncertainty"]
+ },
+ "fixture_note": "合成夹具，由本包 examples/selftest.py 现场构建用例，不含任何真实论文内容"
+}

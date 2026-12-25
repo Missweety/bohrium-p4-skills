@@ -1,0 +1,34 @@
+{
+  "slug": "challenge-16d4414d",
+  "original_version": "2.0.1",
+  "candidate_version": "2.0.2",
+  "local_only": true,
+  "official_evaluation": false,
+  "defect": "空 findings 数组可得到验证成功，形成空审查伪通过。",
+  "probes": [
+    {
+      "test": "examples/nonvacuous_review_test.py",
+      "baseline_exit": 1,
+      "baseline_summary": "1/2",
+      "candidate_exit": 0,
+      "candidate_summary": "2/2"
+    }
+  ],
+  "legacy": {
+    "command": "python3 examples/selftest.py",
+    "exit": 0,
+    "note": "exit null means no original selftest.py"
+  },
+  "reproduction": {
+    "working_directory": "candidates/challenge-16d4414d",
+    "baseline_prefix": "SKILL_ROOT=../../baselines/challenge-16d4414d",
+    "commands": [
+      "examples/nonvacuous_review_test.py",
+      "examples/selftest.py"
+    ]
+  },
+  "limits": [
+    "本地合成探针不能替代正式盲评。",
+    "机器检查只覆盖已编码约束，不宣称一般语义理解。"
+  ]
+}
