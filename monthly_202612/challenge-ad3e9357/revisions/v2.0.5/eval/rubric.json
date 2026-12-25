@@ -1,0 +1,92 @@
+{
+ "challenge": "challenge-ad3e9357",
+ "title": "专利与技术文献检索",
+ "note": "题面只给 5 条维度概要，无公开权重；本 rubric 覆盖可机检的号码归一、族划分与计数闭合，不代表官方评分口径。",
+ "checks": [
+  {
+   "id": "families_json_exists",
+   "how": "读取 <out>/families.json",
+   "pass_if": "存在且可解析"
+  },
+  {
+   "id": "status_enum",
+   "how": "读取 status",
+   "pass_if": "取值属于 ok/issues/empty/failed"
+  },
+  {
+   "id": "record_count_matches_csv",
+   "how": "比较 counts.records_total 与 normalized.csv 行数",
+   "pass_if": "相等（不静默丢记录）"
+  },
+  {
+   "id": "family_count_matches_list",
+   "how": "比较 counts.families 与 families[] 长度",
+   "pass_if": "相等"
+  },
+  {
+   "id": "members_partition_records",
+   "how": "把各族 member_count 求和后与记录数比较",
+   "pass_if": "相等（每条记录恰好属于一个族）"
+  },
+  {
+   "id": "distinct_publications_le_members",
+   "how": "逐族比较 distinct_publications 与 member_count",
+   "pass_if": "前者不大于后者"
+  },
+  {
+   "id": "family_ids_unique",
+   "how": "族号放集合比长度",
+   "pass_if": "无重复族号"
+  },
+  {
+   "id": "duplicates_counted",
+   "how": "统计 normalized.csv 中 duplicate_of 非空的行数",
+   "pass_if": "等于 counts.duplicates"
+  },
+  {
+   "id": "normalized_format_when_valid",
+   "how": "对 normalized_valid=true 的行匹配 ^[A-Z]{2}\\d+[A-Z]\\d?$",
+   "pass_if": "全部匹配"
+  },
+  {
+   "id": "unparsable_kept_not_dropped",
+   "how": "检查 normalized 是否为空",
+   "pass_if": "无空值（解析失败也要保留原值）"
+  },
+  {
+   "id": "every_row_has_locator",
+   "how": "遍历 normalized.csv 的 source_file 与 locator",
+   "pass_if": "两者都非空"
+  },
+  {
+   "id": "status_class_enumerated",
+   "how": "读取 status_class",
+   "pass_if": "只出现 active/pending/lapsed/expired/withdrawn/rejected/unknown/空"
+  },
+  {
+   "id": "issues_count_consistent",
+   "how": "比对 families.issues、issues.csv 行数与 counts 三类问题之和",
+   "pass_if": "三者相等"
+  },
+  {
+   "id": "every_issue_has_code_and_detail",
+   "how": "遍历 issues[]",
+   "pass_if": "code 与 detail 都非空"
+  },
+  {
+   "id": "singleton_declared_as_unknown",
+   "how": "取 scope=singleton 的族成员，查 family_unknown 问题记录",
+   "pass_if": "每个单例都被标记"
+  },
+  {
+   "id": "result_contract_filled",
+   "how": "用 case.json.output_contract 检查 result.json",
+   "pass_if": "契约字段一个不缺"
+  },
+  {
+   "id": "result_run_status_not_overclaim",
+   "how": "比较 run_status 与入口 status",
+   "pass_if": "入口有 issues 时 run_status 不得为 ok"
+  }
+ ]
+}
