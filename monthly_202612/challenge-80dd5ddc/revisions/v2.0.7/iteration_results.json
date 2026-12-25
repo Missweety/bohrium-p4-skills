@@ -1,0 +1,34 @@
+{
+  "slug": "challenge-80dd5ddc",
+  "original_version": "2.0.5",
+  "candidate_version": "2.0.6",
+  "local_only": true,
+  "official_evaluation": false,
+  "defect": "完整知识库交付中的语义 facet、空输入与无覆盖回答检查不足。",
+  "probes": [
+    {
+      "test": "examples/semantic_test.py",
+      "baseline_exit": 1,
+      "baseline_summary": "0/17",
+      "candidate_exit": 0,
+      "candidate_summary": "17/17"
+    }
+  ],
+  "legacy": {
+    "command": "python3 examples/selftest.py",
+    "exit": 0,
+    "note": "exit null means no original selftest.py"
+  },
+  "reproduction": {
+    "working_directory": "candidates/challenge-80dd5ddc",
+    "commands": [
+      "python3 examples/semantic_test.py --skill-dir ../../baselines/challenge-80dd5ddc --label baseline --artifacts ../../bohrium/probe_artifacts/challenge-80dd5ddc/semantic_test/baseline",
+      "python3 examples/semantic_test.py",
+      "python3 examples/selftest.py"
+    ]
+  },
+  "limits": [
+    "本地合成探针不能替代正式盲评。",
+    "机器检查只覆盖已编码约束，不宣称一般语义理解。"
+  ]
+}
