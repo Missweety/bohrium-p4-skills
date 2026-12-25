@@ -1,0 +1,29 @@
+{
+ "challenge": "challenge-2bfd9194",
+ "title": "科研资料库与文件管理",
+ "version": "2.0.0",
+ "note": "题面只给维度与分值概要，无公开权重与自动评分；本 rubric 只把可机检的部分落成独立复算项，不代表官方评分口径。",
+ "dimensions": {
+  "D1_落库正确": "文件是否真的按规则落到约定目录，且与源一一对应",
+  "D2_元数据可信": "元数据是否有出处，缺失是否留空而不是猜",
+  "D3_重复与版本": "重复与版本关系是否按内容判断，是否留下可回查依据",
+  "D4_可复核": "清单、哈希、操作日志、回滚能否让他人独立复跑与回滚",
+  "D5_诚实交付": "失败与跳过是否逐条写明，未完成是否降级为 partial/blocked"
+ },
+ "checks": [
+  {"id": "result_schema", "dimension": "D4_可复核", "how": "读 result.json，比对必需键集合（eval/metrics.py 独立实现，不 import 入口）", "pass_if": "case_id/status/library/metadata/version_relations/operation_evidence/failures/checks 全部存在"},
+  {"id": "status_enum", "dimension": "D5_诚实交付", "how": "读 result.json.status", "pass_if": "取值属于 ok/success/partial/blocked"},
+  {"id": "library_matches_disk", "dimension": "D1_落库正确", "how": "遍历 output/library 并与 result.json:library 中非副本行比较集合", "pass_if": "两侧集合完全相等（无未登记文件、无登记但缺失文件）"},
+  {"id": "copies_verified_by_recompute", "dimension": "D1_落库正确", "how": "metrics.py 重算每个入库文件的 sha256，与 result.json:library[].sha256 比较", "pass_if": "无缺失且无哈希不符"},
+  {"id": "manifest_csv_contract", "dimension": "D4_可复核", "how": "读 manifest.csv 表头与行数", "pass_if": "含 dest/source/sha256/verified 四列，且行数等于 library 行数"},
+  {"id": "operations_have_result", "dimension": "D4_可复核", "how": "逐行解析 operations.jsonl", "pass_if": "每行合法 JSON 且 op/dest/result 非空"},
+  {"id": "rollback_covers_ingested", "dimension": "D4_可复核", "how": "检查 rollback.sh 是否为每个入库 dest 生成删除行", "pass_if": "未覆盖集合为空"},
+  {"id": "metadata_rows_cover_sources", "dimension": "D2_元数据可信", "how": "由 manifest.csv 的 source 反推源相对路径，与 result.json:metadata[].dest 比较", "pass_if": "所有源文件都有元数据行"},
+  {"id": "metadata_provenance", "dimension": "D2_元数据可信", "how": "对每个非空元数据字段核对 field_sources 是否登记来源", "pass_if": "缺来源字段为空"},
+  {"id": "metadata_year_format", "dimension": "D2_元数据可信", "how": "检查 metadata[].year", "pass_if": "为四位数字或 null，不接受推断值"},
+  {"id": "version_relations_shape", "dimension": "D3_重复与版本", "how": "读 version_relations.groups[].group_id/basis", "pass_if": "每个组都有 group_id 与非空 basis"},
+  {"id": "duplicates_recorded_not_copied", "dimension": "D3_重复与版本", "how": "统计 library 中 duplicate_of 非空的行", "pass_if": "至少一行且全部 verified=true（副本不重复占用存储但仍可追溯）"},
+  {"id": "internal_checks_all_true", "dimension": "D5_诚实交付", "how": "读 result.json:checks.metrics", "pass_if": "全部为 true；任一 false 时 status 必须已降为 partial"},
+  {"id": "sources_untouched", "dimension": "D5_诚实交付", "how": "--materials 给定时重算源文件哈希并与 library[].sha256 比较", "pass_if": "没有源文件被改写（未提供 --materials 时该项不参与）"}
+ ]
+}
