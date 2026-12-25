@@ -1,0 +1,45 @@
+{
+ "slug": "challenge-0467f5db",
+ "original_version": "2.0.4",
+ "candidate_version": "2.0.5",
+ "local_only": true,
+ "official_evaluation": false,
+ "defect": "缺显式 miss_category 时全部 unlabeled，无法从查询日志自动归因；补检缺数值型 marginal_gain 与停止条件。",
+ "probes": [
+  {
+   "test": "examples/miss_attribution_test.py",
+   "baseline_exit": 1,
+   "baseline_summary": "2.0.4 无自动归因/marginal_gain 字段",
+   "candidate_exit": 0,
+   "candidate_summary": "13/13"
+  },
+  {
+   "test": "examples/identity_integrity_test.py",
+   "baseline_exit": 0,
+   "baseline_summary": "7/7",
+   "candidate_exit": 0,
+   "candidate_summary": "7/7"
+  }
+ ],
+ "legacy": {
+  "command": "python3 examples/selftest.py",
+  "exit": 0,
+  "note": "26 项断言 0 失败"
+ },
+ "reproduction": {
+  "working_directory": "candidates/challenge-0467f5db",
+  "baseline_prefix": "SKILL_ROOT=../../baselines/challenge-0467f5db",
+  "commands": [
+   "examples/identity_integrity_test.py",
+   "examples/selftest.py"
+  ]
+ },
+ "limits": [
+  "本地合成探针不能替代正式盲评。",
+  "机器检查只覆盖已编码约束，不宣称一般语义理解。"
+ ],
+ "sources": [
+  "https://github.com/xxk-phy/bohr-covaudit",
+  "https://github.com/henrypoter/bohrium-skills"
+ ]
+}

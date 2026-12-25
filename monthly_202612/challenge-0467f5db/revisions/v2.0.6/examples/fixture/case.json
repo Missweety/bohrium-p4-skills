@@ -1,0 +1,10 @@
+{
+  "_note": "合成夹具：参考集 + 检索命中 + 查询日志，用于验证覆盖率与遗漏分流；不是平台正式案例。",
+  "case_id": "synthetic-0467f5db-coverage",
+  "research_question": "microplastics in freshwater",
+  "year_range": {"from": 2015, "to": 2024},
+  "output_contract": [
+    "case_id", "status", "answer", "coverage", "misses",
+    "supplements", "uncertainty", "limits", "changes"
+  ]
+}
