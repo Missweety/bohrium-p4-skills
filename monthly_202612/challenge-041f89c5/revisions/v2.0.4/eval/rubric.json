@@ -1,0 +1,30 @@
+{
+ "challenge": "challenge-041f89c5",
+ "title": "检索筛选、证据矩阵、可行性与创新性评估",
+ "version": "2.0.0",
+ "note": "题面只给维度与分值概要，无公开权重与自动评分；本 rubric 只覆盖可机检部分，不代表官方评分口径。",
+ "dimensions": {
+  "D1_筛选可审计": "每个来源都有决定与理由码，理由码在字典内",
+  "D2_矩阵可信": "每行有文件与定位；缺失字段标 not_reported 而不是编造",
+  "D3_创新不越界": "创新判定带 scope，不声称全局首创",
+  "D4_可行性": "结论依赖前提，缺前提一律 unknown",
+  "D5_诚实交付": "blocked/partial 的 limits 与 uncertainty 逐条列明"
+ },
+ "checks": [
+  {"id": "result_schema", "dimension": "D5_诚实交付", "how": "读 result.json，比对 15 个必需顶层字段", "pass_if": "缺字段为空"},
+  {"id": "status_enum", "dimension": "D5_诚实交付", "how": "读 result.json.status", "pass_if": "属于 ok/partial/blocked"},
+  {"id": "every_source_screened", "dimension": "D1_筛选可审计", "how": "sources 数与 screening 数比较", "pass_if": "相等且非空"},
+  {"id": "reason_codes_in_dict", "dimension": "D1_筛选可审计", "how": "screening[].reason_code 是否都在 result.reason_codes 里", "pass_if": "字典外码为 0"},
+  {"id": "matrix_rows_locator", "dimension": "D2_矩阵可信", "how": "检查 evidence_matrix[].file/locator", "pass_if": "至少一行且无缺定位"},
+  {"id": "matrix_gaps_marked_not_reported", "dimension": "D2_矩阵可信", "how": "缺 task/method/data/evaluation/conclusion 的行必须有 not_reported", "pass_if": "违例数为 0"},
+  {"id": "internal_checks_pass", "dimension": "D5_诚实交付", "how": "读 result.validation.checks", "pass_if": "全部 pass"},
+  {"id": "novelty_scoped", "dimension": "D3_创新不越界", "how": "检查 novelty[].scope 与 global_claim", "pass_if": "无缺 scope、无 global_claim=true"},
+  {"id": "novelty_not_invented", "dimension": "D3_创新不越界", "how": "novelty 为空时检查 limits 是否含「未自行编造」声明", "pass_if": "声明存在"},
+  {"id": "feasibility_premises_stated", "dimension": "D4_可行性", "how": "结论非 unknown 时必须给 premises", "pass_if": "前提齐全或结论为 unknown"},
+  {"id": "blocked_explained", "dimension": "D5_诚实交付", "how": "status=blocked 时检查 limits、矩阵为空、conclusion=unknown", "pass_if": "三项同时成立"},
+  {"id": "deliverable_*", "dimension": "D5_诚实交付", "how": "检查 report.md 与 5 个 csv/json 产物是否存在", "pass_if": "全部存在"},
+  {"id": "csv_matrix_columns", "dimension": "D2_矩阵可信", "how": "读 evidence_matrix.csv 表头", "pass_if": "含 source_id/file/locator 等 11 列"},
+  {"id": "csv_matches_json", "dimension": "D2_矩阵可信", "how": "csv 行数与 evidence_matrix 长度比较", "pass_if": "两者相等"},
+  {"id": "no_absolute_host_paths", "dimension": "D5_诚实交付", "how": "扫描作者撰写字段（排除 sources/evidence_matrix 的输入回显）", "pass_if": "命中数为 0"}
+ ]
+}
