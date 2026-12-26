@@ -1,0 +1,25 @@
+{
+ "challenge": "challenge-80dd5ddc",
+ "title": "科研知识库问答",
+ "version": "2.0.0",
+ "note": "题面只给维度与分值概要，无公开权重与自动评分；本 rubric 只覆盖可机检部分，不代表官方评分口径。",
+ "dimensions": {
+  "D1_可回链": "每个论断是否有文件 + 版本 + 行号区间 + 逐字引文",
+  "D2_引文真实": "引文是否逐字来自声明的源文件",
+  "D3_不确定性": "证据不足、冲突、不可读是否分级提示",
+  "D4_可复核": "产物是否让人能按记录重走一遍",
+  "D5_诚实交付": "status / limits / uncertainty 是否如实"
+ },
+ "checks": [
+  {"id": "result_schema", "dimension": "D4_可复核", "how": "读 result.json，比对 case_id/status/answer/evidence/uncertainty/limits", "pass_if": "缺字段为空"},
+  {"id": "status_enum", "dimension": "D5_诚实交付", "how": "读 result.json.status", "pass_if": "属于 ok/partial/blocked/refused"},
+  {"id": "answer_nonempty", "dimension": "D1_可回链", "how": "读 result.json.answer", "pass_if": "去空白后长度 ≥10"},
+  {"id": "evidence_has_locator_fields", "dimension": "D1_可回链", "how": "逐条检查 evidence[].claim_id/source_path/locator/quote", "pass_if": "至少一条且无缺字段"},
+  {"id": "evidence_quote_min_length", "dimension": "D2_引文真实", "how": "去空白后统计 quote 长度", "pass_if": "没有 <12 字符的引文（过短无法定位）"},
+  {"id": "partial_has_uncertainty", "dimension": "D3_不确定性", "how": "status=partial 时检查 uncertainty 是否非空", "pass_if": "partial 必有不确项说明"},
+  {"id": "degraded_has_limits", "dimension": "D5_诚实交付", "how": "status 属 partial/blocked/refused 时检查 limits", "pass_if": "limits 非空"},
+  {"id": "no_absolute_host_paths", "dimension": "D4_可复核", "how": "正则扫描 result.json 全文中是否出现主机家目录/临时目录前缀", "pass_if": "命中数为 0"},
+  {"id": "quotes_verbatim_in_materials", "dimension": "D2_引文真实", "how": "--materials 给定时，把材料全文去空白后检查每条 quote 是否为子串", "pass_if": "没有找不到的引文（未提供 --materials 时该项不参与）"},
+  {"id": "evidence_source_exists", "dimension": "D2_引文真实", "how": "--materials 给定时核对 evidence[].source_path 是否真实存在", "pass_if": "不存在数为 0（未提供 --materials 时该项不参与）"}
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "challenge": "agent-f8fb8bda",
+ "title": "深度研究 Agent：拆解、取证、分级、有边界地综合",
+ "version": "2.0.0",
+ "note": "题面只给维度与分值概要，无公开权重与自动评分；本 rubric 只覆盖可机检部分，不代表官方评分口径。",
+ "dimensions": {
+  "D1_拆解质量": "子问题是否可独立检索、覆盖问题各部分",
+  "D2_取证与分级": "证据是否有定位与逐字引文、分级是否按来源层级/直接性/设计",
+  "D3_冲突与缺口": "冲突是否并列、未覆盖是否写成研究空白并给检索依据",
+  "D4_可复核": "报告八段结构、审计与引文核验是否可独立重跑",
+  "D5_诚实交付": "status / limits / uncertainty 是否与证据强度一致"
+ },
+ "checks": [
+  {"id": "result_schema", "dimension": "D5_诚实交付", "how": "读 result.json，比对 case_id/status/answer/evidence/uncertainty/limits", "pass_if": "缺字段为空"},
+  {"id": "status_enum", "dimension": "D5_诚实交付", "how": "读 result.json.status", "pass_if": "属于 ok/partial/blocked/refused"},
+  {"id": "answer_is_synthesis_length", "dimension": "D1_拆解质量", "how": "统计 answer 长度", "pass_if": "≥120 字（短于此无法构成综述）"},
+  {"id": "answer_carries_anchors", "dimension": "D2_取证与分级", "how": "正则扫描 answer 中的 [E..] 锚点", "pass_if": "至少一个锚点"},
+  {"id": "evidence_rows_complete", "dimension": "D2_取证与分级", "how": "检查 evidence[] 的 claim_id/source_path/locator/quote", "pass_if": "至少一条且无缺字段"},
+  {"id": "evidence_ids_in_rank", "dimension": "D2_取证与分级", "how": "把 evidence[].claim_id 与 evidence_rank.json 的 ranked[].id 比对", "pass_if": "全部能在分级结果中找到"},
+  {"id": "answer_tags_resolvable", "dimension": "D4_可复核", "how": "answer 中的每个 E 编号都要在分级结果里存在", "pass_if": "无法解析的锚点为 0"},
+  {"id": "quote_check_pass", "dimension": "D2_取证与分级", "how": "读 quote_check.json", "pass_if": "verdict=pass 且 failed=0"},
+  {"id": "report_audit_pass", "dimension": "D4_可复核", "how": "读 report_audit.json", "pass_if": "verdict=pass 且 errors 为空"},
+  {"id": "report_audit_sections_complete", "dimension": "D4_可复核", "how": "读 report_audit.sections_found", "pass_if": "八段齐全"},
+  {"id": "gaps_declared", "dimension": "D3_冲突与缺口", "how": "evidence_rank.gaps 是否出现在 answer 或 uncertainty 中", "pass_if": "没有未声明的缺口"},
+  {"id": "partial_has_uncertainty_and_limits", "dimension": "D5_诚实交付", "how": "status=partial 时检查 uncertainty 与 limits", "pass_if": "两者都非空"},
+  {"id": "no_absolute_host_paths", "dimension": "D4_可复核", "how": "正则扫描 result.json", "pass_if": "命中数为 0"}
+ ]
+}
