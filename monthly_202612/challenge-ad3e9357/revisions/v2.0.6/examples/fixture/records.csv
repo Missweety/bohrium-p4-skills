@@ -1,0 +1,5 @@
+record_id,number,jurisdiction,kind,priority,family_id,title,assignee,status,status_date,legal_scope
+P1,"US 10,123,456 B2",US,B2,,FAM-1,Catalyst for hydrogen evolution,Acme Corp,Active,2022-05-01,public
+P2,US10123456B2,US,B2,,FAM-1,Catalyst for hydrogen evolution,Acme Corp,Active,2022-05-01,public
+P3,EP 3 456 789 A1,EP,A1,EP2019-0007,,Electrode coating method,Beta GmbH,Unknown,2019-11-15,restricted
+P4,US 99 999 999 A1,US,A1,,,Unclear record,Gamma Inc,,,public

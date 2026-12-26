@@ -1,0 +1,28 @@
+{
+  "_note": "合成夹具：仅用于 selftest 真实调用入口，不是平台正式案例，也不是标准答案。",
+  "case_id": "synthetic-2dd1f64c-screening",
+  "research_question": "microplastics in freshwater ecosystems",
+  "concepts": [
+    ["microplastic", "microplastics"],
+    ["freshwater", "river", "lake"],
+    ["ingestion", "uptake"]
+  ],
+  "screening_criteria": {
+    "year_from": 2015,
+    "year_to": 2024,
+    "doc_types": ["article"],
+    "languages": ["en"],
+    "exclude_terms": ["editorial"]
+  },
+  "known_relevant": [
+    "Microplastics in freshwater systems",
+    {"title": "Microplastic ingestion by lake fish", "doi": "10.1000/mp.3"}
+  ],
+  "k": 5,
+  "output_contract": [
+    "query_terms", "retrieval_scope", "relevance_rubric", "dedup_summary",
+    "ranked_candidates", "screening_decisions", "conflict_resolution",
+    "recall_check", "stability_check", "exclusions", "evidence_map",
+    "assumptions", "uncertainty", "limits", "validation", "changes"
+  ]
+}
