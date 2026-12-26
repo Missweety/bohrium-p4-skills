@@ -1,0 +1,16 @@
+﻿编号,中文,英文,已核别名,定义,适用边界,对应依据,来源及定位,待核别名
+QML-01,量子卷积神经网络,quantum convolutional neural network,,由分层量子卷积和池化构成的量子模型，分类变体末端从测量获得预测所需信息。,这里限定为量子卷积和池化的架构；仅把量子层接到经典 CNN 中不自动属于这种结构。,两文均在分类语境使用该词；此处取带卷积和池化的共同结构。,"en-qcnn | 10.1007/s42484-021-00061-x | 标题 | https://arxiv.org/abs/2108.00661v2
+zh-qcnn | article:1251458157273363166 | 中文摘要 | https://cjournal.hep.com.cn/1673-825X/CN/1210582223289242214",QCNN
+QML-02,量子神经网络,quantum neural network,,借助参数化量子操作表示可训练映射的一类机器学习模型。,在该英文论文里采用可训练参数化量子线路口径；不同文章可能给出更宽定义。,英文论文将 QNN 与可训练线路联系，中文综述将其列为量子学习模型。,"en-qnn | 10.1007/s42484-021-00061-x | §II A，定义 QNN 段 | https://arxiv.org/abs/2108.00661v2
+zh-qnn | 10.7498/aps.75.20251792 | 中文摘要 | https://www.cpsjournals.cn/article/doi/10.7498/aps.75.20251792",QNN
+QML-03,参数化量子线路,parameterized quantum circuit,参数化量子电路,由带可调参数的量子操作构成的线路，其输出随参数变化。,线路结构、输入相关参数与训练参数要分别记录；参数化线路本身不保证已经训练。,中文关键词与英文论文使用的术语均指可调参数的线路；电路和线路是本范围内的用词差异。,"en-pqc | 10.1007/s42484-021-00061-x | §II A，ansatz 段 | https://arxiv.org/abs/2108.00661v2
+zh-pqc | article:1251458157273363166 | 中文关键词 | https://cjournal.hep.com.cn/1673-825X/CN/1210582223289242214
+zh-pqc-alias | 10.7498/aps.75.20251792 | 参数化量子电路段 | https://www.cpsjournals.cn/article/doi/10.7498/aps.75.20251792",PQC
+QML-04,振幅编码,amplitude encoding,,把经归一化的经典向量分量写入量子态在给定基下的概率振幅。,振幅与测量概率不同。维度压缩和制备线路成本应分别讨论。,英文论文的编码小节与中文综述的数据编码段指向同一类压缩式编码。,"en-amplitude | 10.1007/s42484-021-00061-x | §II C.1，小节标题 | https://arxiv.org/abs/2108.00661v2
+zh-amplitude | 10.7498/aps.75.20251792 | 数据编码段 | https://www.cpsjournals.cn/article/doi/10.7498/aps.75.20251792",AE
+QML-05,角度编码,angle encoding,,根据经典特征设置量子门旋转角，从而制备输入相关的量子态。,引用结果时要记录旋转轴、特征缩放和重复层数；混合角度编码还含其他编码机制。,中文分类论文给出角度编码实例。英文片段是混合角度编码实例，只作为角度编码用法证据。,"en-angle | 10.1007/s42484-021-00061-x | 表 III 标题，PDF 第 9 页 | https://arxiv.org/abs/2108.00661v2
+zh-angle | article:1251458157273363166 | 中文摘要 | https://cjournal.hep.com.cn/1673-825X/CN/1210582223289242214",
+QML-06,量子池化层,pooling layer,,量子卷积阶段后减少下一层有效量子通道数的电路阶段。,在 QCNN 语境中译为量子池化层。电路实现随论文而异，不能直接等同经典最大池化。,英文片段在量子线路设计段；中文图题指同一类量子池化电路阶段。,"en-pooling | 10.1007/s42484-021-00061-x | §III A，Fig. 3 附近 | https://arxiv.org/abs/2108.00661v2
+zh-pooling | article:1251458157273363166 | 图3图题 | https://castjournals.cast.org.cn/joweb/cqyddxxb/CN/1251458157273363166",
+QML-N-e351f517b8,量子特征映射,quantum feature map,,将经典输入映射到希尔伯特空间中的量子态表示。,范围限于数据表示。利用这些态定义核函数属于后续计算，特征映射本身不证明量子优势。,英文摘要定义经典数据到量子态的映射，中文综述在量子数据编码挑战段使用同一术语。,"en-feature | arXiv:2009.00298 | 摘要，第1句 | https://arxiv.org/abs/2009.00298
+zh-feature | 10.7498/aps.75.20251792 | 量子数据编码挑战段 | https://www.cpsjournals.cn/article/doi/10.7498/aps.75.20251792",

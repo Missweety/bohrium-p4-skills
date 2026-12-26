@@ -1,0 +1,16 @@
+{
+  "domain": "量子卷积分类的电路与经典数据编码",
+  "sources": "../../resources/sources.json",
+  "cards": "../../resources/cards.json",
+  "case_id": "C02",
+  "mode": "build",
+  "topics": [
+    "分层卷积分类架构",
+    "机器学习用量子线路模型",
+    "可调线路参数",
+    "输入向量到态系数",
+    "输入特征到旋转角",
+    "池化阶段"
+  ],
+  "target": 6
+}

@@ -1,0 +1,108 @@
+{
+  "domain": "量子卷积分类的电路与经典数据编码",
+  "sources": "../../resources/sources.json",
+  "cards": "../../resources/cards.json",
+  "case_id": "C03",
+  "mode": "maintain",
+  "old": [
+    {
+      "term_id": "QML-01",
+      "term_zh": "量子卷积神经网络",
+      "term_en": "quantum convolutional neural network",
+      "topic": "分层卷积分类架构"
+    },
+    {
+      "term_id": "QML-02",
+      "term_zh": "量子神经网络",
+      "term_en": "quantum neural network",
+      "topic": "机器学习用量子线路模型"
+    },
+    {
+      "term_id": "QML-03",
+      "term_zh": "参数化量子线路",
+      "term_en": "parameterized quantum circuit",
+      "topic": "可调线路参数"
+    },
+    {
+      "term_id": "QML-04",
+      "term_zh": "振幅编码",
+      "term_en": "amplitude encoding",
+      "topic": "输入向量到态系数"
+    },
+    {
+      "term_id": "QML-05",
+      "term_zh": "角度编码",
+      "term_en": "angle encoding",
+      "topic": "输入特征到旋转角"
+    },
+    {
+      "term_id": "QML-06",
+      "term_zh": "量子池化层",
+      "term_en": "quantum pooling layer",
+      "topic": "池化阶段"
+    },
+    {
+      "term_id": "QML-07",
+      "term_zh": "参数化量子电路",
+      "term_en": "parameterized quantum circuit",
+      "topic": "可调线路参数"
+    },
+    {
+      "term_id": "QML-08",
+      "term_zh": "量子优越性保证",
+      "term_en": "guaranteed quantum advantage",
+      "topic": "优势外推"
+    }
+  ],
+  "topics": [
+    "分层卷积分类架构",
+    "机器学习用量子线路模型",
+    "可调线路参数",
+    "输入向量到态系数",
+    "输入特征到旋转角",
+    "池化阶段",
+    "输入到量子态的映射"
+  ],
+  "target": 7,
+  "requests": [
+    {
+      "id": "M1",
+      "action": "clarify",
+      "topic": "输入向量到态系数",
+      "term_id": "QML-04"
+    },
+    {
+      "id": "M2",
+      "action": "merge",
+      "topic": "可调线路参数",
+      "from_id": "QML-07",
+      "into_id": "QML-03"
+    },
+    {
+      "id": "M3",
+      "action": "dedup_sources",
+      "source_ids": [
+        "Z02",
+        "Z03"
+      ]
+    },
+    {
+      "id": "M4",
+      "action": "clarify",
+      "topic": "池化阶段",
+      "term_id": "QML-06"
+    },
+    {
+      "id": "M5",
+      "action": "add",
+      "topic": "输入到量子态的映射"
+    },
+    {
+      "id": "M6",
+      "action": "check_access",
+      "source_ids": [
+        "X01"
+      ]
+    }
+  ]
+}
