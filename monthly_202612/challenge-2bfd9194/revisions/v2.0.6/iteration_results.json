@@ -1,0 +1,32 @@
+{
+ "slug": "challenge-2bfd9194",
+ "original_version": "2.0.3",
+ "candidate_version": "2.0.4",
+ "local_only": true,
+ "official_evaluation": false,
+ "defect": "缺 duplicate_of / supersedes 一致性机检与 gain 对照。",
+ "probes": [
+  {
+   "test": "examples/consistency_gain_test.py",
+   "baseline_exit": 1,
+   "baseline_summary": "2.0.3 无两类一致性检查和 gain_tool",
+   "candidate_exit": 0,
+   "candidate_summary": "12/12"
+  },
+  {
+   "test": "examples/sidecar_identity_test.py",
+   "baseline_exit": 0,
+   "baseline_summary": "3/3",
+   "candidate_exit": 0,
+   "candidate_summary": "3/3"
+  }
+ ],
+ "legacy": {
+  "command": "python3 examples/selftest.py",
+  "exit": 0,
+  "note": "24 项断言 0 失败"
+ },
+ "sources": [
+  "https://github.com/henrypoter/bohrium-skills/tree/main/2bfd9194-"
+ ]
+}

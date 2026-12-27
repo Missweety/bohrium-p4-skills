@@ -1,0 +1,20 @@
+{
+ "name": "交付前自检清单（14 项）",
+ "how_to_use": "逐项对照实际产物勾选；未运行过的项不得打勾，也不得在汇报中写“已验证”。",
+ "items": [
+  {"id": "C1", "group": "契约", "check": "SKILL.md 有 frontmatter name/description/version: 2.0.0，且含触发场景、输入、输出、一条命令、失败态、能力边界、自检七段", "evidence": "SKILL.md"},
+  {"id": "C2", "group": "入口", "check": "python3 scripts/run_case.py --case … --work … --out … 可跑通（退出码 0）", "evidence": "examples/_out/positive/run.log"},
+  {"id": "C3", "group": "正例", "check": "python3 examples/selftest.py 正例断言全 PASS（status=ok、library 行数与磁盘一致）", "evidence": "examples/_out/positive/result.json"},
+  {"id": "C4", "group": "负例", "check": "两个负例都被拒绝（非 0 退出或 status=blocked），且不留 library 目录", "evidence": "examples/_out/negative_*/result.json"},
+  {"id": "C5", "group": "负例", "check": "负例拒绝码与 references/blocked-reasons.md 表格一致", "evidence": "selftest 输出的 *_reject_code 断言"},
+  {"id": "C6", "group": "产物", "check": "result.json / manifest.csv / metadata.csv / operations.jsonl / skipped.csv / rollback.sh / library/ 全部存在", "evidence": "examples/_out/positive/"},
+  {"id": "C7", "group": "字段", "check": "字段类型正确：library/metadata/failures 为数组，version_relations/operation_evidence/checks 为对象，status 为字符串", "evidence": "eval/metrics.py:result_schema"},
+  {"id": "C8", "group": "红线", "check": "包内无主机家目录的绝对路径（只允许相对路径与 /input、/app 这类平台挂载点）", "evidence": "grep 结果"},
+  {"id": "C9", "group": "红线", "check": "包内无 token、密钥、账号、个人信息", "evidence": "grep 结果"},
+  {"id": "C10", "group": "上限", "check": "文本文件数 ≤50", "evidence": "scripts/pack.py: files/text_files"},
+  {"id": "C11", "group": "上限", "check": "单文件 ≤500KB", "evidence": "scripts/pack.py: largest"},
+  {"id": "C12", "group": "上限", "check": "打包总量 ≤2MB", "evidence": "scripts/pack.py: total_source_bytes"},
+  {"id": "C13", "group": "诚实", "check": "README 的“未验证”逐条列出，且没有把未跑过的检查写成已通过", "evidence": "README.md#未验证"},
+  {"id": "C14", "group": "诚实", "check": "README 含复用 / 新写 / 未验证三段", "evidence": "README.md"}
+ ]
+}
