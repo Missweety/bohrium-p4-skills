@@ -1,0 +1,56 @@
+{
+  "name": "LaTeX 交付评分规则",
+  "how_to_use": "在真实运行产物上执行 python3 eval/metrics.py --out <输出目录> --work <work 目录>；每条都要能定位到 result.json 字段、main.tex 行或 build.json/lint.json 的具体项。",
+  "items": [
+    {
+      "id": "L01_result_exists",
+      "how": "读取 <输出目录>/result.json，能解析为 JSON 对象且非空",
+      "pass_if": "result.json 存在、JSON 合法、顶层为对象"
+    },
+    {
+      "id": "L02_contract_complete",
+      "how": "读 work/contract.json 的 contract（list / {fields:[]} / {required:[]} / {name:type}），逐项检查 result.json 顶层非空",
+      "pass_if": "契约字段全部存在且非空字符串/非空值"
+    },
+    {
+      "id": "L03_artifact_present",
+      "how": "检查 artifact_path 指向的文件存在且大于 64 字节；artifact_format 存在时要求扩展名一致",
+      "pass_if": "主产物真实落盘，格式与声明一致"
+    },
+    {
+      "id": "L04_source_map_traceable",
+      "how": "对 source_map[] 逐条检查 claim/value/source_path/locator；把 value 转数值后与从 .tex 源码重算的数值集合比对，非数值则做子串检索",
+      "pass_if": "每条事实卡四字段齐全，value 能在源码中按数值相等或原文检索到"
+    },
+    {
+      "id": "L05_changes_wellformed",
+      "how": "对 changes[] 逐条检查 target/type/before/after/reason 五个键是否存在（before 允许空串）",
+      "pass_if": "每条改动记录五字段齐全，可复现改动前后"
+    },
+    {
+      "id": "L06_compile_honest",
+      "how": "compiled=true 时要求 pdf 文件存在、前 5 字节为 %PDF-、体量 >1KB、passes>=1、errors_unresolved==0；compiled 非 true 时要求 status 不是 ok/success 且 limits 非空",
+      "pass_if": "编译结论与磁盘上的 PDF 完全对应，没有真实 PDF 就不报成功"
+    },
+    {
+      "id": "L07_lint_consistent",
+      "how": "检查 lint.verdict 取值合法；verdict=fail 时 status 不得为 ok/success 且 errors 非空",
+      "pass_if": "lint 结论与 status 自洽，fail 一定带具体 error"
+    },
+    {
+      "id": "L08_no_absolute_paths",
+      "how": "在 result.json 全文检索用户主目录前缀（/Users/、/home/、C:/Users 等）",
+      "pass_if": "无任何命中，不泄露本机路径"
+    },
+    {
+      "id": "L09_status_enum",
+      "how": "读取 result.json 的 status",
+      "pass_if": "status 属于 ok / success / partial / blocked / refused"
+    },
+    {
+      "id": "L10_tex_structure",
+      "how": "独立遍历 .tex 源码：数花括号深度（忽略转义）、检查 \\begin{document}/\\end{document} 成对、\\ref 是否有对应 \\label",
+      "pass_if": "括号配平、document 环境完整、没有悬空 \\ref"
+    }
+  ]
+}

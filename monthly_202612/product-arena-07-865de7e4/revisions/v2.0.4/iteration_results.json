@@ -1,0 +1,34 @@
+{
+  "slug": "product-arena-07-865de7e4",
+  "original_version": "2.0.2",
+  "candidate_version": "2.0.3",
+  "local_only": true,
+  "official_evaluation": false,
+  "defect": "LaTeX 构建完整性、fresh PDF 与引擎失败状态核验不足。",
+  "probes": [
+    {
+      "test": "examples/build_integrity_test.py",
+      "baseline_exit": 1,
+      "baseline_summary": "1/10",
+      "candidate_exit": 0,
+      "candidate_summary": "10/10"
+    }
+  ],
+  "legacy": {
+    "command": "python3 examples/selftest.py",
+    "exit": 0,
+    "note": "exit null means no original selftest.py"
+  },
+  "reproduction": {
+    "working_directory": "candidates/product-arena-07-865de7e4",
+    "commands": [
+      "python3 examples/build_integrity_test.py --skill-dir ../../baselines/product-arena-07-865de7e4 --label baseline --artifacts ../../bohrium/probe_artifacts/product-arena-07-865de7e4/build_integrity_test/baseline",
+      "python3 examples/build_integrity_test.py",
+      "python3 examples/selftest.py"
+    ]
+  },
+  "limits": [
+    "本地合成探针不能替代正式盲评。",
+    "机器检查只覆盖已编码约束，不宣称一般语义理解。"
+  ]
+}

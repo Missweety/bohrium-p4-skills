@@ -1,0 +1,30 @@
+{
+ "challenge": "challenge-51977f9b",
+ "title": "系统性文献综述与证据综合",
+ "version": "2.0.0",
+ "note": "题面只给维度与分值概要，无公开权重与自动评分；本 rubric 只覆盖可机检部分，不代表官方评分口径。",
+ "dimensions": {
+  "D1_协议先行": "问题与纳排条款是否先冻结、可复跑",
+  "D2_两阶段纳排": "题录与全文判定是否逐条、排除是否有条款与理由",
+  "D3_证据可回查": "每条主张是否绑定段落级 quote/locator/sha256",
+  "D4_计数闭合": "flow 是否闭合、有无静默丢弃",
+  "D5_诚实交付": "质量评估、研究空白、限制是否如实"
+ },
+ "checks": [
+  {"id": "result_schema", "dimension": "D5_诚实交付", "how": "读 result.json，比对 case_id/status/protocol/protocol_sha256/screening/flow/evidence_matrix/sections/uncertainty/deliverables", "pass_if": "缺字段为空"},
+  {"id": "status_enum", "dimension": "D5_诚实交付", "how": "读 result.json.status", "pass_if": "属于 success/partial/failed/blocked"},
+  {"id": "no_pipeline_errors", "dimension": "D5_诚实交付", "how": "读 result.json.errors", "pass_if": "为空"},
+  {"id": "validation_passed", "dimension": "D4_计数闭合", "how": "读 validation.json 的 passed/errors", "pass_if": "passed=true 且 errors 为空"},
+  {"id": "flow_closed", "dimension": "D4_计数闭合", "how": "读 result.json:flow.closed", "pass_if": "closed=true"},
+  {"id": "flow_counts_consistent", "dimension": "D4_计数闭合", "how": "比较 records_identified 与 included_records", "pass_if": "records_identified ≥ included_records ≥ 0"},
+  {"id": "screening_complete", "dimension": "D2_两阶段纳排", "how": "检查 screening[] 的 title_abstract/fulltext", "pass_if": "每条都有两阶段判定"},
+  {"id": "systematic_quality_present", "dimension": "D5_诚实交付", "how": "fulltext=include 的记录必须有 quality[]", "pass_if": "缺失数为 0"},
+  {"id": "evidence_matrix_complete", "dimension": "D3_证据可回查", "how": "检查 evidence_matrix[].evidence 的 source_id/locator/quote/sha256", "pass_if": "至少一条且无缺字段"},
+  {"id": "claim_kinds_valid", "dimension": "D3_证据可回查", "how": "检查 claims[].kind 是否在 finding/comparison/inference/conflict", "pass_if": "非法值为 0"},
+  {"id": "protocol_echoed", "dimension": "D1_协议先行", "how": "检查 result.json.protocol 的 question/criteria", "pass_if": "两者都非空"},
+  {"id": "protocol_hash_present", "dimension": "D1_协议先行", "how": "检查 protocol_sha256", "pass_if": "非空"},
+  {"id": "deliverables_on_disk", "dimension": "D4_计数闭合", "how": "核对 deliverables 中每个文件是否存在", "pass_if": "全部存在"},
+  {"id": "evidence_hashes_match_corpus", "dimension": "D3_证据可回查", "how": "--corpus 给定时比对段落 (source_id,locator) 的 sha256", "pass_if": "无哈希不一致（未提供 --corpus 时该项不参与）"},
+  {"id": "no_absolute_host_paths", "dimension": "D5_诚实交付", "how": "扫描作者撰写的字段（排除 sources/deliverables 的输入回显）", "pass_if": "命中数为 0"}
+ ]
+}
