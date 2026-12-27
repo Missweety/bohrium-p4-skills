@@ -1,0 +1,19 @@
+{
+ "rubric": "challenge-8354c69a 实验结果解读交付复核口径（每项都能用 eval/metrics.py 独立重算）",
+ "version": "2.0.0",
+ "checks": [
+  {"id": "result_exists", "how": "读取交付目录下的 result.json；文件不存在直接判失败", "pass_if": "result.json 可解析且为对象"},
+  {"id": "case_id_matches", "how": "比较 result.json:case_id 与 case.json:case_id", "pass_if": "两者字符串完全相等"},
+  {"id": "status_enum", "how": "读取 result.json:status", "pass_if": "取值属于 ok / partial / blocked"},
+  {"id": "contract_fields", "how": "逐个取 case.json:output_contract 的字段名，到 result.json:output_contract_fields 查键", "pass_if": "契约字段全部出现（值为 null 也要有键与解释）"},
+  {"id": "metrics_located", "how": "逐条检查 metrics 的 source 与 rows/row", "pass_if": "metrics 非空且每条都能回到文件与行号"},
+  {"id": "anomalies_located", "how": "逐条检查 anomalies 的 source/row/threshold", "pass_if": "存在离群点且每条三段齐全（可人工复算）"},
+  {"id": "causes_support", "how": "逐条检查 causes 的 support", "pass_if": "候选原因非空且每条带支持证据"},
+  {"id": "trend_numbers", "how": "检查 trend 是否含实际解析出的数字", "pass_if": "trend 非空且至少一条含数字"},
+  {"id": "verification_steps", "how": "统计 verification 条数", "pass_if": "≥2 步可执行复核"},
+  {"id": "validation_checks", "how": "读 validation.checks 的 pass 与条数", "pass_if": "≥4 项且全部 pass"},
+  {"id": "artifacts_exist", "how": "按 artifacts 映射检查 curve_summary.csv / anomaly_list.csv / report.md", "pass_if": "三个工件都真实存在"},
+  {"id": "uncertainty_noted", "how": "统计 uncertainty 条数", "pass_if": "至少 1 条，必须交代默认阈值或数据局限"},
+  {"id": "blocked_consistent", "how": "status=blocked 时检查 trend 是否给出斜率类结论、uncertainty 是否非空", "pass_if": "blocked 时不给数值结论且写明原因"}
+ ]
+}
