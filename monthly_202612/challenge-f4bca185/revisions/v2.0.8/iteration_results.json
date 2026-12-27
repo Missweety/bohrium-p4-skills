@@ -1,0 +1,32 @@
+{
+ "slug": "challenge-f4bca185",
+ "original_version": "2.0.5",
+ "candidate_version": "2.0.6",
+ "local_only": true,
+ "official_evaluation": false,
+ "defect": "缺独立产物一致性审计与 gain 对照。",
+ "probes": [
+  {
+   "test": "examples/audit_gain_test.py",
+   "baseline_exit": 1,
+   "baseline_summary": "2.0.5 无 audit.py/gain_tool.py",
+   "candidate_exit": 0,
+   "candidate_summary": "10/10"
+  },
+  {
+   "test": "examples/dedupe_identity_test.py",
+   "baseline_exit": 0,
+   "baseline_summary": "3/3",
+   "candidate_exit": 0,
+   "candidate_summary": "3/3"
+  }
+ ],
+ "legacy": {
+  "command": "python3 examples/selftest.py",
+  "exit": 0,
+  "note": "39 项断言 0 失败；boundary_test 12/12"
+ },
+ "sources": [
+  "https://github.com/henrypoter/bohrium-skills/tree/main/f4bca185-"
+ ]
+}
