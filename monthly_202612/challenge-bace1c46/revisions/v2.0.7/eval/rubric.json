@@ -1,0 +1,77 @@
+{
+ "challenge": "challenge-bace1c46",
+ "title": "文献研究质量评价",
+ "note": "题面只给 5 条维度概要，无公开权重；本 rubric 覆盖可机检的设计-域匹配、证据核验与总体规则，不代表官方评分口径。",
+ "checks": [
+  {
+   "id": "result_json_exists",
+   "how": "读取 <out>/result.json",
+   "pass_if": "存在且可解析"
+  },
+  {
+   "id": "status_enum",
+   "how": "读取 status",
+   "pass_if": "取值属于 ok/partial/blocked/refused"
+  },
+  {
+   "id": "studies_cover_rows",
+   "how": "比对 appraisal[] 数量与 appraisal.csv 中去重的 study_id 数",
+   "pass_if": "两者相等且 > 0（每条评级行都归入某项研究）"
+  },
+  {
+   "id": "applicable_domains_follow_design",
+   "how": "按 evidence.vocabulary.design_domains[design] 重算适用域",
+   "pass_if": "每项研究的 applicable_domains 与设计域完全一致"
+  },
+  {
+   "id": "no_missing_domain_when_complete",
+   "how": "对 missing_domains 为空的研究比较 present 与 applicable",
+   "pass_if": "两集合相等（不静默漏域）"
+  },
+  {
+   "id": "domain_counts_sum",
+   "how": "把 counts 的各等级数量相加，与 domains 条数比较",
+   "pass_if": "相等"
+  },
+  {
+   "id": "judgement_in_vocabulary",
+   "how": "遍历 domains[].judgement",
+   "pass_if": "只出现 low/some_concerns/high/unclear"
+  },
+  {
+   "id": "every_rating_has_verified_quote",
+   "how": "遍历 domains[]，检查 evidence_ok、quote、evidence_locator",
+   "pass_if": "每条评级都有通过核验的原文与定位符"
+  },
+  {
+   "id": "overall_is_worst_domain_or_justified_override",
+   "how": "按 low<some_concerns<high 取最差域重算 overall；override 需有理由",
+   "pass_if": "重算值一致，或 override 且理由非空"
+  },
+  {
+   "id": "unclear_never_downgraded_to_low",
+   "how": "读取 vocabulary.unclear_not_low",
+   "pass_if": "为 true（证据不足不得降级成低风险）"
+  },
+  {
+   "id": "csv_rows_match_input_count",
+   "how": "读 appraisal.csv 行数与 evidence.inputs.row_count",
+   "pass_if": "相等"
+  },
+  {
+   "id": "csv_marks_included_rows",
+   "how": "读 appraisal.csv 的 included_in_summary 列",
+   "pass_if": "全部为 True（或逐条说明为何排除）"
+  },
+  {
+   "id": "contract_fields_present",
+   "how": "用 case.json.output_contract 与 contract_mapping.unresolved_fields 检查",
+   "pass_if": "契约字段全部有值且 unresolved 为空"
+  },
+  {
+   "id": "report_sections_present",
+   "how": "在 report.md 中检索各域判断/域计数/人工复核入口",
+   "pass_if": "三个小节都在"
+  }
+ ]
+}
