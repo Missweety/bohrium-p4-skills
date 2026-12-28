@@ -1,0 +1,51 @@
+{
+  "slug": "challenge-95061011",
+  "original_version": "2.0.4",
+  "candidate_version": "2.0.5",
+  "local_only": true,
+  "official_evaluation": false,
+  "defect": "跨文档比较的研究身份、单位/指标上下文与多文档语义绑定不足。",
+  "probes": [
+    {
+      "test": "examples/study_identity_test.py",
+      "baseline_exit": 1,
+      "baseline_summary": "0/3",
+      "candidate_exit": 0,
+      "candidate_summary": "3/3"
+    },
+    {
+      "test": "examples/semantic_test.py",
+      "baseline_exit": 1,
+      "baseline_summary": "1/17",
+      "candidate_exit": 0,
+      "candidate_summary": "17/17"
+    },
+    {
+      "test": "examples/docset_review_test.py",
+      "baseline_exit": null,
+      "baseline_summary": null,
+      "candidate_exit": 0,
+      "candidate_summary": "5/5"
+    }
+  ],
+  "legacy": {
+    "command": "python3 examples/selftest.py",
+    "exit": 0,
+    "note": "exit null means no original selftest.py"
+  },
+  "reproduction": {
+    "working_directory": "candidates/challenge-95061011",
+    "commands": [
+      "python3 examples/study_identity_test.py --skill-dir ../../baselines/challenge-95061011 --label baseline --artifacts ../../bohrium/probe_artifacts/challenge-95061011/study_identity_test/baseline",
+      "python3 examples/study_identity_test.py",
+      "python3 examples/semantic_test.py --skill-dir ../../baselines/challenge-95061011 --label baseline --artifacts ../../bohrium/probe_artifacts/challenge-95061011/semantic_test/baseline",
+      "python3 examples/semantic_test.py",
+      "python3 examples/docset_review_test.py",
+      "python3 examples/selftest.py"
+    ]
+  },
+  "limits": [
+    "本地合成探针不能替代正式盲评。",
+    "机器检查只覆盖已编码约束，不宣称一般语义理解。"
+  ]
+}

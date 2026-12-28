@@ -1,0 +1,87 @@
+{
+ "challenge": "challenge-f35e4ca5",
+ "title": "科研图表解析与数值证据抽取",
+ "note": "题面只给 5 条维度概要，无公开权重；本 rubric 覆盖可机检的计数复算、锚点格式与审计项，不代表官方评分口径。",
+ "checks": [
+  {
+   "id": "result_json_exists",
+   "how": "读取 <out>/result.json",
+   "pass_if": "存在且可解析"
+  },
+  {
+   "id": "status_enum",
+   "how": "读取 status",
+   "pass_if": "取值属于 success/partial/failed/blocked"
+  },
+  {
+   "id": "required_fields_present",
+   "how": "用 contract_check.required 检查 parsed/evidence/coverage/status 是否非空",
+   "pass_if": "全部非空且 missing 为空"
+  },
+  {
+   "id": "table_rows_recomputed",
+   "how": "用材料 table_dose.csv 的数据行数复算 coverage.table_rows",
+   "pass_if": "两者相等"
+  },
+  {
+   "id": "table_numeric_values_recomputed",
+   "how": "统计 CSV 中数值单元格个数，与 coverage.table_numeric_values 比较",
+   "pass_if": "两者相等（不虚报数值条数）"
+  },
+  {
+   "id": "header_roles_enumerated",
+   "how": "读取 parsed.tables[0].header[].role",
+   "pass_if": "只出现 x_axis/y_axis/error/series/category/other/null"
+  },
+  {
+   "id": "anchors_well_formed",
+   "how": "用 ^p\\.\\d+/(sec|tab|fig)\\.\\d+(/[a-z]+\\.\\d+)?$ 匹配 evidence[].anchor",
+   "pass_if": "全部匹配（锚点可回到具体句/行）"
+  },
+  {
+   "id": "quotes_non_empty",
+   "how": "遍历 evidence[].quote",
+   "pass_if": "非空且条数 > 0"
+  },
+  {
+   "id": "audit_pass",
+   "how": "读取 audit.pass 与 audit.errors",
+   "pass_if": "pass=true 且 errors 为空"
+  },
+  {
+   "id": "anchors_resolve",
+   "how": "读取 audit.checks[id=A3]",
+   "pass_if": "pass=true 且 failures 为空"
+  },
+  {
+   "id": "quotes_verbatim",
+   "how": "读取 audit.checks[id=A4]",
+   "pass_if": "pass=true 且核验数 > 0"
+  },
+  {
+   "id": "numbers_traceable",
+   "how": "读取 audit.checks[id=A5]",
+   "pass_if": "pass=true 且核验数 > 0"
+  },
+  {
+   "id": "status_honest",
+   "how": "读取 audit.checks[id=A6]",
+   "pass_if": "pass=true（status 不虚报成功）"
+  },
+  {
+   "id": "image_pixels_not_faked",
+   "how": "比较 coverage.images 与 image_pixels_read",
+   "pass_if": "images=0 时不得声明读过像素"
+  },
+  {
+   "id": "tier_declared",
+   "how": "读取 coverage.tier",
+   "pass_if": "取值属于 plain-text/pdf-text/ocr/image/no-text-document"
+  },
+  {
+   "id": "no_absolute_paths",
+   "how": "在 result.json 全文检索本机家目录绝对路径前缀",
+   "pass_if": "不出现"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "challenge-ec02b694",
+  "original_version": "2.0.1",
+  "candidate_version": "2.0.2",
+  "local_only": true,
+  "official_evaluation": false,
+  "defect": "优化目标、预算与可行计划选择之间缺少确定性一致性检查。",
+  "probes": [
+    {
+      "test": "examples/budget_objective_test.py",
+      "baseline_exit": 1,
+      "baseline_summary": "0/8",
+      "candidate_exit": 0,
+      "candidate_summary": "8/8"
+    }
+  ],
+  "legacy": {
+    "command": "python3 examples/selftest.py",
+    "exit": 0,
+    "note": "exit null means no original selftest.py"
+  },
+  "reproduction": {
+    "working_directory": "candidates/challenge-ec02b694",
+    "commands": [
+      "python3 examples/budget_objective_test.py --skill-dir ../../baselines/challenge-ec02b694 --label baseline --artifacts ../../bohrium/probe_artifacts/challenge-ec02b694/budget_objective_test/baseline",
+      "python3 examples/budget_objective_test.py",
+      "python3 examples/selftest.py"
+    ]
+  },
+  "limits": [
+    "本地合成探针不能替代正式盲评。",
+    "机器检查只覆盖已编码约束，不宣称一般语义理解。"
+  ]
+}

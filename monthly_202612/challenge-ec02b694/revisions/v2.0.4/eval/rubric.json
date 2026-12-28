@@ -1,0 +1,21 @@
+{
+ "rubric": "challenge-ec02b694 参数优化交付复核口径（每项都能用 eval/metrics.py 独立重算）",
+ "version": "2.0.0",
+ "checks": [
+  {"id": "result_exists", "how": "读取交付目录下的 result.json；文件不存在直接判失败", "pass_if": "result.json 可解析且为对象"},
+  {"id": "case_id_matches", "how": "比较 result.json:case_id 与 case.json:case_id", "pass_if": "两者字符串完全相等"},
+  {"id": "status_enum", "how": "读取 result.json:status", "pass_if": "取值属于 ok / partial / blocked"},
+  {"id": "contract_fields", "how": "逐个取 case.json:output_contract 的字段名到 result.json 查值", "pass_if": "每个声明字段都存在且不为 null / 空串 / 空数组 / 空对象"},
+  {"id": "plan_in_domain", "how": "逐条检查 parameter_plan 的 in_domain", "pass_if": "参数表非空且没有一条 in_domain 不为 true"},
+  {"id": "plan_fields", "how": "逐条检查 parameter/suggested/min/max/step/unit/in_domain 七个字段", "pass_if": "每条都齐备（不出现 null 或空串）"},
+  {"id": "domain_sourced", "how": "逐条检查 feasible_domain 的 source 与 line", "pass_if": "可行域非空，且每条都有来源文件与 >0 的行号"},
+  {"id": "recommendation", "how": "读 recommendation.plan_id 与 rationale", "pass_if": "plan_id 非空且 rationale 非空"},
+  {"id": "cost_arithmetic", "how": "复算 单次成本 = 单价 + 时长×机时费，并核对时长字段一致", "pass_if": "五个数都存在且算式在 0.01 内成立"},
+  {"id": "validation_pass", "how": "读 validation.checks 里“参数是否落在可行域”“成本与时长复算”两项与 arithmetic_recomputed", "pass_if": "两项都是 PASS 且 arithmetic_recomputed=true"},
+  {"id": "search_plan", "how": "检查 search_plan 的 method / initial_points / stop_criteria", "pass_if": "三者都非空"},
+  {"id": "evidence_located", "how": "逐条检查 evidence_map 的 line 与 quote", "pass_if": "存在证据且每条都有 >0 行号与逐字引文"},
+  {"id": "sources_relative", "how": "检查 result.json:sources 是否都是相对文件名", "pass_if": "非空且没有以 / 开头的绝对路径"},
+  {"id": "artifacts_present", "how": "检查交付目录是否有 parameter_plan.csv 与 optimization_report.md", "pass_if": "两个工件都存在"},
+  {"id": "blocked_no_advice", "how": "status=blocked 时检查 parameter_plan 是否为空、recommendation.choice 是否为 candidate_plan", "pass_if": "blocked 时不给参数建议"}
+ ]
+}
