@@ -1,0 +1,7 @@
+{
+  "case_id": "C01",
+  "documents": {"draft.txt": {"doc_id": "draft.txt", "version": "v1", "aliases": ["原稿"], "text": "..."}},
+  "turns": [
+    {"turn_id": "T01", "attachments": []}
+  ]
+}

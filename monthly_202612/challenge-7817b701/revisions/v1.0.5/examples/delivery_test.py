@@ -1,0 +1,32 @@
+import os,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(os.getenv('SKILL_ROOT',Path(__file__).resolve().parents[1]))/'scripts'))
+from audit_output import audit_output
+tests=[]
+def test(src,out,expected,scope="full",action="faithful_translate"):
+ r=audit_output("",out,src,action,scope)
+ tests.append(r['ok']==expected)
+test("Rate 12%.","比例12。",False)
+test("Loss −5.1%.","损失5.1%。",False)
+test("Loss −5.1%.","损失-5.1％。",True)
+test("A 10 and B 10","A和B为10",False)
+test("A 10 and B 10","A为10，B为10",True)
+test("Limit 3.0","上限3？",True)
+test("Limit 3.0","上限9？",False)
+test("Signal 3e-4","信号3 × 10⁻⁴",True)
+test("Signal 3e-4","信号3e4",False)
+test("Signal 3e-4","信号0.0003",True)
+test("10% and 15%","15% 和 10%",True)
+test("No value","",False)
+test("How?","补发第2行？",True,action="clarify")
+test("One. Two.","新。Two. Extra.",False,"first_sentence")
+test("One. Two.","新。Two.",True,"first_sentence")
+test("One. Two.","新。插入。Two.",False,"first_sentence")
+test("One. Two.","Two.",False,"first_sentence")
+test("One.\n\nTwo.","新。\n\n改写。",False,"first_paragraph")
+test("One.\n\nTwo.","新。\n\nTwo.",True,"first_paragraph")
+test("One.\n\nTwo.","新。 Two.",False,"first_paragraph")
+test("One. Two.","新。Two.",True,"first_sentence",action="clean_for_submission")
+test("One. Two.","新。Two. Extra.",False,"first_sentence",action="clean_for_submission")
+test("One 2. Two 3.","新。Two 3.",True,"first_sentence",action="clean_for_submission")
+print(sum(tests),len(tests),[i for i,x in enumerate(tests) if not x]);sys.exit(not all(tests))

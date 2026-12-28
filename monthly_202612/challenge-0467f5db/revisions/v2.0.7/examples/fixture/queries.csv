@@ -1,0 +1,3 @@
+query_id,query_text,source,year_from,year_to,doc_type,language
+Q1,microplastics freshwater river lake,crossref,2015,2024,article,en
+Q2,microplastics freshwater river lake,europepmc,2015,2024,article,en
