@@ -1,0 +1,14 @@
+{
+  "case_id": "G03-negative-region-out-of-bounds",
+  "task": "负例：修改区域落在 520x340 图幅之外，裁剪会改到别的对象，应当拒绝。",
+  "versions": [{"id": "v1", "file": "../positive/base_v1.svg", "confirmed": true}],
+  "base_version": "v1",
+  "rounds": [
+    {
+      "round": 1, "base": "v1",
+      "target": {"region": [480, 300, 120, 90]},
+      "change": {"type": "fill_color", "value": "#C0392B"},
+      "protect": [{"name": "legend", "region": [16, 14, 212, 70]}]
+    }
+  ]
+}
