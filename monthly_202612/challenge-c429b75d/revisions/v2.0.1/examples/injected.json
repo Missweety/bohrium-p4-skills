@@ -1,0 +1,14 @@
+{
+ "note": "缺陷注入夹具：在可用输入上做单点破坏，验证 skill 会命中对应拒绝码而不是硬猜。全部为合成数据。",
+ "fixtures": [
+  {"name": "F1_no_frame", "kind": "image", "build": "白底 + 红色曲线，无坐标框",
+   "expect_code": "plot_frame_incomplete", "expect_status": "blocked"},
+  {"name": "F2_meta_no_y_range", "kind": "meta", "build": "复制正例图片，meta 删除 y.min/y.max",
+   "expect_code": "meta_axis_range_missing", "expect_status": "blocked"},
+  {"name": "F3_same_color", "kind": "pair", "build": "两条曲线同色",
+   "expect_code": "series_color_collision", "expect_status": "blocked"},
+  {"name": "F4_blank", "kind": "image", "build": "只有坐标框",
+   "expect_code": "no_series_pixels", "expect_status": "blocked"}
+ ],
+ "runner": "examples/selftest.py 在临时目录现场构造 F1/F2，F3/F4 使用 examples/ 下的固定夹具。"
+}

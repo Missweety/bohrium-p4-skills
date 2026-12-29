@@ -1,0 +1,23 @@
+{
+ "title": "Synthetic log-axis chart (not real data)",
+ "chart_type": "line",
+ "x": {
+  "min": 0.0,
+  "max": 10.0,
+  "label": "Time (s)",
+  "scale": "linear"
+ },
+ "y": {
+  "min": 10,
+  "max": 1000,
+  "label": "Counts",
+  "scale": "log"
+ },
+ "series": [
+  {
+   "name": "Counts",
+   "color": "#9467bd",
+   "type": "line"
+  }
+ ]
+}

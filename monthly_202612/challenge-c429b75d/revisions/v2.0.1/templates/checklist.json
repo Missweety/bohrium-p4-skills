@@ -1,0 +1,27 @@
+{
+ "name": "交付前自检清单",
+ "how_to_use": "逐项对照 result.json / verify_report.json / data.csv / figure.svg 的实际内容勾选；未勾选项不得在汇报中写“已完成”。",
+ "dimension_map": {
+  "D1_系列区分与标定": ["C1", "C2", "C3", "C4"],
+  "D2_数据合理": ["C5", "C6"],
+  "D3_重绘对应": ["C9", "C10", "C11"],
+  "D4_真正可编辑": ["C7", "C8"],
+  "交付与诚实": ["C12", "C13", "C14"]
+ },
+ "items": [
+  {"id": "C1", "group": "输入", "check": "图片与 meta 来自同一次运行解析，result.checks 有 input_resolved 且 evidence 写了文件名", "evidence": "result.json:checks[input_resolved]"},
+  {"id": "C2", "group": "输入", "check": "meta 的 x/y 范围与轴类型被写进 detected，且未被脚本改写", "evidence": "result.json:detected.x_range/y_range/y_scale"},
+  {"id": "C3", "group": "标定", "check": "坐标框来源为 detected；若为 meta，status 必须是 partial", "evidence": "result.json:detected.box_source"},
+  {"id": "C4", "group": "分离", "check": "CSV 系列集合与 meta 完全一致；缺系列时 issues 有 series_missing", "evidence": "verify_report.json:series_consistent"},
+  {"id": "C5", "group": "数据", "check": "每系列 x 严格递增、y 在轴范围内", "evidence": "eval/metrics.py:x_monotonic,y_in_range"},
+  {"id": "C6", "group": "数据", "check": "点数与覆盖率相符；低覆盖（<5%）已登记 low_coverage", "evidence": "result.json:detected.coverage"},
+  {"id": "C7", "group": "图稿", "check": "figure.svg 有 ≥3 个 layer 分组，且 id 全局唯一", "evidence": "verify_report.json:layers,ids_unique"},
+  {"id": "C8", "group": "图稿", "check": "全部文字为 <text>，无 <image>/data:image", "evidence": "verify_report.json:text_editable,no_bitmap"},
+  {"id": "C9", "group": "图稿", "check": "轴名称与 ≥60% 刻度出现在 SVG 文本中", "evidence": "verify_report.json:axis_labels,tick_coverage"},
+  {"id": "C10", "group": "图稿", "check": "每个系列的颜色值与 figure.svg 中一致", "evidence": "eval/metrics.py:series_colors"},
+  {"id": "C11", "group": "一致性", "check": "SVG 点数与 CSV 行数一致", "evidence": "verify_report.json:point_counts"},
+  {"id": "C12", "group": "交付", "check": "outputs 中每个文件真实存在；blocked 时 outputs 为空", "evidence": "result.json:outputs"},
+  {"id": "C13", "group": "交付", "check": "notes 写明“估读值≠原始记录”", "evidence": "result.json:notes"},
+  {"id": "C14", "group": "诚实", "check": "未在未运行的情况下宣称通过；未修改 CSV 数值", "evidence": "run.log 与 data.csv"}
+ ]
+}

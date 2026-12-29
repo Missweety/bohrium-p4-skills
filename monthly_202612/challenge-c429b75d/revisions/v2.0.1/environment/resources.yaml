@@ -1,0 +1,32 @@
+# 运行环境
+runtime: python3
+python_min: "3.9"
+offline: true
+network: false
+
+dependencies:
+  - name: Pillow
+    kind: third_party
+    required: true
+    used_by: ["scripts/figure_frame.py", "bench/run_bench.py", "examples/make_fixtures.py"]
+    note: 仅用于读图与生成夹具；不用于渲染 SVG
+  - name: 标准库
+    kind: stdlib
+    modules: ["json", "csv", "math", "re", "os", "sys", "argparse", "xml.etree", "html", "time", "datetime", "tempfile", "subprocess"]
+
+not_required:
+  - cairosvg
+  - rsvg-convert
+  - inkscape
+  - imagemagick
+  - numpy
+  - matplotlib
+
+note: >
+  本包不渲染 PNG/PDF，只产出 SVG，因此不需要任何 SVG 渲染器。
+  若运行环境缺少 Pillow，脚本会在导入阶段失败并给出 ImportError，
+  这属于环境问题，不是数据问题；不要用其他库临时替代后声称通过。
+
+assets:
+  fonts: "无外部字体文件；SVG 使用 Helvetica/Arial 字体族名，由查看端解析"
+  images: "仅 examples/ 下的合成夹具，非真实实验图像"

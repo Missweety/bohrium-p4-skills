@@ -1,0 +1,18 @@
+{
+ "note": "每个用例的期望内联在本文件；bench 与 selftest 共用。夹具全部为合成图。",
+ "cases": [
+  {"id": "linear-two-series", "dir": "../examples/positive",
+   "gold": {"status": "success", "series": ["Sample A", "Sample B"], "min_points": 100,
+            "tol": 0.03, "reference": "reference.csv", "metric": "median_relative_error"}},
+  {"id": "bar-single-series", "dir": "../examples/positive_bar",
+   "gold": {"status": "success", "series": ["Rate"], "min_points": 4,
+            "tol": 0.25, "reference": "expected.json", "metric": "max_abs_error"}},
+  {"id": "log-axis", "dir": "../examples/positive_log",
+   "gold": {"status": "success", "series": ["Counts"], "min_points": 100,
+            "tol": 0.05, "reference": "reference.csv", "metric": "median_relative_error"}},
+  {"id": "blank-image", "dir": "../examples/negative_blank",
+   "gold": {"status": "blocked", "code": "no_series_pixels"}},
+  {"id": "same-color-series", "dir": "../examples/negative_same_color",
+   "gold": {"status": "blocked", "code": "series_color_collision"}}
+ ]
+}

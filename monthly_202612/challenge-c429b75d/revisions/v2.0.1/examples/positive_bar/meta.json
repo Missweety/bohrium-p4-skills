@@ -1,0 +1,39 @@
+{
+ "title": "Synthetic bar chart (not real data)",
+ "chart_type": "bar",
+ "x": {
+  "min": 0,
+  "max": 5,
+  "label": "Group",
+  "scale": "linear",
+  "ticks": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "y": {
+  "min": 0,
+  "max": 10,
+  "label": "Rate (%)",
+  "scale": "linear",
+  "ticks": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10
+  ]
+ },
+ "series": [
+  {
+   "name": "Rate",
+   "color": "#2ca02c",
+   "type": "bar"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "title": "Synthetic demo chart (not real data)",
+ "chart_type": "line",
+ "x": {
+  "min": 0.0,
+  "max": 10.0,
+  "label": "Time (s)",
+  "scale": "linear",
+  "ticks": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10
+  ]
+ },
+ "y": {
+  "min": 0.0,
+  "max": 1.0,
+  "label": "Signal (a.u.)",
+  "scale": "linear",
+  "ticks": [
+   0,
+   0.2,
+   0.4,
+   0.6,
+   0.8,
+   1
+  ]
+ },
+ "series": [
+  {
+   "name": "Sample A",
+   "color": "#d62728",
+   "type": "line"
+  },
+  {
+   "name": "Sample B",
+   "color": "#1f77b4",
+   "type": "line"
+  }
+ ]
+}

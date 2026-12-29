@@ -1,0 +1,33 @@
+{
+ "challenge": "challenge-c429b75d",
+ "title": "S05 曲线图片的数据恢复与可编辑重绘",
+ "note": "题面只给 4 条维度概要，无公开权重；本 rubric 把每条维度落成可复算检查，不代表官方评分口径。",
+ "dimensions": {
+  "D1": "系列区分和坐标标定是否正确",
+  "D2": "恢复的数据是否合理反映原图",
+  "D3": "重绘图的坐标和数据样式是否与原图对应",
+  "D4": "SVG 的文字和数据对象是否真正可编辑"
+ },
+ "checks": [
+  {"id": "csv_header", "dimension": "D2", "rule": "data.csv 首行必须恰为 series,x,y", "evidence": "首行原文"},
+  {"id": "series_set", "dimension": "D1", "rule": "CSV 中出现的 series 集合等于 meta 声明的系列集合", "evidence": "两侧集合"},
+  {"id": "result_schema", "dimension": "D1", "rule": "result.json 含 status/outputs/issues_summary/checks/notes", "evidence": "缺字段列表"},
+  {"id": "result_status_enum", "dimension": "D1", "rule": "status ∈ {success,partial,blocked}", "evidence": "实际取值"},
+  {"id": "blocked_has_reason", "dimension": "D1", "rule": "status=blocked 时必须写 reason.code", "evidence": "reason 对象"},
+  {"id": "rows_numeric", "dimension": "D2", "rule": "除表头外每行 3 列且 x/y 可解析为浮点", "evidence": "非数值行计数"},
+  {"id": "x_monotonic", "dimension": "D2", "rule": "同一系列内 x 严格递增", "evidence": "是否单调"},
+  {"id": "y_in_range", "dimension": "D2", "rule": "y 落在 meta 纵轴范围内（允许 2% 余量）", "evidence": "越界点计数"},
+  {"id": "reference_accuracy", "dimension": "D2", "rule": "给定参考表时，中位相对误差 ≤ 3%（仅自测夹具使用）", "evidence": "各系列中位误差"},
+  {"id": "svg_exists", "dimension": "D3", "rule": "figure.svg 存在且非空", "evidence": "路径"},
+  {"id": "axis_labels", "dimension": "D3", "rule": "meta 的轴名称出现在 SVG 文本中", "evidence": "命中的 <text> 内容"},
+  {"id": "tick_labels", "dimension": "D3", "rule": "meta 给定刻度至少 60% 出现在 SVG 文本中", "evidence": "命中数/总数"},
+  {"id": "series_colors", "dimension": "D3", "rule": "每个系列颜色值出现在 SVG 中", "evidence": "命中数/总数"},
+  {"id": "svg_text_count", "dimension": "D4", "rule": "<text> 元素不少于 4 个", "evidence": "计数"},
+  {"id": "no_bitmap", "dimension": "D4", "rule": "SVG 不得包含 <image> 或 data:image", "evidence": "字符串检索"},
+  {"id": "vector_data_objects", "dimension": "D4", "rule": "带 data-series 的 path/rect 数量不少于系列数", "evidence": "计数"},
+  {"id": "series_consistent", "dimension": "D1", "rule": "figure.svg 中 data-series 集合等于 data.csv 的 series 集合", "evidence": "两侧集合"},
+  {"id": "layers", "dimension": "D4", "rule": "存在不少于 3 个 layer-* 分组", "evidence": "分组 id 列表"},
+  {"id": "ids_unique", "dimension": "D4", "rule": "SVG 内元素 id 全局唯一", "evidence": "重复 id 列表"},
+  {"id": "point_counts", "dimension": "D3", "rule": "每个系列在 SVG 中的对象数（或 data-points）等于 CSV 行数", "evidence": "svg/csv 点数对照"}
+ ]
+}

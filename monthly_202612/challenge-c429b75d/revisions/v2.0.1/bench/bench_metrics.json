@@ -1,0 +1,90 @@
+{
+ "benchmark": "curve-digitizer",
+ "generated_at": "2026-12-04T10:13:17",
+ "fixtures": "全部为合成图，非真实实验数据",
+ "entry": "digitize.py <case目录> <输出目录>",
+ "baseline": "同一标定、不区分类别颜色（所有墨迹合并为一条曲线）",
+ "cases": [
+  {
+   "id": "linear-two-series",
+   "status": "success",
+   "code": null,
+   "exit": 0,
+   "series": [
+    "Sample A",
+    "Sample B"
+   ],
+   "points": {
+    "Sample A": 508,
+    "Sample B": 517
+   },
+   "error": 0.0065,
+   "baseline_error": 0.3202,
+   "check": "median_relative_error<=0.03",
+   "pass": true
+  },
+  {
+   "id": "bar-single-series",
+   "status": "success",
+   "code": null,
+   "exit": 0,
+   "series": [
+    "Rate"
+   ],
+   "points": {
+    "Rate": 4
+   },
+   "error": 0.0094,
+   "baseline_error": Infinity,
+   "check": "max_abs_error<=0.25",
+   "pass": true
+  },
+  {
+   "id": "log-axis",
+   "status": "success",
+   "code": null,
+   "exit": 0,
+   "series": [
+    "Counts"
+   ],
+   "points": {
+    "Counts": 517
+   },
+   "error": 0.0126,
+   "baseline_error": 0.012,
+   "check": "median_relative_error<=0.05",
+   "pass": true
+  },
+  {
+   "id": "blank-image",
+   "status": "blocked",
+   "code": "no_series_pixels",
+   "exit": 2,
+   "series": [],
+   "points": {},
+   "check": "blocked:no_series_pixels",
+   "pass": true,
+   "error": null,
+   "baseline_error": null
+  },
+  {
+   "id": "same-color-series",
+   "status": "blocked",
+   "code": "series_color_collision",
+   "exit": 2,
+   "series": [],
+   "points": {},
+   "check": "blocked:series_color_collision",
+   "pass": true,
+   "error": null,
+   "baseline_error": null
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "total": 5,
+  "elapsed_s": 0.7,
+  "mean_error": 0.0095,
+  "mean_baseline_error": Infinity
+ }
+}
