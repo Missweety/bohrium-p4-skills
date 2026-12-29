@@ -1,0 +1,9 @@
+{
+ "case_id": "synth-fig-001",
+ "task": "合成夹具：按分组比较生物量出一张可投稿图，并给出元素—数据映射。",
+ "output_contract": {
+  "fields": ["case_id", "status", "figure_png", "figure_svg", "caption", "chart",
+             "element_map", "result_table", "metrics", "code_path", "anomalies", "uncertainty", "limits"]
+ },
+ "fixture_note": "合成夹具（非真实数据），data.csv 全部为虚构数值"
+}

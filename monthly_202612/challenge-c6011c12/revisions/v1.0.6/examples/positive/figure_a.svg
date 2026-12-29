@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+  <rect x="40" y="80" width="260" height="140" fill="#9BC1E0" stroke="#5A7D9A" stroke-width="3" data-role="membrane"/>
+  <ellipse cx="130" cy="150" rx="78" ry="48" fill="#DCE9F5" data-role="cytoplasm"/>
+  <circle cx="130" cy="150" r="38" fill="#3B7DD8" data-role="nucleus"/>
+  <line x1="312" y1="150" x2="398" y2="150" stroke="#444444" stroke-width="2"/>
+  <polygon points="398,150 386,143 386,157" fill="#444444" data-role="arrow"/>
+  <text x="40" y="48" font-size="16" font-family="Times New Roman" fill="#000000" data-role="title">Fig. 1 Membrane transport</text>
+  <text x="130" y="212" font-size="12" text-anchor="middle" font-family="Times New Roman" fill="#000000" data-role="label">Nucleus</text>
+  <text x="170" y="66" font-size="12" text-anchor="middle" font-family="Times New Roman" fill="#000000" data-role="annotation">Membrane</text>
+</svg>

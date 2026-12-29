@@ -1,0 +1,25 @@
+{
+ "slug": "challenge-9562cc8d",
+ "original_version": "2.0.2",
+ "candidate_version": "2.0.3",
+ "local_only": true,
+ "official_evaluation": false,
+ "defect": "无法读取案例中的 SQLite 数据库；缺独立可读性机检。",
+ "probes": [
+  {
+   "test": "examples/db_readability_test.py",
+   "baseline_exit": 1,
+   "baseline_summary": "2.0.2 无 db_extract/readability_check",
+   "candidate_exit": 0,
+   "candidate_summary": "17/17"
+  }
+ ],
+ "legacy": {
+  "command": "python3 examples/selftest.py",
+  "exit": 0,
+  "note": "35 项断言 0 失败；numeric_test 通过"
+ },
+ "sources": [
+  "https://github.com/henrypoter/bohrium-skills/tree/main/9562cc8d-"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "G01-negative-bitmap-figure",
+  "task": "负例：图稿是位图 PNG，本 Skill 只做矢量外观重写；位图上改配色会毁掉原有内容，应当拒绝。",
+  "figures": [
+    {"id": "fig1", "file": "figure_a.png", "role": "existing"}
+  ],
+  "objects": ["nucleus", "membrane"],
+  "style": {
+    "palette": {"nucleus": "#2F6DB5", "membrane": "#9BC1E0", "text": "#1A1A1A"},
+    "fonts": {"family": "Arial", "sizes": {"title": 18, "label": 13}},
+    "stroke_width": 2
+  }
+}

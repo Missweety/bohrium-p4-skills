@@ -1,0 +1,22 @@
+{
+  "case_id": "G01-negative-palette-incomplete",
+  "task": "负例：case 要求保留 ribosome 对象，但样式里没有给它配色。应当拒绝并说明缺哪一项。",
+  "figures": [
+    {"id": "fig1", "file": "../positive/figure_a.svg", "role": "existing"}
+  ],
+  "objects": ["nucleus", "membrane", "cytoplasm", "ribosome"],
+  "style": {
+    "palette": {
+      "nucleus": "#2F6DB5",
+      "membrane": "#9BC1E0",
+      "cytoplasm": "#EAF2FA",
+      "text": "#1A1A1A"
+    },
+    "fonts": {"family": "Arial", "sizes": {"title": 18, "label": 13}},
+    "stroke_width": 2
+  },
+  "assets": [
+    {"id": "icon-nucleus", "role": "nucleus", "kind": "circle-glyph"}
+  ],
+  "asset_bindings": {"nucleus": "icon-nucleus"}
+}

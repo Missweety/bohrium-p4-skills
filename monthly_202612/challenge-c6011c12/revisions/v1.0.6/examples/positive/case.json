@@ -1,0 +1,36 @@
+{
+  "case_id": "G01-demo-series",
+  "task": "统一两张细胞示意图的对象画法、配色与字体，并把新增的 Fig. 2 纳入同一套规则",
+  "figures": [
+    {"id": "fig1", "file": "figure_a.svg", "role": "existing", "note": "已有图稿"},
+    {"id": "fig2", "file": "figure_b.svg", "role": "added", "note": "新增图稿"}
+  ],
+  "objects": ["nucleus", "membrane", "cytoplasm", "arrow"],
+  "style": {
+    "palette": {
+      "nucleus": "#2F6DB5",
+      "membrane": "#9BC1E0",
+      "membrane_stroke": "#4A6E8F",
+      "cytoplasm": "#EAF2FA",
+      "arrow": "#2B2B2B",
+      "text": "#1A1A1A"
+    },
+    "fonts": {"family": "Arial", "sizes": {"title": 18, "label": 13, "annotation": 11}},
+    "stroke_width": 2,
+    "corner_radius": 10,
+    "background": "#FFFFFF"
+  },
+  "assets": [
+    {"id": "icon-nucleus", "role": "nucleus", "kind": "circle-glyph"},
+    {"id": "icon-membrane", "role": "membrane", "kind": "rounded-frame"},
+    {"id": "icon-cytoplasm", "role": "cytoplasm", "kind": "stipple-ellipse"},
+    {"id": "icon-arrow", "role": "arrow", "kind": "triangle-glyph"}
+  ],
+  "asset_bindings": {
+    "nucleus": "icon-nucleus",
+    "membrane": "icon-membrane",
+    "cytoplasm": "icon-cytoplasm",
+    "arrow": "icon-arrow"
+  },
+  "keep_text": ["Nucleus", "Membrane transport"]
+}

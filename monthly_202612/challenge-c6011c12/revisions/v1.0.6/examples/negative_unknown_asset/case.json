@@ -1,0 +1,27 @@
+{
+  "case_id": "G01-negative-unknown-asset",
+  "task": "负例：对象绑定到了素材库里不存在的素材 id。无法确认用哪个素材时不能猜，应当拒绝。",
+  "figures": [
+    {"id": "fig1", "file": "../positive/figure_a.svg", "role": "existing"}
+  ],
+  "objects": ["nucleus", "membrane", "cytoplasm"],
+  "style": {
+    "palette": {
+      "nucleus": "#2F6DB5",
+      "membrane": "#9BC1E0",
+      "cytoplasm": "#EAF2FA",
+      "text": "#1A1A1A"
+    },
+    "fonts": {"family": "Arial", "sizes": {"title": 18, "label": 13}},
+    "stroke_width": 2
+  },
+  "assets": [
+    {"id": "icon-nucleus", "role": "nucleus", "kind": "circle-glyph"},
+    {"id": "icon-membrane", "role": "membrane", "kind": "rounded-frame"}
+  ],
+  "asset_bindings": {
+    "nucleus": "icon-nucleus",
+    "membrane": "icon-membrane",
+    "cytoplasm": "icon-cytoplasm-missing"
+  }
+}

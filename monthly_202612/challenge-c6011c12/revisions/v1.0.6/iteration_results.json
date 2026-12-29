@@ -1,0 +1,32 @@
+{
+ "slug": "challenge-c6011c12",
+ "original_version": "1.0.4",
+ "candidate_version": "1.0.5",
+ "local_only": true,
+ "official_evaluation": false,
+ "defect": "缺独立产物复核与 gain 对照；resultkit 版本号不一致。",
+ "probes": [
+  {
+   "test": "examples/audit_gain_test.py",
+   "baseline_exit": 1,
+   "baseline_summary": "1.0.4 无 audit/gain_tool",
+   "candidate_exit": 0,
+   "candidate_summary": "10/10"
+  },
+  {
+   "test": "examples/content_count_test.py",
+   "baseline_exit": 0,
+   "baseline_summary": "2/2",
+   "candidate_exit": 0,
+   "candidate_summary": "2/2"
+  }
+ ],
+ "legacy": {
+  "command": "python3 examples/selftest.py",
+  "exit": 0,
+  "note": "35 项断言 0 失败"
+ },
+ "sources": [
+  "https://github.com/henrypoter/bohrium-skills/tree/main/c6011c12-"
+ ]
+}
