@@ -1,0 +1,27 @@
+{
+  "_note": "合成夹具：europepmc 侧导出，与 crossref.csv 有同 DOI 记录，用于验证跨库合并。",
+  "records": [
+    {
+      "source_db": "europepmc",
+      "doi": "https://doi.org/10.1000/abc.1",
+      "title": "Photocatalytic hydrogen evolution on TiO2",
+      "authors": "Zhang L.; Liu M.",
+      "year": "2019",
+      "journal": "J Catal",
+      "type": "research-article",
+      "priority": 2,
+      "raw_locator": "item.records[0]"
+    },
+    {
+      "source_db": "europepmc",
+      "pmid": "34567890",
+      "title": "Cocatalyst effects in hydrogen evolution",
+      "authors": "Li Q.",
+      "year": 2021,
+      "journal": "ACS Catalysis",
+      "type": "review",
+      "priority": 2,
+      "raw_locator": "item.records[1]"
+    }
+  ]
+}

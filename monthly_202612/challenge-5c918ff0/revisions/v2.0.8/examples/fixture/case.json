@@ -1,0 +1,10 @@
+{
+  "_note": "合成夹具：两个库导出各若干条，含同 DOI 跨库重复与字段冲突；不是平台正式案例。",
+  "case_id": "synthetic-5c918ff0-merge",
+  "research_question": "photocatalytic hydrogen evolution",
+  "sources": ["crossref", "europepmc"],
+  "output_contract": [
+    "case_id", "status", "summary", "merged_records", "coverage",
+    "source_status", "gaps", "conflicts", "uncertainty", "limits", "changes"
+  ]
+}

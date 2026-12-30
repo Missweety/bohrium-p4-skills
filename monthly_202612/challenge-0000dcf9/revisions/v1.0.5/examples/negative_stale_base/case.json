@@ -1,0 +1,20 @@
+{
+  "case_id": "G03-negative-stale-base",
+  "task": "负例：第 2 轮仍挂在 v1 上，会丢掉第 1 轮已确认的修改，应当拒绝。",
+  "versions": [{"id": "v1", "file": "../positive/base_v1.svg", "confirmed": true}],
+  "base_version": "v1",
+  "rounds": [
+    {
+      "round": 1, "base": "v1",
+      "target": {"region": [138, 143, 94, 94]},
+      "change": {"type": "fill_color", "value": "#C0392B"},
+      "protect": [{"name": "legend", "region": [16, 14, 212, 70]}]
+    },
+    {
+      "round": 2, "base": "v1",
+      "target": {"region": [275, 115, 52, 52]},
+      "change": {"type": "fill_color", "value": "#F2C14E"},
+      "protect": [{"name": "legend", "region": [16, 14, 212, 70]}]
+    }
+  ]
+}

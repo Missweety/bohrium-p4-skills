@@ -1,0 +1,62 @@
+{
+ "challenge": "challenge-5c918ff0",
+ "title": "多数据库联合检索",
+ "note": "题面只给 5 条维度概要，无公开权重；本 rubric 只覆盖可机检的部分，不代表官方评分口径。",
+ "checks": [
+  {
+   "id": "merged_json_exists",
+   "how": "读取 <out>/merged.json 并解析为 JSON 对象",
+   "pass_if": "文件存在且是合法 JSON 对象"
+  },
+  {
+   "id": "record_count_closure",
+   "how": "用 stats.records_valid + stats.records_dropped 与 stats.record_rows_read 对账",
+   "pass_if": "三者闭合，不出现静默丢弃"
+  },
+  {
+   "id": "clusters_equal_record_list",
+   "how": "比较 stats.clusters 与 records 数组长度",
+   "pass_if": "两者相等且 > 0"
+  },
+  {
+   "id": "cluster_ids_unique",
+   "how": "把 records[].cluster_id 放进集合比长度",
+   "pass_if": "无重复簇号"
+  },
+  {
+   "id": "field_status_enum",
+   "how": "遍历 records[].fields.*.status",
+   "pass_if": "取值仅 present / missing / unknown"
+  },
+  {
+   "id": "present_field_has_provenance",
+   "how": "对 status=present 的字段检查 source_db、raw_file、raw_locator",
+   "pass_if": "三者均非空"
+  },
+  {
+   "id": "provenance_covers_present_fields",
+   "how": "把 (cluster_id, field) 的 present 集合与 provenance.csv 中 status=present 的集合做包含比较",
+   "pass_if": "present 集合是 provenance 集合的子集"
+  },
+  {
+   "id": "conflicts_are_real_disagreements",
+   "how": "逐行比较 conflicts.csv 的 chosen_normalized 与 other_normalized",
+   "pass_if": "每行都不同，且行数等于 stats.conflicts"
+  },
+  {
+   "id": "every_source_has_status_or_gap",
+   "how": "汇总 records[].source_dbs，与 source_status[].source_db ∪ gaps[].source_db 比较",
+   "pass_if": "没有既无状态又无缺口登记的库"
+  },
+  {
+   "id": "duplicates_decisions_enumerated",
+   "how": "读取 duplicates.csv 的 decision 列",
+   "pass_if": "只出现 merged / merged_by_fuzzy / candidate_review / not_merged"
+  },
+  {
+   "id": "result_json_filled_per_contract",
+   "how": "用 case.json.output_contract 逐字段检查 result.json",
+   "pass_if": "case_id 非空且契约字段一个不缺"
+  }
+ ]
+}
