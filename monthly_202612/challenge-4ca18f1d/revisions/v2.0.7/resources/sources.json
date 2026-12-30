@@ -1,0 +1,54 @@
+[
+  {
+    "id": "E01",
+    "title": "Hur, Kim & Park, QCNN classification",
+    "url": "https://arxiv.org/abs/2108.00661v2",
+    "work_id": "10.1007/s42484-021-00061-x",
+    "language": "en",
+    "read_scope": "作者论文，v2 PDF；核查标题与正文对应节",
+    "state": "read"
+  },
+  {
+    "id": "E02",
+    "title": "Goto, Tran & Nakajima, quantum-enhanced feature spaces",
+    "url": "https://arxiv.org/abs/2009.00298",
+    "work_id": "arXiv:2009.00298",
+    "language": "en",
+    "read_scope": "作者预印本，核查摘要",
+    "state": "read"
+  },
+  {
+    "id": "Z02",
+    "title": "基于量子卷积神经网络的图像分类研究",
+    "url": "https://cjournal.hep.com.cn/1673-825X/CN/1210582223289242214",
+    "work_id": "article:1251458157273363166",
+    "language": "zh",
+    "read_scope": "发表平台入口，核查中文摘要及关键词",
+    "state": "read"
+  },
+  {
+    "id": "Z03",
+    "title": "基于量子卷积神经网络的图像分类研究（期刊入口）",
+    "url": "https://castjournals.cast.org.cn/joweb/cqyddxxb/CN/1251458157273363166",
+    "work_id": "article:1251458157273363166",
+    "language": "zh",
+    "read_scope": "期刊入口，核查图3图题；与 Z02 为同一篇",
+    "state": "read"
+  },
+  {
+    "id": "Z04",
+    "title": "量子人工智能：双向赋能机制与前沿进展",
+    "url": "https://www.cpsjournals.cn/article/doi/10.7498/aps.75.20251792",
+    "work_id": "10.7498/aps.75.20251792",
+    "language": "zh",
+    "read_scope": "同行评议综述，核查数据编码及量子神经网络段落",
+    "state": "read"
+  },
+  {
+    "id": "X01",
+    "title": "仅由维护请求提及的独立优势证据",
+    "state": "missing",
+    "read_scope": "未随材料提供",
+    "work_id": null
+  }
+]
